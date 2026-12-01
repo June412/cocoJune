@@ -1,0 +1,84 @@
+/* Small ink drawings beside subject labels, using the same art as the project diagrams. */
+[data-project-icon] {
+  --project-icon-size: clamp(30px, 1.65em, 46px);
+  --project-icon-gap: .35em;
+}
+
+[data-project-icon]::before {
+  content: "";
+  display: block;
+  flex: none;
+  width: var(--project-icon-size);
+  height: var(--project-icon-size);
+  background: var(--project-icon-art) center / contain no-repeat;
+  filter: var(--line-art-filter);
+  pointer-events: none;
+}
+
+:is(h2, h3, h4)[data-project-icon] {
+  display: flex;
+  align-items: center;
+  gap: var(--project-icon-gap);
+}
+
+:is(a, span)[data-project-icon] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--project-icon-gap);
+  vertical-align: middle;
+}
+
+@container project-content (max-width: 24rem) {
+  th > span[data-project-icon] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .1em;
+  }
+}
+
+.thread-copy ul.project-icon-notes {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.project-icon-notes > li[data-project-icon] {
+  position: relative;
+  min-height: var(--project-icon-size);
+  padding-inline-start: calc(var(--project-icon-size) + var(--project-icon-gap));
+  margin-block: .45em;
+  align-content: center;
+}
+
+.project-icon-notes > li[data-project-icon]::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+[data-project-icon="audio-cue"]       { --project-icon-art: url("../illustrations/project-sketches/audio-cue.png"); }
+[data-project-icon="campus-panorama"] { --project-icon-art: url("../illustrations/project-sketches/campus-panorama.png"); }
+[data-project-icon="city-towers"]     { --project-icon-art: url("../illustrations/project-sketches/city-towers.png"); }
+[data-project-icon="clone-mesh"]      { --project-icon-art: url("../illustrations/project-sketches/clone-mesh.png"); }
+[data-project-icon="cloth-region"]    { --project-icon-art: url("../illustrations/project-sketches/cloth-region.png"); }
+[data-project-icon="dialogue"]        { --project-icon-art: url("../illustrations/project-sketches/dialogue.png"); }
+[data-project-icon="find-light"]      { --project-icon-art: url("../illustrations/project-sketches/find-light.png"); }
+[data-project-icon="firework"]        { --project-icon-art: url("../illustrations/project-sketches/firework.png"); }
+[data-project-icon="frame-volume"]    { --project-icon-art: url("../illustrations/project-sketches/frame-volume.png"); }
+[data-project-icon="hold-route"]      { --project-icon-art: url("../illustrations/project-sketches/hold-route.png"); }
+[data-project-icon="listen-ear"]      { --project-icon-art: url("../illustrations/project-sketches/listen-ear.png"); }
+[data-project-icon="move-viewpoint"]  { --project-icon-art: url("../illustrations/project-sketches/move-viewpoint.png"); }
+[data-project-icon="needle-entry"]    { --project-icon-art: url("../illustrations/project-sketches/needle-entry.png"); }
+[data-project-icon="night-moon"]      { --project-icon-art: url("../illustrations/project-sketches/night-moon.png"); }
+[data-project-icon="place-stool"]     { --project-icon-art: url("../illustrations/project-sketches/place-stool.png"); }
+[data-project-icon="poster-sheet"]    { --project-icon-art: url("../illustrations/project-sketches/poster-sheet.png"); }
+[data-project-icon="project-ray"]     { --project-icon-art: url("../illustrations/project-sketches/project-ray.png"); }
+[data-project-icon="research-paper"]  { --project-icon-art: url("../illustrations/project-sketches/research-paper.png"); }
+[data-project-icon="room-screen"]     { --project-icon-art: url("../illustrations/project-sketches/room-screen.png"); }
+[data-project-icon="set-scale"]       { --project-icon-art: url("../illustrations/project-sketches/set-scale.png"); }
+[data-project-icon="sunset"]          { --project-icon-art: url("../illustrations/project-sketches/sunset.png"); }
+[data-project-icon="thread-bead"]     { --project-icon-art: url("../illustrations/project-sketches/thread-bead.png"); }
+[data-project-icon="volume-slices"]   { --project-icon-art: url("../illustrations/project-sketches/volume-slices.png"); }
+[data-project-icon="warm-cup"]        { --project-icon-art: url("../illustrations/project-sketches/warm-cup.png"); }
+[data-project-icon="wave-paw"]        { --project-icon-art: url("../illustrations/project-sketches/wave-paw.png"); }
+[data-project-icon="wood-mallet"]     { --project-icon-art: url("../illustrations/project-sketches/wood-mallet.png"); }
+[data-project-icon="woven-swatch"]    { --project-icon-art: url("../illustrations/project-sketches/woven-swatch.png"); }

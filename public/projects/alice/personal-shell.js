@@ -30,7 +30,7 @@
   document.body.prepend(header)
   document.body.append(footer)
   const shellSheet = tinyRoot ? tinyRoot + '../alice/personal-shell.css' : 'personal-shell.css'
-  const shellStyles = `<link rel="stylesheet" href="${shellSheet}?v=972c52c988"><link rel="stylesheet" href="${projectRoot}../../styles/site-chrome.css?v=c4f4ecc4d8">`
+  const shellStyles = `<link rel="stylesheet" href="${shellSheet}?v=972c52c988"><link rel="stylesheet" href="${projectRoot}../../styles/site-chrome.css?v=1413cd4163">`
   bottom.innerHTML = shellStyles + `<footer class="site-footer"><span>© Junyan He</span>
     <span class="font-credit"><a href="https://www.dafont.com/cardenio-modern.font" target="_blank" rel="noreferrer">Cardenio Modern by Nils Cordes</a>
     · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></span></footer>`
@@ -65,6 +65,7 @@
       `<a href="${url(route)}"${current ? ' aria-current="location"' : ''}>${zh ? cn : en}</a>`
     top.innerHTML = shellStyles + `<a class="chrome-skip" href="#main">${zh ? '跳到正文' : 'Skip to content'}</a>
       <header class="site-header"><a class="site-name" href="${url('/')}" aria-label="${zh ? 'Junyan He — 首页' : 'Junyan He — home'}">
+        <img class="site-mark" src="${projectRoot}../../favicon.svg?v=64c4738997" width="34" height="34" alt="">
         <span class="wordmark" lang="en" aria-hidden="true">JUNYAN HE</span></a>
         <div class="header-navigation">
           <nav class="main-nav" aria-label="${zh ? '主导航' : 'Main navigation'}">${mainLinks.map(item => link(item, item[0] === '/projects')).join('')}</nav>

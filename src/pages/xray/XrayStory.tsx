@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { assetUrl } from '../../data/projectVisuals'
 import { useSite } from '../../lib/SiteContext'
 import ProjectProcess from '../../components/ProjectProcess'
-import { XrayZoomButton } from './XrayImageZoom'
+import { ProjectZoomButton } from '../../components/ProjectImageZoom'
 import SphereTransmissionFigure from './SphereTransmissionFigure'
 import './xray-story.css'
 
@@ -32,9 +32,9 @@ function Plate({ image, caption }: { image: keyof typeof imageSizes; caption: st
   const url = assetUrl(`projects/xray/story/${image}.webp`)
   const [width, height] = imageSizes[image]
   return <figure className="xray-story-plate">
-    <XrayZoomButton src={url} caption={caption}>
+    <ProjectZoomButton src={url} caption={caption}>
       <img src={url} width={width} height={height} alt={caption} loading="lazy" decoding="async" />
-    </XrayZoomButton>
+    </ProjectZoomButton>
     <figcaption>{caption}</figcaption>
   </figure>
 }
@@ -105,8 +105,8 @@ export function XrayProcess() {
     <section aria-labelledby="xray-projection">
       <h2 id="xray-projection" data-thread-chapter>{t('Volume rendering', '体积渲染')}</h2>
       <DataTable columns={[t('Input', '输入'), t('Conversion', '转换'), t('Volume', '衰减体')]} rows={[
-        [t('DICOM slices', 'DICOM 切片'), t('Sort by position and reconstruct the HU field.', '按空间位置排序，重建 HU 场。'), t('Map HU values to attenuation.', '将 HU 值映射为衰减系数。')],
-        [t('Anatomy meshes', '解剖网格'), t('Fill each slice with soft tissue and assign bone voxels.', '逐层填入水等效软组织，再标记骨体素。'), '340 × 152 × 866 · 2 mm'],
+        [<span data-project-icon="volume-slices">{t('DICOM slices', 'DICOM 切片')}</span>, t('Sort by position and reconstruct the HU field.', '按空间位置排序，重建 HU 场。'), t('Map HU values to attenuation.', '将 HU 值映射为衰减系数。')],
+        [<span data-project-icon="frame-volume">{t('Anatomy meshes', '解剖网格')}</span>, t('Fill each slice with soft tissue and assign bone voxels.', '逐层填入水等效软组织，再标记骨体素。'), '340 × 152 × 866 · 2 mm'],
       ]} />
       <Plate image="attenuation-slices" caption={t('Coronal, sagittal and enlarged lower-leg cross-sections share a display range of 0–0.08145 mm⁻¹. Brighter voxels have higher attenuation.', '冠状面、矢状面和放大的小腿横断面采用同一显示范围 0–0.08145 mm⁻¹。越亮的体素衰减系数越大。')} />
       <div className="study-spread">
@@ -153,7 +153,7 @@ export function XrayFindings() {
         <Plate image="calibration-phantom" caption={t('An off-centre sphere, plate, rod and air hole make projection direction visible.', '偏心球、板、杆和空气孔让投影方向一目了然。')} />
       </div>
       <SphereTransmissionFigure />
-      <h3>{t('Reference checks', '参考值检验')}</h3>
+      <h3 data-project-icon="set-scale">{t('Reference checks', '参考值检验')}</h3>
       <DataTable columns={[t('Check', '检验项'), t('Result', '结果')]} rows={[
         [t('Integration', '积分'), t('811 rays passed comparison with the exact voxel-field integral.', '811 条射线通过同一体素场的精确积分参考检验。')],
         [t('Geometry', '几何'), t('Predicted projected radius 40.032 mm. Both measured axes gave 40.5 mm, a difference of 0.468 pixels.', '投影球半径的解析值为 40.032 mm。横纵实测均为 40.5 mm，相差 0.468 像素。')],
@@ -170,7 +170,7 @@ export function XrayFindings() {
       <DataTable columns={[t('Resolution', '分辨率'), t('Step length', '采样步长'), t('Median time', '中位耗时')]} rows={[
         ['384 × 216', '2 mm', '1.76 ms'], ['768 × 432', '1 mm', '4.71 ms'], ['1024 × 576', '0.5 mm', '10.40 ms'],
       ]} />
-      <h3>{t('Projection methods', '投影方法')}</h3>
+      <h3 data-project-icon="project-ray">{t('Projection methods', '投影方法')}</h3>
       <DataTable columns={[t('Method', '方法'),t('Key property', '特性')]} rows={[
         [t('This renderer','本项目'), t('Accumulates attenuation. Doubling uniform thickness changes T to T².', '沿途累积衰减。均匀材料厚度加倍，透射率变为 T²。')],
         [t('Maximum intensity projection', '最大强度投影'), t('Uses the largest voxel value. Additional thickness leaves that peak unchanged.', '取沿途体素最大值，增加同种材料的厚度会保留峰值。')],

@@ -41,7 +41,7 @@ const template = await readFile(resolve(root, 'index.html'), 'utf8')
 const html = template
   .replaceAll('="/thread-rail/', '="./public/thread-rail/')
   .replaceAll('="/styles/', '="./public/styles/')
-  .replace('href="/favicon.svg"', 'href="./public/favicon.svg"')
+  .replaceAll('href="/favicon.', 'href="./public/favicon.')
   .replace('</head>', () => `<style>${css}</style>\n  </head>`)
   .replace(/<script type="module" src="\/src\/main\.tsx"><\/script>/, () => `<script>${script}</script>`)
 const destination = resolve(root, 'Junyan-He.html')

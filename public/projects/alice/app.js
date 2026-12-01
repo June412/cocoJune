@@ -30,8 +30,8 @@ function section(id,zh,en,subzh,suben,body) {
 }
 const compare=(a,b,zh,en)=>`<figure class="study"><div class="compare" style="--split:50%">${img(M[b],t(zh,en)+' · '+t('调整后','After'))}<div class="compare-top">${img(M[a],t(zh,en)+' · '+t('调整前','Before'))}</div><span class="compare-line"></span><span class="compare-handle">↔</span><span class="compare-label before">${t('调整前','Before')}</span><span class="compare-label after">${t('调整后','After')}</span><input type="range" min="0" max="100" value="50" aria-label="${esc(t('拖动比较：','Compare: ')+t(zh,en))}"></div><figcaption class="caption">${t(zh,en)}<span>${t('拖动分界线','Drag to compare')}</span></figcaption></figure>`;
 const sectionOrder = page === 'game'
-    ? ['overview','arrival','play','doll','mechanics','accessibility']
-    : ['overview','workflow','cushion','cases','works','bridge','trial','results','making-credits'];
+    ? ['overview','arrival','play','doll','mechanics','accessibility','project-results']
+    : ['overview','workflow','cushion','cases','works','bridge','trial','results','making-credits','project-results'];
 const legacyViews = {design:'overview', interaction:'play', technology:'doll', guide:'workflow', archive:'trial'};
 const projectName = page === 'game' ? 'Alice, Mending Workshop' : 'Textile Studio';
 let unmountThread;
@@ -64,6 +64,33 @@ function projectCredits(){
         ${para('我设计了布艺工作流程，选择材质，并在 Unity 中检验成品的外观和手感。Codex 协助整理 Blender 资产、实现 Unity 交互和做自动化检查。','I designed the textile workflow, selected the materials, and tested the finished pieces in Unity. Codex assisted with Blender asset preparation, Unity interactions, and automated checks.')}
         ${para('《夜航》抱枕上的帆船图案由一位同学设计，制作过程的配图在 Unity 中复现。','A classmate designed the sailboat on the Night Crossing cushion. I recreated the process images in Unity.')}
     </section>`;
+}
+
+function resultSection(title, context, body) {
+    return `<section id="project-results" data-thread-chapter class="case-results" aria-labelledby="results-heading">
+        <h2 id="results-heading">${title}</h2><p class="result-context">${context}</p>${body}</section>`;
+}
+
+function resultPhoto(src, width, height, caption, alt) {
+    return `<figure class="result-figure"><button type="button" class="image-button" data-story-image="${src}" data-caption="${esc(alt)}" aria-label="${esc(t('放大','Enlarge')+' · '+caption)}">
+        ${img({src,width,height},alt)}</button><figcaption><strong>${caption}</strong></figcaption></figure>`;
+}
+
+function keyboardResults() {
+    const caption = t('两份委托的键盘操作结果','Keyboard results in both commissions');
+    const actions = [
+        [t('入针后取消','Cancel a pending stitch'), t('保持 3 针','Stays at 3 stitches')],
+        [t('依次确认入针、出针','Confirm entry, then exit'), t('从 3 针增至 4 针','Advances from 3 to 4')],
+        [t('查看反馈后回到修补','Open feedback, then return'), t('保留第 4 针','Keeps the fourth stitch')]
+    ];
+    return resultSection(t('键盘修补验证','Keyboard repair test'),
+        t('用键盘分别完成两份委托中的一针，检查取消、确认以及返回工位时的针数。','Using only the keyboard, I checked when a stitch counts and whether it survives a trip to the feedback screen.'),
+        `<div class="result-images">
+        ${resultPhoto('assets/results/alice-button-eye.webp',1280,720,t('Alice 的纽扣眼 · 3 / 8 针','Alice’s button eye · 3/8 stitches'),t('Alice 的纽扣眼修补画面，界面显示已完成 8 针中的 3 针。','Alice’s button-eye repair screen shows three of eight stitches complete.'))}
+        ${resultPhoto('assets/results/panda-ear-seam.webp',1280,720,t('熊猫的耳缝 · 4 / 6 针','Panda’s ear seam · 4/6 stitches'),t('熊猫的耳缝修补画面，界面显示已完成 6 针中的 4 针。','The panda’s ear seam shows four of six stitches complete.'))}</div>
+        <div class="result-table" role="region" aria-label="${caption}" tabindex="0"><table>
+        <caption>${caption}</caption><thead><tr><th scope="col">${t('操作','Action')}</th><th scope="col">${t('针数变化','Observed count')}</th></tr></thead>
+        <tbody>${actions.map(([action,count])=>`<tr><th scope="row">${action}</th><td>${count}</td></tr>`).join('')}</tbody></table></div>`);
 }
 
 function shell(){return `<div class="thread-layout">
@@ -198,7 +225,7 @@ ${passage('case-accessories','纽扣、亮片与连续串珠','Buttons, sequins 
 
 ${passage('case-yarn','绒线体积与参数化缎带','Yarn volume and parametric ribbons',para('点一下生成绒簇，拖出路径排一行。蝴蝶结两条尾带可以分别画，花形结可用 3–16 个结环。','Click for a tuft or drag to plant a row. Draw each bow tail separately. Rosettes use 3–16 loops.'),pair(wfig('craft-8','绒线溪谷：多种成簇与成排绒线结构。','Yarn valley: clustered and path-based yarn structures.'),wfig('ribbon-0','缎面蝴蝶结：结环与尾带分别可调，点击查看侧面。','Satin bow: editable loops and tails; open to inspect the oblique view.')))}</div>
 ${window.AliceToolStory.suzanne(lang)}
-<section id="materials" class="tool-substudy"><h3>${t('织物材质','Fabric materials')}</h3>
+<section id="materials" class="tool-substudy"><h3 data-project-icon="woven-swatch">${t('织物材质','Fabric materials')}</h3>
 <p class="ts-copy">${t('用两侧箭头换布，拖动样球看织纹和反光。','Use the arrows to change fabrics. Drag the sphere to inspect the weave and sheen.')}</p>
 <div class="material-layout"><div><div class="material-view"><div class="material-stage" id="material-stage"></div>
     <div class="material-nav browse-frame">${window.AliceBrowse.arrows(t('上一种材质','Previous fabric'), t('下一种材质','Next fabric'),'material-stage')}</div>
@@ -219,7 +246,7 @@ ${window.AliceToolStory.featuredWorks(lang)}
 
 ${section('trial','用户测试','User testing','','',window.AliceToolStory.trial(lang))}
 
-${section('results','测试结果','Results','','',window.AliceToolStory.results(lang)+`
+${section('results','工具对照与验证','Tool comparison and validation','','',window.AliceToolStory.results(lang)+`
 <h3 class="ts-history-title">${t('工具的演变','Tool development')}</h3>
 <ol class="ts-path-flow"><li><b>2026.04–06</b><span>${t('Alice 的材料与针脚实验','Fabric and seam studies for Alice')}</span></li>
 <li><b>2026.09–10</b><span>${t('把工艺做成独立工作台','Craft tools become a standalone workbench')}</span></li>
@@ -231,6 +258,9 @@ ${section('bridge','游戏道具','Game props','','',`
 ${window.AliceWorkshopProps.render('toolkit',lang)}
 <p class="prop-more"><a class="text-link" href="#work-gamecraft-1">${t('角色布料研究 · Alice','Character textile study · Alice')}</a></p>
 `)}
+${resultSection(t('串珠性能验证','Bead performance test'),
+    t('同一块珠板上，将逐颗绘制与合批绘制作对照。Unity 编辑器预览为 900 × 650，预热 4 帧后，测量拖动一行珠子时的 20 帧。','The same bead board was drawn individually and in batches in a 900 × 650 Unity Editor preview. After four warm-up frames, I measured 20 frames while dragging a row.'),
+    window.AliceToolStory.beadResults(lang,resultPhoto))}
 `}
 
 function game(){
@@ -289,6 +319,7 @@ ${section('accessibility','无障碍','Accessibility','','',story.accessibility(
         t('等待确认入针','Entry pending'),t('出针后记入针数','Exit confirms the stitch'),M.clothEntry.width+'/'+M.clothEntry.height),
     photo('accessibility',t('两份委托共用的辅助设置','Comfort settings for both commissions'))
 ))}
+${keyboardResults()}
 `}
 
 const materialNames=[['细棉','Fine cotton'],['粗麻','Coarse linen'],['平针','Jersey'],['罗纹','Rib knit'],['粗毛线','Bulky yarn'],['毛毡','Felt'],['短绒','Short pile'],['缎面','Satin'],['Alice 身体','Alice body'],['Alice 包边','Alice binding'],['游戏头发','Game hair'],['金色头发','Golden hair']];

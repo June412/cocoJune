@@ -1,9 +1,11 @@
 import { createElement } from 'react'
 import { holdLightPaper } from '../data/content'
 import { assetUrl } from '../data/projectVisuals'
+import PortfolioIcon from '../components/PortfolioIcon'
 import ProjectOpening from '../components/ProjectOpening'
 import ProjectProcess, { ProjectSketch } from '../components/ProjectProcess'
 import { useSite } from '../lib/SiteContext'
+import { HoldLightResults } from './ProjectFindings'
 
 export default function HoldLightPage() {
   const { t } = useSite()
@@ -18,11 +20,11 @@ export default function HoldLightPage() {
         <h3>{t('Project resources', '项目资料')}</h3>
         <nav className="holdlight-resources" aria-label={t('Project resources', '项目资料')}>
           <a className="holdlight-resource" href="https://github.com/Yuuu-05/HoldLight" target="_blank" rel="noreferrer">
-            <img src={assetUrl('illustrations/home-github-line-v1.webp')} alt="" width="48" height="48" />
+            <PortfolioIcon id="github" />
             <span>GitHub</span>
           </a>
           <a className="holdlight-resource" href="https://yuuu-05.github.io/CPT208-ClimbProject-C2-4/" target="_blank" rel="noreferrer">
-            <img src={assetUrl('illustrations/home-research-line-v1.webp')} alt="" width="48" height="48" />
+            <PortfolioIcon id="research" />
             <span>{t('Portfolio', '作品集')}</span>
           </a>
           <a className="holdlight-resource" href={assetUrl('projects/holdlight/poster.pdf')} download="HoldLight-Poster.pdf" aria-label={t('Download poster (PDF)', '下载海报（PDF）')}>
@@ -40,9 +42,9 @@ export default function HoldLightPage() {
           <div>
             <h2 id="holdlight-overview" data-thread-chapter>{t('Route guidance', '路线引导')}</h2>
             <p>{t('With our instructor, we designed guidance for blind and low-vision climbers at two points in a climb.', '在老师的指导下，我们围绕盲人和低视力攀岩者的两个需求设计引导。')}</p>
-            <ul>
-              <li><strong>{t('On the ground', '上墙前')}</strong> · {t('Get to know the whole route through a layered preview.', '通过分层预览熟悉整条路线。')}</li>
-              <li><strong>{t('On the wall', '攀爬中')}</strong> · {t('Hear where to reach next through headphones. A person remains available for help and safety support.', '用耳机听取下一个岩点的位置，现场人员随时提供帮助和安全保护。')}</li>
+            <ul className="project-icon-notes" role="list">
+              <li data-project-icon="hold-route"><strong>{t('On the ground', '上墙前')}</strong> · {t('Get to know the whole route through a layered preview.', '通过分层预览熟悉整条路线。')}</li>
+              <li data-project-icon="listen-ear"><strong>{t('On the wall', '攀爬中')}</strong> · {t('Hear where to reach next through headphones. A person remains available for help and safety support.', '用耳机听取下一个岩点的位置，现场人员随时提供帮助和安全保护。')}</li>
             </ul>
           </div>
           <div className="guidance-audio">
@@ -58,7 +60,7 @@ export default function HoldLightPage() {
           </div>
         </section>
         <section id="holdlight-abstract" data-thread-chapter aria-labelledby="paper-heading" className="study-section">
-          <h2 id="paper-heading">{t('Paper abstract', '论文摘要')}</h2>
+          <h2 id="paper-heading" data-project-icon="research-paper">{t('Paper abstract', '论文摘要')}</h2>
           <p>{t(
             'Blind and low-vision climbers often rely on others to describe a route and locate the next hold. We designed HoldLight with input from climbers, then used pilot sessions to refine its layered route preview, spoken cues on the wall and option to ask a person for help.',
             '盲人和低视力攀岩者常常需要同伴描述路线、指出下一个岩点。我们从攀岩者的经验出发，通过预试改进了 HoldLight 的三个环节：上墙前分层预览路线、攀爬时听取语音提示，以及在提示不确定时请求人工协助。',
@@ -77,6 +79,7 @@ export default function HoldLightPage() {
             <li><strong>{t('Course portfolio', '课程展示')}</strong> · {t('Led production of the portfolio and poster.', '主导课程作品集和海报的制作。')}</li>
           </ul>
         </section>
+        <HoldLightResults />
       </div>
     </article>
   )

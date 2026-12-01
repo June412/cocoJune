@@ -105,7 +105,7 @@
             ];
             return `<div class="overview-context"><div><h3>${t('Mina 的布偶','Mina’s doll')}</h3><p>${t('保留她的微笑和旧缎带，为缺失的眼睛挑一颗新纽扣。','Keep her smile and old ribbon. Choose a new button eye.')}</p>
                 <h3>${t('生日熊猫','Birthday Panda')}</h3><p>${t('旧皇冠和脸颊亮片出现在历年的生日照里。补好耳朵，把原来的两件配饰都缝回去。','The crown and cheek sequin appear in years of birthday photos. Mend the ear and sew both originals back on.')}</p>${originals}</div>
-                <section class="game-references"><h3>${t('设计参考','Design references')}</h3><div>${refs.map(([id,title,credit,note])=>`<figure><img src="${root}${id}.webp" width="180" height="132" alt="${escape(title)}" loading="lazy"><figcaption><strong>${title}</strong> ${note}<small>${credit}</small></figcaption></figure>`).join('')}</div></section></div>`;
+                <section class="game-references"><h3 data-project-icon="research-paper">${t('设计参考','Design references')}</h3><div>${refs.map(([id,title,credit,note])=>`<figure><img src="${root}${id}.webp" width="180" height="132" alt="${escape(title)}" loading="lazy"><figcaption><strong>${title}</strong> ${note}<small>${credit}</small></figcaption></figure>`).join('')}</div></section></div>`;
         }
 
         function props() {
@@ -219,18 +219,18 @@
 
         function feedback(recording) {
             const holes=figures(figure('hole-entry','从下方亮起的扣孔入针','Enter the highlighted lower hole'),figure('hole-exit','从上方亮起的扣孔出针','Exit through the highlighted upper hole'),figure('hole-route','手册里的四孔交叉走线','Crossed four-hole path in the handbook'));
-            function soundRow(id,title,visual,players) {
-                return `<article class="sound-study" id="${id}"><div><h3>${title}</h3>${visual}</div><div class="audio-stack">${players}</div></article>`;
+            function soundRow(id,icon,title,visual,players) {
+                return `<article class="sound-study" id="${id}"><div><h3 data-project-icon="${icon}">${title}</h3>${visual}</div><div class="audio-stack">${players}</div></article>`;
             }
-            const mat = soundRow('feedback-foley',t('工作垫上的声音','Sounds at the work mat'),
+            const mat = soundRow('feedback-foley','audio-cue',t('工作垫上的声音','Sounds at the work mat'),
                 figures(figure('felt-prick','针尖入布，随后是线的摩擦声','A prick, then thread rubbing on cloth'),figure('press-sound','棉花让敲击声变闷','Cotton muffles the tap'),figure('snip-sound','刀刃碰到线时发出剪切声','A snip as the blades meet the thread')),
                 gameSound('needle-prick','针尖入布','Needle prick')+gameSound('cotton-press','填充棒压棉','Packing stick')+gameSound('scissor-snip','剪线','Scissor snip'));
-            const desk = soundRow('feedback-room',t('工坊里的声音','Sounds around the desk'),
+            const desk = soundRow('feedback-room','listen-ear',t('工坊里的声音','Sounds around the desk'),
                 figures(figure('scissor-pocket','工具归袋和盒盖合上各有轻响','Pocket and tin make distinct clicks'),figure('window-sound','推开窗扇，雨声更近','Open the panes to bring the rain closer'),figure('speaker','做针线时，音乐自动变轻','Music dips during needlework')),
                 gameSound('tool-return','工具归袋','Tool return')+gameSound('button-tin','纽扣盒盖','Button tin lid')+gameSound('rain-window','窗扇开合时的雨声','Rain through the window')+gameSound('speaker-simplicity','音箱 · Simplicity（节选）','Speaker · Simplicity (excerpt)')+
                 `<small class="sound-credit">Scott Buckley · CC BY 4.0 · <a href="credits.txt">${t('录音署名','Recording credits')}</a></small>`);
             return `<div class="cue-studies">
-                <article class="cue-panel" id="feedback-hole"><div><h3>${t('扣孔提示','Buttonhole cues')}</h3>${bullets(
+                <article class="cue-panel" id="feedback-hole"><div><h3 data-project-icon="needle-entry">${t('扣孔提示','Buttonhole cues')}</h3>${bullets(
                     t('亮起的孔缘标出下一针。点击最近的孔即可落针。','The lit rim marks the next hole. Click the nearest hole to stitch.'),
                     t('键盘分别确认入针和出针，手册显示两孔之间的走线。','On the keyboard, confirm entry and exit separately. The handbook shows the path between them.')
                 )}</div>${holes}</article>

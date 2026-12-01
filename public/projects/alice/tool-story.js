@@ -42,14 +42,13 @@
       const {images:[photo]}=window.ALICE_MEDIA.works.find(work=>work.id===id);
       return `<figure><button class="ts-image" type="button" data-story-image="${photo.src}" data-caption="${label}" aria-label="${t('放大','Enlarge')} · ${label}"><img src="${photo.thumb}" alt="${label}" width="${photo.width}" height="${photo.height}" loading="lazy"></button><figcaption>${label}</figcaption></figure>`;
     }).join('');
-    return `<article class="ts-selection-study" id="suzanne-selection"><h3>${t('材质选区','Material selection')}</h3>
+    return `<article class="ts-selection-study" id="suzanne-selection"><h3 data-project-icon="cloth-region">${t('材质选区','Material selection')}</h3>
       <ol class="ts-path-flow">
       <li><b>${t('目的','Goal')}</b><span>${t('给导入的 Suzanne 更换主体布料。','Change the body fabric on an imported Suzanne mesh.')}</span></li>
       <li><b>${t('问题','Problem')}</b><span>${t('选中模型时，额头上的纽扣也被选中了。','Selecting the model also selected the button on its forehead.')}</span></li>
       <li><b>${t('修改','Change')}</b><span>${t('按原模型的部件名称选布面，配饰单独选择。','Choose a region by its original mesh name. Select attachments separately.')}</span></li></ol>
       <div class="ts-suzanne-looks">${images}</div>
-      <p class="ts-case-source">${t('Blender 提供基础网格。两图是修改后分别保存、重开的两套造型。','Base mesh by Blender. Both looks were saved and reopened after the selection fix.')}
-      <a href="${directory}suzanne-selection-before.json" download>${t('原始问题记录','Original issue log')}</a> · <a href="${directory}suzanne-validation.json" download>${t('开发验证','Developer checks')}</a></p>
+      <p class="ts-case-source">${t('Blender 提供基础网格。两图是修改后分别保存、重开的两套造型。','Base mesh by Blender. Both looks were saved and reopened after the selection fix.')}</p>
       </article>`;
   }
 
@@ -279,7 +278,7 @@
       ['crossing-portholes',t('穿出舷窗','Thread the portholes'),t('直径 9 mm，间隔 26 mm。','9 mm pearls, 26 mm apart.')],
       ['crossing-layers',t('重开作品','Reopen the scene'),t('七个可编辑工艺层。','Seven editable craft layers.')]
     ];
-    return `<div class="sequence-spread crossing-study"><section class="ts-session"><div><h3>${t('《夜航》抱枕','Night Crossing')}</h3><p>${t('同学设计了一只星夜帆船抱枕。试用任务是保存、重开并单独移动一片帆。','A classmate designed a boat cushion. The task was to save, reopen and move one sail.')}</p>
+    return `<div class="sequence-spread crossing-study"><section class="ts-session"><div><h3 data-project-icon="night-moon">${t('《夜航》抱枕','Night Crossing')}</h3><p>${t('同学设计了一只星夜帆船抱枕。试用任务是保存、重开并单独移动一片帆。','A classmate designed a boat cushion. The task was to save, reopen and move one sail.')}</p>
       <h4>${t('由此修改的教学','Changes to the tutorial')}</h4><ul><li>${t('选布前检查两个材质槽。','Check both material slots first.')}</li><li>${t('完整示范按住、描边、松开。','Demonstrate hold, trace and release.')}</li></ul></div><div>${plateFigure('crossing-session',t('用 Textile Studio 试作抱枕','Trying Textile Studio during the cushion session'))}</div></section>
        <section class="ts-trial-process"><h3>${t('帆船制作步骤','Night Crossing workflow')}</h3><p>${t('同学设计图案与顺序。以下是 AI 在 Unity 中复现的操作。','Design and sequence by the classmate. Screens show an AI reconstruction in Unity.')}</p>
        <ol class="illustrated-steps">${checkpoints.map(([asset,name,copy])=>`<li>${zoom(asset,name)}<div><h4>${name}</h4><p>${copy}</p></div></li>`).join('')}</ol></section>
@@ -303,20 +302,27 @@
     return `<article class="ts-research"><h3>${t('可编辑参数','Editable parameters')}</h3><table><thead><tr>${[t('工具','Tool'),t('起点','Starting point'),t('可编辑的部分','Editable result')].map(l=>`<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>${rows.map(([tool,start,edit,url])=>`<tr><th scope="row">${url?`<a href="${url}">${tool}</a>`:tool}</th><td>${start}</td><td>${edit}</td></tr>`).join('')}</tbody></table></article>`;
   }
 
-  function results(lang) {
+  function beadResults(lang,resultPhoto) {
     const t=(zh,en)=>tr(lang,zh,en);
     const metrics=[
-      {name:t('拖动一行','Drag a row'),unit:'ms', left:'49.97', right:'12.46', note:t('中位耗时减少 37.51 ms，预览仍可选中原图层。','Median drag time fell by 37.51 ms. Strands remain selectable.')},
-      {name:t('较慢的拖动帧','Slower drag frames'),unit:'ms',left:'71.99',right:'46.22',note:t('第 95 百分位包含渲染和等待 GPU 的时间。','The 95th percentile includes rendering and GPU wait time.')},
+      {name:t('拖动帧耗时（中位数）','Drag frame (median)'),unit:'ms', left:'49.97', right:'12.46', note:t('中位耗时减少 37.51 ms，预览仍可选中原图层。','Median drag time fell by 37.51 ms. Strands remain selectable.')},
+      {name:t('拖动帧耗时（P95）','Drag frame (95th percentile)'),unit:'ms',left:'71.99',right:'46.22',note:t('第 95 百分位包含渲染和等待 GPU 的时间。','The 95th percentile includes rendering and GPU wait time.')},
       {name:t('首次同步','First sync'),unit:'ms',left:'32.89',right:'48.04',note:t('首次合批多用 15.15 ms，后续拖动复用批次。','Preparing the batches cost 15.15 ms upfront. Later drags reuse them.')},
       {name:t('渲染组件','Renderers'),unit:'',left:'1,001',right:'6',note:t('六个组件绘制全部预览，每串珠仍可单独编辑。','Six renderers draw the preview. Each strand stays editable.')}
     ];
-    return `<div class="ts-results">${resultsComparison(lang)}<h3>${t('串珠性能','Bead performance')}</h3>
-       <p class="ts-intro">${t('Unity 预览 900 × 650。五行各 200 颗珠，预热 4 帧后测量拖动 20 帧。','Unity preview, 900 × 650. Five rows of 200 beads. Four warm-up frames, then 20 measured drag frames.')}</p>
-       <table class="ts-readings"><thead><tr><th scope="col">${t('实测指标','Measured in Unity')}</th><th scope="col">${t('逐项绘制','Individual')}</th><th scope="col">${t('合并绘制','Batched')}</th></tr></thead><tbody>${metrics.map((v,i)=>`<tr><th scope="row"><button type="button" data-ts-choice="timing" data-ts-index="${i}" aria-controls="ts-timing-${i}" aria-pressed="${selected.timing===i}">${v.name}</button></th><td>${v.left} ${v.unit}</td><td>${v.right} ${v.unit}</td></tr>`).join('')}</tbody></table>
+    const readings=t('1,000 颗珠的绘制对照','Rendering 1,000 beads');
+    return `<div class="ts-results">
+       <div class="result-images result-beads">
+       ${resultPhoto('assets/results/benchmark-board.webp',800,252,t('性能测试用珠板 · 5 行，每行 200 颗','Timing test board · 5 rows of 200'),t('Unity 珠板上排着五行彩珠，画面中共有 1,000 颗。','Five coloured rows across the Unity board contain 1,000 beads in total.'))}
+       ${resultPhoto(path('bead-edges'),1000,800,t('另取 24 颗珠，检查交叠边缘','Separate outline test · 24 beads'),t('放大图展示彩珠靠近或相互交叠时的轮廓。','Coloured beads in the outline test approach and overlap.'))}</div>
+       <div class="result-table" role="region" aria-label="${readings}" tabindex="0"><table class="ts-readings"><caption><span data-project-icon="thread-bead">${readings}</span></caption><thead><tr><th scope="col">${t('指标','Measure')}</th><th scope="col">${t('逐项绘制','Individual')}</th><th scope="col">${t('合批绘制','Batched')}</th></tr></thead><tbody>${metrics.map((v,i)=>`<tr><th scope="row"><button type="button" data-ts-choice="timing" data-ts-index="${i}" aria-controls="ts-timing-${i}" aria-pressed="${selected.timing===i}">${v.name}</button></th><td>${v.left} ${v.unit}</td><td>${v.right} ${v.unit}</td></tr>`).join('')}</tbody></table></div>
        ${metrics.map((v,i)=>{const nums=[v.left,v.right].map(n=>Number(n.replaceAll(',','')));return panel('timing',i,`<div class="ts-metric"><h4>${v.name}</h4>${[t('逐项绘制','Individual'),t('合并绘制','Batched')].map((label,j)=>`<div class="ts-bar"><span>${label}</span><div aria-hidden="true"><i style="width:${Math.max(.5,100*nums[j]/Math.max(...nums))}%"></i></div><b>${[v.left,v.right][j]}${v.unit?' '+v.unit:''}</b></div>`).join('')}<p>${v.note}</p></div>`,lang,v.name)}).join('')}
-       <section class="ts-evidence"><div><h3>${t('串珠轮廓对照','Bead outlines')}</h3><p>${t('24 颗珠，10 个视图。9 张逐像素一致。远景有 0.0275% 的像素至少一个 RGB 通道相差超过 3 级。','24 beads, 10 views. Nine matched pixel for pixel. In the distant view, 0.0275% of pixels differed by over three RGB levels in any channel.')}</p>
-       <div class="ts-records">${['before','after','visual'].map((f,i)=>`<a href="${directory}beads-${f}.json" download>${[t('逐项绘制记录','Individual run'),t('合批记录','Batched run'),t('图像检查','Image checks')][i]} ↓</a>`).join('')}</div></div><div>${zoom('bead-edges',t('靠近与交叠的 24 颗彩珠，保留各自轮廓','Twenty-four beads retain their outlines where they approach and overlap'))}</div></section>
+       <p class="result-note">${t('轮廓验证使用 24 颗珠。合批前后，10 个视图中有 9 个逐像素一致；余下一张远景中，0.0275% 的像素有 RGB 通道相差超过 3 级。','In the 24-bead outline test, nine of ten views matched pixel for pixel. In the remaining distant view, 0.0275% of pixels differed by more than three levels in any RGB channel.')}</p></div>`;
+  }
+
+  function results(lang) {
+    const t=translator(lang);
+    return `<div class="ts-results">${resultsComparison(lang)}
        <section class="ts-review"><h3>${t('道具验证','Prop validation')}</h3><p class="ts-copy">${t('保留布封面、松紧带和 15 道回针绣成的标题。把收纳内页换成五个针法教程，玩家就能在桌边学针。','The cloth cover kept its elastic and 15 backstitched title paths. Five stitch guides replaced the storage pages for players at the repair desk.')}</p>
        <div class="ts-book">${[['book-early',t('收纳针线的旧内页','The original needle case')],['book-revised',t('改成针法手册的内页','The revised stitch handbook')],['book-on-desk',t('在桌边翻开手册学习针法','Open the stitch guide at the desk')]].map(([k,c])=>`<figure>${zoom(k,c)}<figcaption>${c}</figcaption></figure>`).join('')}</div></section></div>`;
   }
@@ -577,5 +583,5 @@
     splits[Number(group.dataset.tsDiff)] = Number(event.target.value);
     group.style.setProperty('--ts-split',event.target.value+'%');
   });
-  window.AliceToolStory = { ellipse, suzanne, fabricBreakdown, cushionRoute, design, trial, results, pattern, featuredWorks };
+  window.AliceToolStory = { ellipse, suzanne, fabricBreakdown, cushionRoute, design, trial, results, beadResults, pattern, featuredWorks };
 })();

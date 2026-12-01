@@ -2,14 +2,14 @@
 .xray-story section { min-width: 0; }
 .xray-story-plate { min-width: 0; }
 .xray-story-plate img { display: block; height: auto; width: 100%; }
-.xray-story-plate .xray-zoom-button { display: block; width: 100%; }
+.xray-story-plate .project-zoom-button { display: block; width: 100%; }
 .xray-transmission-plot { display: block; width: 100%; height: auto; color: var(--ink); fill: currentColor; font: 400 14px/1 'Alegreya', Georgia, serif; }
 .xray-transmission-plot:lang(zh-CN) { font-family: var(--font-body); }
 .xray-transmission-grid { stroke: var(--line); stroke-width: 1; }
 .xray-transmission-axis, .xray-transmission-leader { fill: none; stroke: currentColor; stroke-opacity: .7; stroke-width: 1; }
 .xray-transmission-line { fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }
 .xray-transmission-label { font-size: 16px; font-weight: 500; }
-.xray-lightbox .xray-transmission-plot { width: min(900px, calc(100vw - 66px)); }
+.project-lightbox .xray-transmission-plot { width: min(900px, calc(100vw - 66px)); }
 .xray-story-plate figcaption, .xray-projection-diagram figcaption { text-align: start; }
 .xray-phantom-plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .report-transcript .xray-phantom-plates figure { margin-block: 10px 6px; }

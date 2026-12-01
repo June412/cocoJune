@@ -13,7 +13,7 @@ export default function CyberTravelReport() {
     <h3>{t("A. Intro", "A. 开始界面")}</h3>
     <p>{t("This section introduces the world setting. The user selects a button to enter the world, and the program first enters the Room scene, as shown in Fig. 1.", "开场介绍世界设定，点击按钮后先进入房间，整体路线见图 1。")}</p>
     <ReportFigure folder="travel" files={["Im2.jpg"]} caption={t("Fig. 1. Overall interaction flow between the Intro, Room and Cyber City scenes.", "图 1 · 从开场、现实房间到赛博城市的交互流程。")} />
-    <h3>{t("B. Scene 1 — Room Scene Controls", "B. 场景一 · 房间")}</h3>
+    <h3 data-project-icon="room-screen">{t("B. Scene 1 — Room Scene Controls", "B. 场景一 · 房间")}</h3>
     <p>{t("The input actions for the Room scene are listed in Table I.", "表 1 列出房间中的输入动作。")}</p>
     <div className="report-table"><table>
       <caption>{t("TABLE I · CONTROLS IN ROOM SCENE", "表 1 · 房间操作")}</caption>
@@ -23,7 +23,7 @@ export default function CyberTravelReport() {
         <tr><td>{t("SPACE", "空格")}</td><td>{t("Trigger the storyline: screen switches → vortex texture → enter the Cyber world", "推进剧情：电脑换画面 → 漩涡贴图 → 进入赛博世界")}</td></tr>
       </tbody>
     </table></div>
-    <h3>{t("C. Scene 2 — Cyber City Controls", "C. 场景二 · 赛博城市")}</h3>
+    <h3 data-project-icon="city-towers">{t("C. Scene 2 — Cyber City Controls", "C. 场景二 · 赛博城市")}</h3>
     <p>{t("This is the main scene. During the first 2.5 seconds, a welcome message is shown automatically, followed by the control HUD, as summarized in Fig. 1. Moreover, the full control set for Cyber City is provided in Table II, outlining all available movement, camera, and mode-switch actions.", "进入主场景的前 2.5 秒显示欢迎信息，随后显示操作提示。图 1 概括流程，表 2 列出移动、镜头和模式切换。")}</p>
     <div className="report-table"><table>
       <caption>{t("TABLE II · CONTROLS IN CYBER CITY SCENE", "表 2 · 城市操作")}</caption>
@@ -173,13 +173,13 @@ export default function CyberTravelReport() {
     <h4>{t("4) Rain, Ripples, and Particle System:", "4）雨、涟漪与粒子")}</h4>
     <p><strong>{t("(1) Rain and “Digital Rain”:", "（1）雨与数字雨")}</strong> {t("isRaining controls rain activation. initRain() assigns random position (x, y, z), fall speed, type, and a random offset. Heights are looped with fmod so raindrops recycle within a fixed range.", "isRaining 控制降雨。initRain() 为雨滴指定随机位置、下落速度、类型和初始偏移；高度用 fmod 循环，使雨滴在固定范围内复用。")}</p>
     <p>{t("In drawRainSystem():", "drawRainSystem() 的绘制方式")}</p>
-    <h4>{t("Day / Sunset:", "白天与日落")}</h4>
+    <h4 data-project-icon="sunset">{t("Day / Sunset:", "白天与日落")}</h4>
     <ul>
       <li>{t("Rain is rendered as long thin streaks using GL_LINES.", "用 GL_LINES 将雨滴拉成长细线。")}</li>
       <li>{t("Day uses cool bluish tones; sunset uses warmer orange tones.", "白天偏冷蓝，落日偏暖橙。")}</li>
       <li>{t("Blending uses GL_SRC_ALPHA and GL_ONE_MINUS_SRC_ALPHA.", "混合因子为 GL_SRC_ALPHA 和 GL_ONE_MINUS_SRC_ALPHA。")}</li>
     </ul>
-    <h4>{t("Night:", "夜晚")}</h4>
+    <h4 data-project-icon="night-moon">{t("Night:", "夜晚")}</h4>
     <ul>
       <li>{t("Raindrops split into line streaks and green “0/1” characters (glutBitmapCharacter).", "雨滴混合线状雨丝与绿色的“0/1”字符，字符由 glutBitmapCharacter 绘制。")}</li>
       <li>{t("Character alpha oscillates over time, producing a slight flicker.", "字符透明度随时间震荡，形成轻微闪烁。")}</li>

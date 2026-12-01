@@ -1,5 +1,6 @@
 import type { PropsWithChildren } from 'react'
 import { copy, galleryCategories, workCategories, type WorkCategory } from '../data/content'
+import { assetUrl } from '../data/projectVisuals'
 import { useSite } from '../lib/SiteContext'
 
 export default function SiteLayout({ children, route, projectCategory }: PropsWithChildren<{ route: string; projectCategory?: WorkCategory }>) {
@@ -46,6 +47,7 @@ export default function SiteLayout({ children, route, projectCategory }: PropsWi
           aria-current={route === '/' ? 'page' : undefined}
           aria-label={t('Junyan He — home', 'Junyan He — 首页')}
         >
+          <img className="site-mark" src={assetUrl('favicon.svg?v=64c4738997')} width={34} height={34} alt="" />
           <span className="wordmark" aria-hidden="true" lang="en">JUNYAN HE</span>
         </a>
         <div className="header-navigation">

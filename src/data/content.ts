@@ -154,27 +154,27 @@ export const projects: Project[] = [
     discipline: { en: '2D game · Hand-painted worlds', zh: '2D 游戏 · 手绘场景' },
     period: '01.2026 — Present',
     ongoing: true,
-    role: { en: 'Game designer, artist & developer', zh: '游戏设计 / 美术 / 开发' },
+    role: { en: 'Game & level design · Original art & animation', zh: '游戏与关卡设计 · 原画与角色动作' },
     description: {
       en: 'A hand-painted journey through information overload, tea, and a slower way of living.',
       zh: '在手绘世界中穿过信息过载，用一杯茶的时间找回生活的节奏。',
     },
     overview: {
-      en: 'A hand-painted 2D narrative platformer combining Chinese tea rituals with text-based storytelling. A V-shaped level connects the downward pull of information overload with an uphill journey powered by collected focus.',
-      zh: '一款结合中国茶文化与文字叙事的手绘 2D 平台游戏。V 形关卡将信息过载带来的下行过程，与消耗专注力的上行旅程连接起来。',
+      en: 'In an old city alley, a teahouse keeper sets out two cups. Share a pot of tea, then step into the Flicker Guest’s memories. Inside, a factory plays one short video after another.',
+      zh: '《心绪茶寮》里，旧巷的茶寮主理人摆出两只小杯。分饮一壶茶后，你从闪屏客的视角走进记忆。那里有一座工厂，一条接一条地播放着短视频。',
     },
     contributions: [
       {
-        en: 'Designed a focus system in which short videos, books, and keepsakes affect the uphill journey differently while sharing a capacity limit.',
-        zh: '设计专注力系统：短视频、书籍和纪念物在共享容量限制下，对上行探索产生不同影响。',
+        en: 'I adapted Chaozhou gongfu tea for two cups and designed three ways the guest could respond on returning to the table.',
+        zh: '我把潮州工夫茶的待客节奏改编成双杯泡茶交互，并设计了回到茶桌时的三种回应。',
       },
       {
-        en: 'Implemented a multi-stage tea-brewing system, scoring warming, pouring, decanting, and serving to unlock areas and memory clues.',
-        zh: '开发多阶段泡茶系统，对温器、注水、出汤和奉茶进行加权评分，以解锁区域和记忆线索。',
+        en: 'I arranged the platforms by hand and revised the deep factory around a single downhill journey and an uphill return.',
+        zh: '我手工摆放平台，把深层工厂反复调整成一段顺带下行、再逆带爬回来的路线。',
       },
       {
-        en: 'Created 2D art and animations in Photoshop, Procreate, Spine, and After Effects, and integrated them with cameras and interaction feedback in Unity.',
-        zh: '使用 Photoshop、Procreate、Spine 和 After Effects 制作美术与动画，并在 Unity 中整合镜头和交互反馈。',
+        en: 'I supplied the original paintings and character poses, and led design iteration in Unity.',
+        zh: '我绘制了原画和角色动作，并主导关卡与玩法在 Unity 里的迭代。',
       },
     ],
     tools: ['Unity', 'Photoshop', 'Procreate', 'Spine', 'After Effects'],

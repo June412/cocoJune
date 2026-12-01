@@ -8,8 +8,9 @@
   flex-direction: column;
   align-items: center;
 }
-.site-name { display: inline-flex; justify-content: center; padding: 4px 12px; color: var(--ink); text-decoration: none; }
-.wordmark { font-family: var(--font-hand); font-weight: 700; font-size: 32px; line-height: 1.1; }
+.site-name { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 4px 12px; color: var(--ink); text-decoration: none; }
+.site-mark { display: block; flex: none; width: 34px; height: 34px; }
+.wordmark { white-space: nowrap; font-family: var(--font-hand); font-weight: 700; font-size: 32px; line-height: 1.1; }
 .header-navigation { display: grid; gap: 8px; width: 100%; margin-top: 28px; }
 .main-nav, .secondary-nav { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 24px; min-height: 40px; }
 .main-nav a, .secondary-nav a { display: inline-flex; align-items: center; padding: 8px 3px; font-size: var(--nav-size); line-height: 1.25; color: var(--ink); text-decoration: none; }
@@ -41,6 +42,7 @@
 }
 
 @media (max-width: 360px) {
+  .site-name { gap: 6px; padding-inline: 4px; }
   .main-nav { gap: 0 12px; }
   .main-nav a:lang(en) { font-size: 20px; padding-inline: 0; }
   .secondary-nav--works { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0 10px; }

@@ -51,7 +51,7 @@
 .xray-plates--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .xray-plates--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .xray-showcase .xray-plates figure { justify-self: center; min-width: 0; max-width: 100%; margin: 0; }
-.xray-plates .xray-zoom-button { display: block; width: 100%; max-width: 100%; margin-inline: auto; padding: 0; cursor: zoom-in; }
+.xray-plates .project-zoom-button { display: block; width: 100%; max-width: 100%; margin-inline: auto; padding: 0; cursor: zoom-in; }
 .xray-plates img { width: 100%; height: auto; margin: auto; }
 .xray-plates figcaption { text-align: center; }
 .xray-film .alice-video-cues {

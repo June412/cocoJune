@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import type { Language, ProjectId } from '../data/content'
 import { useSite } from '../lib/SiteContext'
+import { ProjectImageZoomProvider } from './ProjectImageZoom'
 
 declare global {
   interface Window {
@@ -20,6 +21,6 @@ export default function ProjectReader({ id, children }: { id: ProjectId; childre
   }, [id, language])
   return <div className="thread-layout">
     <div ref={host} className="thread-host" data-project={id} />
-    <div ref={article} className="thread-copy">{children}</div>
+    <div ref={article} className="thread-copy"><ProjectImageZoomProvider>{children}</ProjectImageZoomProvider></div>
   </div>
 }

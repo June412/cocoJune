@@ -1,7 +1,7 @@
 import { useState, type KeyboardEvent } from 'react'
 import ProjectOpening from '../components/ProjectOpening'
 import { useSite } from '../lib/SiteContext'
-import { XrayImageZoomProvider } from './xray/XrayImageZoom'
+import { SphereResults } from './ProjectFindings'
 import { XrayAnatomyViewer, XrayVolumeViewer } from './xray/XrayViewers'
 import { XrayFilm, XrayShowcase } from './xray/XrayShowcase'
 import { XrayFindings, XrayProcess } from './xray/XrayStory'
@@ -50,7 +50,7 @@ function XrayModels() {
 
 export default function XrayPage() {
   const { t } = useSite()
-  return <XrayImageZoomProvider>
+  return (
     <article className="graphics-report xray-page">
       <a className="eyebrow" href="#/projects/category/tools">← {t('Graphics & tools', '图形与工具')}</a>
       <ProjectOpening id="xray-overview" project="x-ray" title="Volumetric X-ray" film={<XrayFilm />}>
@@ -72,6 +72,7 @@ export default function XrayPage() {
         <XrayProcess />
         <XrayShowcase />
         <XrayFindings />
+        <SphereResults />
         <nav className="xray-reading-links" aria-label={t('Continue browsing', '继续浏览')}>
           <a href={projectHref + '#xray-overview'}
             onClick={() => { if (window.location.hash === projectHref + '#xray-overview') focusChapter('xray-overview') }}>
@@ -81,5 +82,5 @@ export default function XrayPage() {
         </nav>
       </div>
     </article>
-  </XrayImageZoomProvider>
+  )
 }

@@ -85,7 +85,7 @@ export default function GreetingCardReport() {
     </ul>
     <h3>{t("Title Text", "标题")}</h3>
     <p>{t("At the bottom of the cover, the main title uses simple scaling to create a perspective effect—objects appear larger when closer. Each character (“2”, “0”, “T”, “H”, heart) is drawn as a pixel grid defined by strings of ’0’ and ’1’. To keep the pixel style while adding depth, lower pixel rows are scaled slightly wider than upper ones, forming an isosceles trapezoid that gives the title a sense of 3D feeling.", "底部的“2”“0”“T”“H”和心形都以 0、1 字符串构成像素网格。靠近底部的行略宽于顶部，形成等腰梯形，使标题有向观者展开的透视感。")}</p>
-    <h3>{t("Cat Character", "小猫")}</h3>
+    <h3 data-project-icon="wave-paw">{t("Cat Character", "小猫")}</h3>
     <p>{t("The function drawHero() draws a small cat whose head and body slowly grow and shrink to look like breathing. Its tail also moves left and right in a gentle swing. These movements are made using sine functions.", "drawHero() 用正弦函数微调头和身体的大小，让小猫像在呼吸，尾巴也会轻轻左右摆动。")}</p>
     <ul>
       <li>{t("breath controls the subtle scaling of the head and body.", "breath 控制头部和身体的细微缩放。")}</li>
@@ -117,7 +117,7 @@ export default function GreetingCardReport() {
     <ReportFigure folder="card" files={["Im8.png"]} caption={t("Figure 7 Triangular flags placeholder.", "图 7 · 三角旗。")} />
     <h3>{t("Balloons", "气球")}</h3>
     <p>{t("Each balloon is made of a round body, a small darker triangular knot, a bright highlight, and a thin line as the string. The balloons float slowly over time, and their vertical movement changes slightly with x-position to make the motion less uniform. Three layouts are used—center, top edge (after camera moves), and sides—with lower density to keep buildings and text clear.", "气球由圆形主体、较深的三角绳结、高光和细绳组成。不同横坐标使用略有差别的上下浮动。中央、镜头移动后的顶边及两侧各有一套布局，密度控制在不遮住建筑和文字的程度。")}</p>
-    <h3>{t("Buildings", "校园建筑")}</h3>
+    <h3 data-project-icon="campus-panorama">{t("Buildings", "校园建筑")}</h3>
     <p>{t("The figure below shows the construction of the building section, which mainly includes the shadow, four main building parts, and the stone monument.", "下图拆解建筑群的投影、四组主要楼体和校名石碑。")}</p>
     <ReportFigure folder="card" files={["Im9.png"]} caption={t("Figure 8 Buildings.", "图 8 · 校园建筑。")} />
     <ul>
@@ -136,14 +136,14 @@ export default function GreetingCardReport() {
       <li><strong>{t("Trees", "树木")}</strong><br />{t("Trees use block shapes to match the pixel style. The canopy is made of stacked color blocks from light to dark for shading, and the trunk is a simple vertical rectangle.", "树冠使用从亮到暗的叠层色块，树干用竖直矩形，让植被延续整体像素风格。")}</li>
     </ul>
     <ReportFigure folder="card" files={["Im10.png"]} caption={t("Figure 9 Tuft and Clumps.", "图 9 · 草束与草丛。")} />
-    <h3>{t("Dark Mask and Flashlight Effect", "暗部遮罩与手电光")}</h3>
+    <h3 data-project-icon="find-light">{t("Dark Mask and Flashlight Effect", "暗部遮罩与手电光")}</h3>
     <p>{t("After all background elements are drawn, a semi-transparent black layer covers the whole scene.", "绘制完所有背景后，叠加半透明的全屏黑色层。")}</p>
     <p>{t("The stencil buffer is divided into circular zones centered on the flashlight: the outermost area is 0, the rings are 1–4, and the bright center is 5. During rendering, the program draws full-screen black rectangles for each zone, setting different alpha values: darkest outside, lighter toward the center, and none in the middle. This forms a smooth light gradient with soft edges and a bright focus at the center.", "模板缓冲以手电中心划分圆形区域：外侧为 0，四个环带为 1–4，亮心为 5。各区叠加不同透明度的黑色矩形，外侧最暗，越靠近中心越亮，中心不遮黑，由此得到软边光斑。")}</p>
     <ReportFigure folder="card" files={["Im11.png"]} caption={t("Figure 10 Five-ring stencil flashlight (placeholder).", "图 10 · 五圈模板手电。")} />
     <h2 id="fireworks" data-thread-chapter>{t("Fireworks", "烟花庆典")}</h2>
     <p>{t("The following picture stands for the overall celebration scene.", "下图为完整的庆典场景。")}</p>
     <ReportFigure folder="card" files={["Im12.png"]} caption={t("Figure 11 Celebration scene.", "图 11 · 庆典场景。")} />
-    <h3>{t("Fireworks System", "烟花系统")}</h3>
+    <h3 data-project-icon="firework">{t("Fireworks System", "烟花系统")}</h3>
     <ul>
       <li>{t("Each firework has three stages: launch, burst, and fade, all controlled by a particle system to create dynamic effects.", "烟花分为发射、绽放和消散三个阶段，均由粒子系统控制。")}</li>
       <li>{t("launchRocket() creates and moves rockets upward to random heights defined by spawnFireworkBurst(), ensuring explosions occur in the upper half of the screen.", "launchRocket() 将火箭送到 spawnFireworkBurst() 选出的随机高度，让烟花在画面上半部绽放。")}</li>

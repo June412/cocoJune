@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import SiteLayout from './layouts/SiteLayout'
 import ProjectReader from './components/ProjectReader'
 import ProjectBrief from './pages/ProjectBrief'
+import BetweenSipsPage from './pages/BetweenSipsPage'
 import HomePage from './pages/HomePage'
 import { ProjectsPage } from './pages/WorkPages'
 import ResearchPage from './pages/ResearchPage'
@@ -102,7 +103,8 @@ export default function App() {
   if (route === '/') page = <HomePage />
   else if (detailProject?.id === 'holdlight') page = <HoldLightPage />
   else if (detailProject?.id === 'x-ray') page = <XrayPage />
-  else if (detailProject?.id === 'between-sips' || detailProject?.id === 'perspective-freeze') page = <ProjectBrief id={detailProject.id} />
+  else if (detailProject?.id === 'between-sips') page = <BetweenSipsPage />
+  else if (detailProject?.id === 'perspective-freeze') page = <ProjectBrief />
   else if (detailProject && isReportId(detailProject.id))
     page = <GraphicsReportPage id={detailProject.id} title={detailProject.title} />
   else if (route === '/projects' || workCategory)

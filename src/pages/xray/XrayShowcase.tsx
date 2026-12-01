@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { StitchedVideo } from '../../components/ProjectDemoVideo'
 import { assetUrl } from '../../data/projectVisuals'
 import { useSite } from '../../lib/SiteContext'
-import { XrayZoomButton } from './XrayImageZoom'
+import { ProjectZoomButton } from '../../components/ProjectImageZoom'
 import './showcase.css'
 
 type Text = readonly [english: string, chinese: string]
@@ -56,9 +56,9 @@ function Plates({ plates, layout }: { plates: Plate[]; layout: 'single' | 'pair'
       const src = media(plate.file + '.webp')
       const displayWidth = Math.min(plate.width, 340 * plate.width / plate.height)
       return <figure key={plate.file} style={{ width: displayWidth }}>
-        <XrayZoomButton src={src} caption={detail}>
+        <ProjectZoomButton src={src} caption={detail}>
           <img src={src} alt={detail} width={plate.width} height={plate.height} loading="lazy" decoding="async" />
-        </XrayZoomButton>
+        </ProjectZoomButton>
         <figcaption>{label}</figcaption>
       </figure>
     })}

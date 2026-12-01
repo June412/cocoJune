@@ -1,5 +1,6 @@
 @import '/styles/site-chrome.css';
 @import '/styles/project-annotations.css';
+@import '/styles/project-results.css';
 
 @font-face {
   font-family: 'Cardenio Modern';
@@ -248,16 +249,20 @@ a.research-row h3 { color: var(--link); text-decoration: underline; text-underli
 .lightbox figcaption { margin-top: 12px; text-align: center; font-size: var(--small-size); }
 .about-biography { max-width: 640px; margin: 0 auto 60px; text-align: center; }
 .about-biography h1 { margin-bottom: 22px; }
-.about-biography p { font-size: var(--label-size); margin-top: 16px; }
-.about-biography p { font: 400 21px/1.55 var(--font-body); }
+#main-content .home-page p {
+  font-family: 'Patrick Hand', 'Portfolio brush', 'Kaiti SC', KaiTi, cursive;
+  font-weight: 400;
+}
+.about-biography p { margin-top: 16px; font-size: 21px; line-height: 1.55; }
 .about-biography p:lang(zh-CN) { line-height: 1.9; }
 .about-link-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
 .about-link-list li { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 34px; min-height: 76px; }
 .about-link-list p { font-size: var(--body-size); line-height: 1.5; overflow-wrap: anywhere; }
-.about-link-list a[lang='en'] { font-family: var(--font-hand); font-weight: 700; font-size: 30px; }
-.about-illustration { display: block; width: 76px; color: var(--ink); }
-.about-illustration svg, .about-illustration img { width: 100%; aspect-ratio: 1; object-fit: contain; }
-.about-illustration img, .project-illustration img, .holdlight-resource img { filter: var(--line-art-filter); }
+.about-link-list a { font-family: var(--portfolio-heading); font-weight: 700; text-transform: uppercase; }
+.portfolio-icon { display: block; flex: none; aspect-ratio: 1; object-fit: contain; color: var(--ink); }
+.about-link-list .portfolio-icon { width: 76px; height: auto; }
+.text-link > .portfolio-icon { width: 25px; height: 25px; }
+.project-illustration img, .holdlight-resource .project-sketch { filter: var(--line-art-filter); }
 .not-found h1 { margin-block: 20px; }
 @media (hover: hover) and (pointer: fine) {
   a:hover { color: var(--link-hover); }
@@ -304,8 +309,7 @@ a.research-row h3 { color: var(--link); text-decoration: underline; text-underli
   .about-biography p { font-size: 19px; }
   .about-link-list { gap: 28px; }
   .about-link-list li { grid-template-columns: 54px minmax(0, 1fr); gap: 18px; min-height: 60px; }
-  .about-illustration { width: 54px; }
-  .about-link-list a[lang='en'] { font-size: 26px; }
+  .about-link-list .portfolio-icon { width: 54px; }
 }
 @media (max-width: 360px) {
   .project-entry { grid-template-columns: minmax(0, 1fr) 64px; gap: 18px 16px; }

@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import { copy } from '../data/content'
 import { aboutLinks } from '../data/aboutLinks'
-import AboutIllustration from '../components/AboutIllustration'
+import PortfolioIcon from '../components/PortfolioIcon'
 import { useSite } from '../lib/SiteContext'
 
 export default function HomePage() {
@@ -27,7 +27,7 @@ export default function HomePage() {
       <ul className="about-link-list" aria-label={t('Find me and my work', '联系方式与作品入口')}>
         {aboutLinks.map((item) => (
           <li key={item.id}>
-            <AboutIllustration item={item} />
+            <PortfolioIcon id={item.id} />
             <p>
               {copy(item.intro, language)}
               <a

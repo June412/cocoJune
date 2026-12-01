@@ -1,6 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { useSite } from '../../lib/SiteContext'
-import { XrayZoomButton } from './XrayImageZoom'
+import { ProjectZoomButton } from '../../components/ProjectImageZoom'
 
 const radiusMm = 20
 const attenuationPerMm = 0.02
@@ -88,9 +88,9 @@ export default function SphereTransmissionFigure() {
     '理论曲线按 128 个横向位置采样。中心射线穿过球体的路径长 40 mm，衰减系数 μ = 0.02 mm⁻¹，对应透射率为 exp(−0.8) ≈ 0.449。',
   )
   return <figure className="xray-story-plate" id="xray-sphere-profile">
-    <XrayZoomButton graphic={<TransmissionPlot />} caption={caption}>
+    <ProjectZoomButton graphic={<TransmissionPlot />} caption={caption}>
       <TransmissionPlot />
-    </XrayZoomButton>
+    </ProjectZoomButton>
     <figcaption>{caption}</figcaption>
   </figure>
 }

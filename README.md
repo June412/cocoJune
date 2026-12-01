@@ -34,6 +34,7 @@ npm run preview   # 预览构建结果，需先运行 build
 | `#/projects/tinyroomies/design-document` | TinyRoomies 英文游戏设计文档 |
 | `#/projects/tinyroomies/joinery` | TinyRoomies 中文榫卯调研 |
 | `#/projects/alice`              | Alice 修补游戏、项目短片和制作署名 |
+| `#/projects/between-sips`       | 《心绪茶寮》双语作品集、完整实机演示、茶席分镜与深浅层关卡设计。也可双击 `public/projects/between-sips/index.html` 离线打开 |
 | `#/projects/textile-toolkit`    | Textile Studio 工具案例、工作台、作品与使用测试 |
 | `#/projects/alice/:chapter`     | 兼容旧书签，定位至新版游戏案例的相应章节或英文技术详解 |
 | `#/projects/holdlight`          | HoldLight 项目介绍、演示、在线作品集、海报与论文  |
@@ -99,7 +100,7 @@ alice: {
 
 两篇 Computer Graphics 作业的页首作品名和报告一级章节标题（如 Introduction）使用手绘字体 Cardenio Modern Bold。英文章节小标题（如 A. Intro）、项目介绍、正文、表格与图注使用本地可变字体 Alegreya，保留 17px 正文字号和 1.7 倍行高。中文介绍保持原有字体。授权文件为 `public/fonts/Alegreya-OFL.txt`。
 
-英文采用 Adam Gryu 网站所用字体的 **Cardenio Modern Bold**，作者 Nils Cordes。项目名和首页链接句子以 30px 为基准，行高 1.5；中文采用系统中文字体，并使用更适合中文阅读的字号。字体从作者的 [DaFont 页面](https://www.dafont.com/cardenio-modern.font) 下载，并以原文件本地加载，无外部字体请求。保留字体包内 `public/fonts/Cardenio Modern License.txt`，页脚展示作者和许可链接。字体未修改。
+英文标题采用 Adam Gryu 网站所用的 **Cardenio Modern Bold**，作者 Nils Cordes。项目名和首页入口句子的英文以 30px 为基准，行高 1.5。首页中文手写字使用本地马善政字体和中文字号。Cardenio Modern 从作者的 [DaFont 页面](https://www.dafont.com/cardenio-modern.font) 下载，并以原文件本地加载，无外部字体请求。保留字体包内 `public/fonts/Cardenio Modern License.txt`，页脚展示作者和许可链接。字体未修改。
 
 ## 配色与首页
 
@@ -107,10 +108,10 @@ alice: {
 - 可可棕色正文与线稿：`#5B4035`。
 - 孔雀蓝链接：`#007697`，悬停为 `#005C78`。
 - 首页使用“小手绘 → 一句话 → 带下划线的链接”，包括项目、GitHub、CV、研究、画廊、邮箱。
-- 简介加入 “You can also call me June.”；英文简介使用支持真正小写字形的 Patrick Hand，保留正常的句首及专有名词大写。姓名 JUNYAN HE 使用原来的 Cardenio Modern 粗体，标题、导航和链接列表也沿用 Cardenio Modern。Patrick Hand 从 Google Fonts 官方字体服务下载，本地文件与 OFL 许可证位于 `public/fonts/PatrickHand-Regular.ttf`、`public/fonts/PatrickHand-OFL.txt`；来源与作者见 https://github.com/google/fonts/tree/main/ofl/patrickhand 。
+- 简介中的 “You can also call me June.”、其余英文简介和六行入口里的棕色文字都使用章节导航同款 Patrick Hand，保留句首和专有名词的大小写。姓名 JUNYAN HE、标题和主导航沿用 Cardenio Modern。蓝绿色链接使用标题同款粗体，英文以大写显示。Patrick Hand 的本地文件及许可证位于 `public/fonts/PatrickHand-Regular.ttf` 和 `public/fonts/PatrickHand-OFL.txt`。[Google Fonts 字体来源](https://github.com/google/fonts/tree/main/ofl/patrickhand)
 - HoldLight 的项目入口打开站内介绍页，论文 DOI 可在研究页的发表列表中找到。
 - 在 `src/data/aboutLinks.ts` 中编辑文案与链接；给条目添加 `illustration: 'illustrations/about-cv.png'` 即可替换占位图标。建议透明底 400×400 PNG 或 SVG，显示尺寸约 54–76px。
-- 六枚首页小图标分别是手柄、猫咪电脑、简历纸张、书本、画笔、爱心信封，已按项目插画的粗线笔触绘制，并统一显示为可可棕色。透明 PNG 保存于 `public/illustrations/home-*-line-v1.png`，完整内置 image_gen 提示词及修订记录见 `output/imagegen/home-icon-prompts.json`；`src/components/AboutIllustration.tsx` 中的旧 SVG 仍作为未配置图片时的备用草图。
+- 首页和项目页共用 `src/components/PortfolioIcon.tsx`。手柄按键、书签、画中的山与太阳、信封爱心都用和线稿相同的可可棕色（`#5B4035`）实心填充。GitHub 使用官方猫形标志和右上三笔短线。原始透明图保存在 `public/illustrations/home-*-line-v1.png`，绘制提示词和修订记录见 `output/imagegen/home-icon-prompts.json`。
 
 ## 内容维护
 
