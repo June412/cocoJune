@@ -30,8 +30,8 @@ function section(id,zh,en,subzh,suben,body) {
 }
 const compare=(a,b,zh,en)=>`<figure class="study"><div class="compare" style="--split:50%">${img(M[b],t(zh,en)+' · '+t('调整后','After'))}<div class="compare-top">${img(M[a],t(zh,en)+' · '+t('调整前','Before'))}</div><span class="compare-line"></span><span class="compare-handle">↔</span><span class="compare-label before">${t('调整前','Before')}</span><span class="compare-label after">${t('调整后','After')}</span><input type="range" min="0" max="100" value="50" aria-label="${esc(t('拖动比较：','Compare: ')+t(zh,en))}"></div><figcaption class="caption">${t(zh,en)}<span>${t('拖动分界线','Drag to compare')}</span></figcaption></figure>`;
 const sectionOrder = page === 'game'
-    ? ['overview','arrival','play','doll','mechanics','accessibility','project-results']
-    : ['overview','workflow','cushion','cases','works','bridge','trial','results','making-credits','project-results'];
+    ? ['overview','arrival','play','doll','mechanics','accessibility','demo','project-results']
+    : ['overview','workflow','cushion','cases','works','bridge','trial','results','project-results'];
 const legacyViews = {design:'overview', interaction:'play', technology:'doll', guide:'workflow', archive:'trial'};
 const projectName = page === 'game' ? 'Alice, Mending Workshop' : 'Textile Studio';
 let unmountThread;
@@ -45,25 +45,17 @@ function mountView() {
         try { history.replaceState(history.state, '', url); } catch { /* File URLs can still open the project. */ }
     }
     const source = document.createElement('template');
-    source.innerHTML = page === 'game' ? game() : toolkit() + projectCredits();
+    source.innerHTML = page === 'game' ? game() : toolkit();
     const sections = new Map([...source.content.children].map(node => [node.id, node]));
     unmountThread?.();
     document.title = projectName + ' — Junyan He';
     document.getElementById('app').innerHTML = shell();
     const main = document.getElementById('main');
     main.append(...sectionOrder.map(id => sections.get(id)));
-    const film = main.querySelector('.opening-media video');
-    window.AliceAdmissions.addOpeningCaptions(film, lang, page);
+    main.querySelectorAll('.opening-media video, #demo video').forEach(film =>
+        window.AliceAdmissions.addOpeningCaptions(film, lang, page));
     if (page === 'toolkit') main.insertAdjacentHTML('beforeend', `<footer class="reader-footer"><button type="button" class="case-print" data-print>${t('打印项目 / PDF','Print project / PDF')}</button></footer>`);
     unmountThread = window.ProjectThread.mount(document.querySelector('.thread-host'), main, lang);
-}
-
-function projectCredits(){
-    return `<section id="making-credits" data-thread-chapter class="making-credits" aria-labelledby="making-title">
-        <h2 id="making-title">${t('制作署名','Credits')}</h2>
-        ${para('我设计了布艺工作流程，选择材质，并在 Unity 中检验成品的外观和手感。Codex 协助整理 Blender 资产、实现 Unity 交互和做自动化检查。','I designed the textile workflow, selected the materials, and tested the finished pieces in Unity. Codex assisted with Blender asset preparation, Unity interactions, and automated checks.')}
-        ${para('《夜航》抱枕上的帆船图案由一位同学设计，制作过程的配图在 Unity 中复现。','A classmate designed the sailboat on the Night Crossing cushion. I recreated the process images in Unity.')}
-    </section>`;
 }
 
 function resultSection(title, context, body) {
@@ -133,19 +125,52 @@ function openingMedia(kind, name, artwork) {
         <figure class="opening-media"><video width="1280" height="720" controls playsinline preload="none" poster="${clip}.webp" aria-label="${label}"><source src="${clip}.mp4" type="video/mp4"><a href="${clip}.mp4">${label}</a></video></figure>`;
 }
 
+function cushionWorkflow() {
+    const steps = [
+        ['model',1,t('准备模型','Set up the model'),t('导入工作副本，选择要加工的网格区域。','Import a working copy and select a mesh region.')],
+        ['fabric',3,t('铺设织物','Build the fabric'),t('选择织物，调节织纹比例与方向。','Choose a fabric and set its weave scale and direction.')],
+        ['applique',4,t('裁出贴布','Cut an appliqué'),t('在曲面上画出闭合轮廓，为贴布选材。','Trace a closed patch and give it its own fabric.')],
+        ['embroidery',5,t('绣出枝叶','Embroider the motif'),t('沿布面画线，调整线径和针距。','Draw the stem and leaves. Set the thread size and stitch spacing.')],
+        ['edge',6,t('处理布边','Finish the edge'),t('缝合内外两道边，可在图层中返回修改。','Bind both edges, then use Layers to revise individual seams.')],
+        ['export',8,t('保存与导出','Save and export'),t('保存可编辑外观，将成品导出为 Unity 包、OBJ 或 PNG。','Save an editable Look and export the result as a Unity package, OBJ or PNG.')]
+    ];
+    return `<nav class="portfolio-stages" aria-label="${t('从白模到道具','From a blank mesh to a game prop')}"><h3>${t('从白模到道具','From blank mesh to game prop')}</h3><ol>${steps.map(([image,step,title,note]) =>
+        `<li><a href="#cushion-step-${step}"><img src="assets/portfolio/workflow-${image}.webp" width="656" height="195" loading="lazy" alt=""><strong>${title}</strong></a><p>${note}</p></li>`
+    ).join('')}</ol></nav>`;
+}
+
+function gameDemo() {
+    const frames = [
+        ['收到包裹','The parcel arrives'],['检查熊猫的耳朵','Inspect Panda’s ear'],['翻开藏针教程','Open the ladder-stitch guide'],
+        ['挑选缝线颜色','Choose a thread colour'],['准备填充棉','Prepare the stuffing'],['缝回旧皇冠','Refit the original crown'],
+        ['检查修好的 Alice','Inspect the mended Alice'],['核对委托清单','Read the repair checklist'],['固定脸颊亮片','Secure the cheek sequin'],
+        ['检查脸颊裂口','Inspect the torn cheek'],['回到工作垫','Return to the work mat'],['在窗前挂牌','Hang the open sign']
+    ];
+    const videoLabel = t('Alice 与小国王熊猫实机演示','Alice and Little King Panda gameplay');
+    return `<portfolio-demo-gallery lang="${lang}" heading="external">${frames.map(([zh,en],i) => {
+        const src = 'assets/portfolio/game-demo-' + String(i+1).padStart(2,'0') + '.webp';
+        const label = t(zh,en);
+        return `<figure slot="frame"><button type="button" class="image-button" data-story-image="${src}" data-caption="${esc(label)}" data-image-group="game-demo" data-image-index="${i}" aria-label="${esc(t('放大','Enlarge')+' · '+label)}"><img src="${src}" width="856" height="482" loading="lazy" decoding="async" alt="${esc(label)}"></button><figcaption>${label}</figcaption></figure>`;
+      }).join('')}
+      <figure slot="video"><div><video controls playsinline preload="none" width="1280" height="720" poster="assets/admissions/alice-overview.webp" aria-label="${videoLabel}"><source src="assets/admissions/alice-overview.mp4" type="video/mp4"><a href="assets/admissions/alice-overview.mp4">${videoLabel}</a></video></div><figcaption>${videoLabel}</figcaption></figure>
+      </portfolio-demo-gallery>${window.AliceAdmissions.download(lang)}`;
+}
+
 function toolkit(){return `
 <header id="overview" data-thread-chapter data-thread-start class="project-opening">${openingMedia('textile','Textile Studio','textile-toolkit-line-v3')}<div class="hero-intro opening-copy"><h2 class="project-overview-title">${t('项目概览','Overview')}</h2>
 <p class="lead">${t('我想让道具制作者能直接在 Unity 模型上缝纫。这个工作台把贴布、绣线和包边留在各自的图层，成品可以导出给游戏使用。','I wanted prop artists to be able to sew directly on a Unity model. This workbench keeps felt, embroidery and binding on editable layers and exports the finished piece.')}</p>
 <p class="project-connection">${t(
-    `我用这个工作台制作了游戏《<a href="${href('game')}">Alice · Mending Workshop</a>》里的布面针法手册。`,
-    `I used this workbench to make the cloth-bound stitch guide that players open in <a href="${href('game')}">Alice · Mending Workshop</a>.`
+    `我从自己的手缝玩偶 Alice 开始设计这套工具。我想试试，能否在 Unity 中保留布面手作的质感。我负责工具流程、织物材质与几何，并把<a href="#bridge">五件成品</a>放进了<a href="${href('game')}">《Alice 修补工坊》</a>。`,
+    `I started with Alice, the doll I sewed by hand. Could a Unity prop keep the feel of handmade cloth? I designed the workbench, textile materials and geometry, then furnished <a href="${href('game')}">Alice, Mending Workshop</a> with <a href="#bridge">five finished pieces</a>.`
 )}</p>
+${window.AliceAdmissions.film(lang,'toolkit')}
 </div>
 
 </header>
 
 ${section('workflow','工作台','Workbench','','',`
 ${window.AliceWorkbenchGuide.render(lang)}
+${cushionWorkflow()}
 <section class="project-notes" id="workbench-notes"><h3>${t('针迹绘制','Stitch paths')}</h3>
 <ol class="ts-path-flow">
 <li><b class="sketched-label">${sketch('set-scale')}${t('标定尺寸','Set the scale')}</b><span>${t('导入模型副本，按实物毫米数标定。','Import a working copy and set its size in millimetres.')}</span></li>
@@ -165,7 +190,7 @@ ${section('cushion','刺绣抱枕','Cushion study','','',(() => {
     return `
 ${window.AliceToolStory.cushionRoute(lang,sketch)}
 ${craftRow('导入抱枕白模','Import the blank cushion',
-    para('把模型拖入「模型资源」，命名后点「导入并开始」。','Drop the model into Model asset, name it and choose Import and start.'),
+    para('在 Tools › Textile Studio 打开工作台。把模型拖进模型资源框，命名后导入工作副本。铺布前核对材质槽与子网格数量。','Open Tools › Textile Studio. Drop the model into Model asset, name it and import a working copy. Before applying fabric, check that each submesh has a material slot.'),
     capture('import',656,189,'模型资源与名称。','Model asset and name.'),
     capture('input',1440,1125,'原始抱枕网格。','Original cushion mesh.'))}
 ${craftRow('按毫米确定尺寸','Set the physical size',
@@ -269,11 +294,12 @@ const workshop = workshopAtmosphere();
 const points=(...items)=>`<ul class="mending-points">${items.map(([zh,en])=>`<li>${t(zh,en)}</li>`).join('')}</ul>`;
 return `
 <header id="overview" data-thread-chapter data-thread-start class="project-opening">${openingMedia('alice','Alice, Mending Workshop','alice-line-v7')}<div class="hero-intro opening-copy"><h2 class="project-overview-title">${t('项目概览','Overview')}</h2><p class="lead">${t('这是一个从手缝玩偶 Alice 开始的修补游戏。玩家在同一张工作台上完成两份委托。','A repair game inspired by Alice, the doll I sewed by hand. Two commissions share one work mat.')}</p>
-${points(['Alice · 补棉、交替落针，控制拉线张力。','Alice · Pack the cheek, alternate needle placement and control thread tension.'],['熊猫 · 沿用学过的针法，逐行钩回耳朵上的线圈。','Panda · Reuse the stitch and hook the dropped ear loops back row by row.'])}
+${para('我负责修补玩法和声音交互。两份委托都从同一个问题开始：修心爱的旧玩具时，哪些地方应该留下？','I designed the repair gameplay and audio interactions. Both commissions start with one question: when you mend a much-loved toy, which details should stay?')}
 <p class="project-connection">${t(
-    `玩家翻开的布面针法手册，是我用自己开发的 Unity 布艺工具 <a href="${href('toolkit')}">Textile Studio</a> 制作的。`,
-    `I made the cloth-bound guide that teaches players their first stitch with <a href="${href('toolkit')}">Textile Studio</a>, my textile tool for Unity.`
+    `玩家在同一张桌旁使用<a href="#workshop-pieces">工作垫、工具袋、针法手册、窗帘和营业挂牌</a>。五件道具都出自我的 Unity 布艺工具 <a href="${href('toolkit')}">Textile Studio</a>。`,
+    `The <a href="#workshop-pieces">mat, tool organiser, stitch handbook, curtain and open sign</a> all came from <a href="${href('toolkit')}">Textile Studio</a>, my Unity workbench.`
 )}</p>
+<p class="project-connection"><a href="#demo">${t('查看实机画面与下载 Mac 试玩版','View gameplay captures and download the Mac demo')} ↓</a></p>
 </div><div class="overview-exhibits">
 ${story.overview(`<div class="craft-origins">${photo('alicePhysical',t('手缝原作','Hand-sewn Alice'))}${photo('aliceCurrent',t('游戏模型','Game model'))}</div>`)}
 ${window.AliceDollOrbit.gallery(lang)}
@@ -319,6 +345,7 @@ ${section('accessibility','无障碍','Accessibility','','',story.accessibility(
         t('等待确认入针','Entry pending'),t('出针后记入针数','Exit confirms the stitch'),M.clothEntry.width+'/'+M.clothEntry.height),
     photo('accessibility',t('两份委托共用的辅助设置','Comfort settings for both commissions'))
 ))}
+${section('demo','游戏演示','Game demo','','',gameDemo())}
 ${keyboardResults()}
 `}
 
@@ -371,33 +398,36 @@ mountReader();
 }
 function switchLanguage(nextLanguage) {
     if (lang === nextLanguage) return;
-    syncReader();
     const nextUrl = new URL(location.href);
     nextUrl.searchParams.set('lang',nextLanguage);
-    // Rebuild the translated page around the passage the reader is looking at.
-    const line = readerLine();
-    const underHeader = document.elementFromPoint(innerWidth/2,Math.min(line,innerHeight-1));
-    const oldAnchor = underHeader?.closest('main [id]') || currentSection;
+    const activeLink = document.querySelector('.thread-nav a[aria-current="location"]');
+    const chapter = activeLink && document.getElementById(activeLink.hash.slice(1));
+    // Follow the same reading line as the chapter rail, including on the compact layout.
+    const line = Math.min(128, document.documentElement.clientHeight * .18);
+    const hit = document.elementFromPoint(innerWidth/2, Math.ceil(line))?.closest('main [id]');
+    const oldAnchor = chapter?.contains(hit) ? hit : chapter;
     const rect = oldAnchor?.getBoundingClientRect();
     const fraction = rect?.height ? (line-rect.top)/rect.height : 0;
     const atStart = window.scrollY < 2;
-    const hashSection = document.getElementById(location.hash.slice(1))?.closest('main > section, main > header');
-    if (!atStart && currentSection && hashSection!==currentSection) nextUrl.hash=currentSection.id;
+    if (!nextUrl.hash && !atStart && chapter) nextUrl.hash=chapter.id;
     try { localStorage.setItem('alice-language', nextLanguage); } catch {}
-    try { history.replaceState(null, '', nextUrl.href); }
+    try { history.replaceState(history.state, '', nextUrl.href); }
     catch { location.replace(nextUrl.href); return; }
     const material = document.querySelector('[data-material][aria-pressed="true"]')?.dataset.material;
+    const demoIndex = document.querySelector('portfolio-demo-gallery')?.index;
     lang = nextLanguage;
     render();
     if(Number(material)>0)showMaterial(Number(material));
-    const anchor = oldAnchor && document.getElementById(oldAnchor.id);
-    if(atStart)window.scrollTo(0,0);
-    else if(anchor){
+    if (demoIndex > 0) document.querySelector('portfolio-demo-gallery')?.show(demoIndex, false);
+    // The site chrome restores its back link after this dispatch. Measure the rebuilt page afterwards.
+    requestAnimationFrame(() => {
+        if (lang !== nextLanguage || location.hash !== nextUrl.hash) return;
+        if (atStart) { window.scrollTo({top:0, behavior:'instant'}); return; }
+        const anchor = oldAnchor && document.getElementById(oldAnchor.id);
+        if (!anchor) return;
         const translated = anchor.getBoundingClientRect();
-        window.scrollBy(0,translated.top+fraction*translated.height-readerLine());
-    }
-    syncReader();
-
+        window.scrollBy({top:translated.top+fraction*translated.height-line, behavior:'instant'});
+    });
 }
 
 let printState=null;
@@ -569,30 +599,10 @@ function drawModal() {
 }
 function moveModal(delta){if(!activeModal)return;modalIndex=(modalIndex+delta+activeModal.images.length)%activeModal.images.length;drawModal()}
 function closeModal(){document.querySelector('.lightbox').close()}
-let readerSections=[], currentSection, mediaVisibilityObserver, scrollFrame=0;
-const readerInset = 16;
-function readerLine(){ return readerInset + 4; }
-
-function syncReader() {
-    if(!readerSections.length)return;
-    let section=readerSections[0];
-    for(const candidate of readerSections){
-        if(candidate.getBoundingClientRect().top>readerLine())break;
-        section=candidate;
-    }
-    if(section===currentSection)return;
-    currentSection?.classList.remove('current-topic');
-    currentSection=section;
-    section.classList.add('current-topic');
-}
-function queueReaderUpdate(){
-    if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;syncReader();});
-}
+let mediaVisibilityObserver;
 function mountReader(){
     mediaVisibilityObserver?.disconnect();
-    readerSections=Array.from(document.querySelectorAll('main > header, main > section'));
-    currentSection=null;
-    document.documentElement.style.setProperty('--reader-head', readerInset + 'px');
+    document.documentElement.style.setProperty('--reader-head', '16px');
     // Keep the player and its cues active while they are still on screen.
     mediaVisibilityObserver=new IntersectionObserver(entries=>{
         for(const entry of entries){
@@ -600,10 +610,9 @@ function mountReader(){
             entry.target.querySelectorAll('video,audio').forEach(clip=>{if(!clip.paused)clip.pause();});
         }
     });
-    for(const section of readerSections){
+    for(const section of document.querySelectorAll('main > header, main > section')){
         if(section.querySelector('video,audio'))mediaVisibilityObserver.observe(section);
     }
-    syncReader();
 }
 
 // Older links into the retired appendix now open the corresponding case-study chapter.
@@ -617,6 +626,11 @@ const toolkitReportChapters = {
 };
 function openFragment(initial=false){
     let id=location.hash.slice(1);
+    if (page === 'toolkit' && id === 'making-credits') {
+        id = 'trial';
+        try { history.replaceState(history.state, '', '#' + id); } catch {}
+        initial = true;
+    }
     if (page === 'toolkit' && id === 'ts-design-0') id = 'editing-sewn-piece';
     if (id === 'technical-report' || id.startsWith('report-')) {
         const chapters = page === 'game' ? gameReportChapters : toolkitReportChapters;
@@ -652,11 +666,7 @@ function openFragment(initial=false){
         if(initial||aside||needsReveal||hiddenPanel||deepWork)target.scrollIntoView({block:'start',behavior:'instant'});
         if(deepWork){target.focus({preventScroll:true});target.click();}
     }
-    syncReader();
 }
-window.addEventListener('scroll',queueReaderUpdate,{passive:true});
-window.addEventListener('resize',queueReaderUpdate);
-window.addEventListener('pageshow',queueReaderUpdate);
 window.addEventListener('hashchange',()=>openFragment());
 document.addEventListener('play',event=>{
     if(!event.target.matches('main video, main audio'))return;

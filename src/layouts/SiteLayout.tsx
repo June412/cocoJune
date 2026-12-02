@@ -105,7 +105,7 @@ export default function SiteLayout({ children, route, projectCategory }: PropsWi
         </div>
       </header>
       <main id="main-content" className={route.startsWith('/gallery') ? 'gallery-main' : undefined} tabIndex={-1}>
-        <div key={route} className="page-transition">
+        <div key={route.startsWith('/portfolio') ? '/portfolio' : route} className="page-transition">
           {children}
         </div>
       </main>

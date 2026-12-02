@@ -1,0 +1,26 @@
+#main-content:has(.portfolio-book) { width: min(1180px, calc(100% - 40px)); }
+.portfolio-book { color: var(--ink); font: 400 17px/1.5 var(--font-body); }
+.book-heading, .book-controls, .portfolio-book figcaption, .book-zoom header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.book-heading { flex-wrap: wrap; margin-bottom: 20px; }
+.book-heading p, .portfolio-book figcaption { font-size: 16px; }
+.book-heading h1 { margin: 4px 0; font: 700 clamp(30px, 5vw, 54px)/1.12 var(--portfolio-heading); }
+.book-heading a { font-weight: 600; }
+.book-controls { margin: 0 0 12px; padding-block: 8px; border-block: 1px solid var(--line); }
+.book-controls :is(button, select), .book-zoom button { min-height: 42px; font: inherit; }
+.book-controls button, .book-zoom button { padding: 5px 10px; color: var(--link); }
+.book-controls button:disabled { color: var(--muted); opacity: .6; cursor: default; }
+.book-controls select { width: min(60%, 430px); min-width: 0; padding: 5px 7px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); }
+.book-plate { display: block; width: 100%; padding: 0; cursor: zoom-in; box-shadow: 0 3px 10px #59422e22; }
+.book-plate img { display: block; width: 100%; aspect-ratio: 2; }
+.portfolio-book figcaption { flex-wrap: wrap; margin-top: 10px; }
+.book-zoom { width: min(97vw, 1700px); max-width: 97vw; padding: 0; color: var(--ink); background: var(--paper); border: 1px solid var(--line); }
+.book-zoom::backdrop { background: #31271de6; }
+.book-zoom header { padding: 4px 14px; }
+.book-pan { height: min(77dvh, 1120px); overflow: auto; overscroll-behavior: contain; }
+.book-pan img { display: block; width: max(100%, 2739px); max-width: none; height: auto; }
+@media (max-width: 600px) {
+  #main-content:has(.portfolio-book) { width: calc(100% - 24px); }
+  .book-controls { gap: 4px; }
+  .book-controls button { padding-inline: 4px; }
+  .book-controls select { flex: 1; }
+}

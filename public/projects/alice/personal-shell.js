@@ -16,6 +16,7 @@
     try { return localStorage.getItem(storageKey) } catch { return null }
   }
   function remember(language) {
+    try { sessionStorage.setItem(storageKey, language) } catch { /* The file reader may disable session storage. */ }
     try { localStorage.setItem(storageKey, language) } catch { /* Links also carry the language. */ }
   }
 
@@ -59,7 +60,7 @@
     const endLink = document.querySelector('[data-project-return]')
     if (endLink) {
       endLink.href = backLink.href
-      endLink.textContent = zh ? '← 返回游戏与 XR' : '← Back to games & XR'
+      endLink.textContent = zh ? '← 返回' + category[2] : '← Back to ' + category[1]
     }
     const link = ([route, en, cn], current) =>
       `<a href="${url(route)}"${current ? ' aria-current="location"' : ''}>${zh ? cn : en}</a>`
@@ -159,6 +160,12 @@
   }
   localizeLinks()
   if (technical && !tinyRoot) document.title += ' — Junyan He'
+
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return
+    const restored = new URL(location.href).searchParams.get('lang')
+    if (isLanguage(restored) && restored !== language) setLanguage(restored)
+  })
 
   // The source reader may have followed a deep link before the site header
   // acquired its fonts and final size. Only finish the initial jump if the

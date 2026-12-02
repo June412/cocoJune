@@ -40,6 +40,7 @@ const css = String(styles[0].source)
 const template = await readFile(resolve(root, 'index.html'), 'utf8')
 const html = template
   .replaceAll('="/thread-rail/', '="./public/thread-rail/')
+  .replaceAll('="/demo-gallery/', '="./public/demo-gallery/')
   .replaceAll('="/styles/', '="./public/styles/')
   .replaceAll('href="/favicon.', 'href="./public/favicon.')
   .replace('</head>', () => `<style>${css}</style>\n  </head>`)

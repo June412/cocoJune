@@ -3,6 +3,7 @@ import { copy } from '../data/content'
 import { aboutLinks } from '../data/aboutLinks'
 import PortfolioIcon from '../components/PortfolioIcon'
 import { useSite } from '../lib/SiteContext'
+import { portfolioPDF } from './PortfolioBook'
 
 export default function HomePage() {
   const { language, t } = useSite()
@@ -23,6 +24,10 @@ export default function HomePage() {
             '我用 Unity、代码和 Blender 做东西，也会画画、拍照。这里放着我的项目和一些日常创作。',
           )}
         </p>
+        <nav className="home-portfolio" aria-label={t('Portfolio book', '作品集画册')}>
+          <a href="#/portfolio/1">{t('Browse my portfolio', '翻阅我的作品集')}</a>
+          <a href={portfolioPDF} download="Junyan-He-Portfolio.pdf">{t('Download PDF · 28 pages', '下载 PDF · 28 页')}</a>
+        </nav>
       </div>
       <ul className="about-link-list" aria-label={t('Find me and my work', '联系方式与作品入口')}>
         {aboutLinks.map((item) => (

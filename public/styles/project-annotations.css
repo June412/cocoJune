@@ -8,8 +8,15 @@
   --table-rule: #ad996f;
   --process-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M2 9h31m-7-6 7 6-7 6' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-/* Project documents and the main site share the same editorial type, including translated chapters. */
-:is(#main-content, #main) :is(h1,h2,h3,h4,h5,h6) { font-family: var(--portfolio-heading) !important; }
+/* Titles and chapter names use the portfolio lettering. The smaller labels
+   inside a project use the same reading face as its captions and tables. */
+:is(#main-content, #main) :is(h1,h2,h3) { font-family: var(--portfolio-heading) !important; }
+:is(#main-content, #main) :is(h4,h5,h6) { font-family: var(--portfolio-prose) !important; }
+:is(#main-content, #main) :is(.project-overview-title, .chapter-name, .story-intro h2, .sips-chapter > h2, .case-results > h2, h2[data-thread-chapter]) {
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
 :is(#main-content, #main) :is(p,li,dd,dt,th,td,figcaption,blockquote) { font-family: var(--portfolio-prose); }
 .thread-copy .project-title-row {
   display: flex; align-items: center; justify-content: flex-start; gap: clamp(12px, 2.5cqi, 36px);

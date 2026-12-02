@@ -336,3 +336,32 @@ body.personal-alice {
     .personal-alice #main .illustrated-steps > li > :first-child { width: min(100%, 210px); }
   }
 }
+.personal-alice .portfolio-stages { margin-block: 2rem; }
+.personal-alice .portfolio-stages ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+.personal-alice .portfolio-stages ol { padding: 0; list-style: none; }
+.personal-alice .portfolio-stages li,
+.personal-alice .trial-perspective,
+.personal-alice .trial-perspective blockquote { min-width: 0; margin: 0; }
+.personal-alice .portfolio-stages img { display: block; width: 100%; height: auto; }
+.personal-alice .portfolio-stages a { display: block; }
+.personal-alice .portfolio-stages strong { display: block; margin-top: .4rem; }
+.personal-alice .portfolio-stages li p { margin: .25rem 0 0; }
+.personal-alice #demo portfolio-demo-gallery { padding-inline: 2%; }
+.personal-alice #main #demo .personal-video-host > :is(video, .personal-video-tools) { width: 100%; margin: 0; }
+.personal-alice #main #demo [slot="video"] figcaption { margin-top: .9rem; }
+.personal-alice #demo .admission-game-download { margin-top: 1rem; }
+.personal-alice .trial-perspective { padding: .5rem 1rem; border-inline-start: 2px solid #98825f; }
+.personal-alice .trial-perspective figcaption { font-size: .9em; }
+.personal-alice .loom-build-notes summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.personal-alice .loom-cell-reading { display: block; margin-block: .65rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .personal-alice .portfolio-stages ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+}
+@media (max-width: 350px) {
+  .personal-alice .portfolio-stages ol { grid-template-columns: 1fr; }
+}

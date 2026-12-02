@@ -278,9 +278,10 @@
       ['crossing-portholes',t('穿出舷窗','Thread the portholes'),t('直径 9 mm，间隔 26 mm。','9 mm pearls, 26 mm apart.')],
       ['crossing-layers',t('重开作品','Reopen the scene'),t('七个可编辑工艺层。','Seven editable craft layers.')]
     ];
-    return `<div class="sequence-spread crossing-study"><section class="ts-session"><div><h3 data-project-icon="night-moon">${t('《夜航》抱枕','Night Crossing')}</h3><p>${t('同学设计了一只星夜帆船抱枕。试用任务是保存、重开并单独移动一片帆。','A classmate designed a boat cushion. The task was to save, reopen and move one sail.')}</p>
+    return `<div class="sequence-spread crossing-study"><section class="ts-session"><div><h3 data-project-icon="night-moon">${t('《夜航》抱枕','Night Crossing')}</h3><p>${t('我请一位使用 Unity 的同学设计一只抱枕，保存、重开后单独移动一片帆。她选了星光下的帆船。','I asked a classmate who uses Unity to design a cushion, save it, reopen it and move one sail. She chose a boat sailing by starlight.')}</p>
+      <figure class="trial-perspective"><blockquote>${t('“我想画一只在星光下航行的小船。开始时我只点了一下，还在想船身到哪里去了。我喜欢可以单独移动一片帆。我会重画下面那道波浪，它看起来和第一道太像了。”','“I wanted a little boat sailing by starlight. At first I clicked once and wondered where the hull was. I liked being able to shift one sail. I’d draw the lower wave again. It looks too much like the first.”')}</blockquote><figcaption>${t('作品集中对试用者视角的情境重述','Reconstructed tester perspective from the portfolio')}</figcaption></figure>
       <h4>${t('由此修改的教学','Changes to the tutorial')}</h4><ul><li>${t('选布前检查两个材质槽。','Check both material slots first.')}</li><li>${t('完整示范按住、描边、松开。','Demonstrate hold, trace and release.')}</li></ul></div><div>${plateFigure('crossing-session',t('用 Textile Studio 试作抱枕','Trying Textile Studio during the cushion session'))}</div></section>
-       <section class="ts-trial-process"><h3>${t('帆船制作步骤','Night Crossing workflow')}</h3><p>${t('同学设计图案与顺序。以下是 AI 在 Unity 中复现的操作。','Design and sequence by the classmate. Screens show an AI reconstruction in Unity.')}</p>
+       <section class="ts-trial-process"><h3>${t('帆船制作步骤','Night Crossing workflow')}</h3><p>${t('上方照片记录试用现场。下方八组画面在试用后依据同学的图案与操作顺序，于 Unity 中复现。','The photograph above documents the session. The eight steps below were reconstructed in Unity afterwards, following the classmate’s design and sequence.')}</p>
        <ol class="illustrated-steps">${checkpoints.map(([asset,name,copy])=>`<li>${zoom(asset,name)}<div><h4>${name}</h4><p>${copy}</p></div></li>`).join('')}</ol></section>
       <section class="ts-night" aria-label="${t('探索抱枕上的工艺','Explore the cushion by craft')}">
         <div class="ts-night-hero"><div class="ts-night-figure" role="group" aria-label="${t('选择图中部位','Choose a part of the cushion')}">
@@ -458,10 +459,16 @@
             ${browseImage('loom',i,labels,lang,'ts-loom-patterns',canvas,true)}
             <div class="ts-colour-keys" role="group" aria-label="${t('选择图案颜色','Select a pattern colour')}">${chart.palette.map(([rgb,zh,en],index)=>`<button type="button" data-tone="${index}" style="--tone:${rgb}" aria-label="${t(zh,en)}" title="${t(zh,en)}" aria-pressed="false"><i></i></button>`).join('')}</div>
             <label class="ts-isolate"><input type="checkbox"> ${t('只看这一色','Isolate this colour')}</label>
+            <output class="loom-cell-reading" aria-live="polite" aria-atomic="true"></output>
           </alice-loom-chart>
           <div class="ts-chart-build"><div class="ts-chart-pictures">
             ${detailComparison}${plateFigure(craft.result,craft.title)}
-          </div><p>${craft.element} ${i?t('62 × 35 格，共 2,170 颗。','62 × 35 cells · 2,170 beads.'):t('34 × 42 格，共 1,428 针。','34 × 42 cells · 1,428 stitches.')}</p>
+          </div><p>${craft.element} ${i?t('62 × 35 格，共 2,170 颗。每格横纵各 4.9 mm，珠孔环向 16 段、截面 12 段。','62 × 35 cells make 2,170 beads at 4.9 mm pitch on both axes. Each ring has 16 segments around its opening and 12 around its cross-section.'):t('34 × 42 格，共 1,428 针。横向间距 4.9 mm，纵向 4.85 mm。线圈两脚伸进下一行，形成交扣的 V 字。','34 × 42 cells make 1,428 stitches at a pitch of 4.9 mm across and 4.85 mm vertically. Each loop reaches into the next row to interlock the Vs.')}</p>
+          <details class="loom-build-notes"><summary>${t('色格怎样变成几何体','How a cell becomes geometry')}</summary><ol>
+            <li>${t('取色格中心的颜色，RGB 各通道量化为 16 级。跳过不透明度不超过 10% 的色格。','Sample the centre of the cell, round each RGB channel to 16 levels and skip cells at or below 10% opacity.')}</li>
+            <li>${t('以图表中央为原点、从底部数行，沿模型深度轴投射到布面，再沿表面法线抬高纱线或珠子。','Measure from the chart centre, counting rows from the bottom. Cast along the model depth axis to find the cloth, then lift the element along the surface normal.')}</li>
+            <li>${t('同色每 180 格合成一份网格；草莓用 11 份网格容纳 1,428 针。修改后重新构建；若某一点落到布面外，就保留上一次的图案。','Group up to 180 same-colour cells per mesh. The strawberry’s 1,428 stitches fit in 11 meshes. An edit rebuilds the pattern. If a point misses the cloth, the previous pattern stays in place.')}</li>
+          </ol></details>
           </div></div>`,lang,craft.title);
       }).join('')}</div>`;
   }
@@ -481,7 +488,10 @@
       const width=rows[0].length,height=rows.length,cell=12;
       canvas.width=width*cell;
       canvas.height=height*cell;
-      let col=Math.floor(width/2),row=Math.floor(height/2);
+      const isKnit=this.dataset.chart==='strawberry';
+      const english=this.lang==='en';
+      const reading=this.querySelector('.loom-cell-reading');
+      let col=isKnit?10:Math.floor(width/2),row=isKnit?height-28:Math.floor(height/2);
       function draw() {
         const tone=Number(rows[row][col]);
         ctx.fillStyle='#f1f1e9';
@@ -498,6 +508,12 @@
         ctx.strokeStyle='#162b21';ctx.lineWidth=3;ctx.strokeRect(x+.5,y+.5,cell-1,cell-1);
         ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.strokeRect(x+2.5,y+2.5,cell-5,cell-5);
         keys.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===tone)));
+        const column=col+1, bottomRow=height-row;
+        const mm=(number)=>Number(number.toFixed(3)).toString();
+        const xMm=mm((column-(width+1)/2)*4.9);
+        const yMm=mm((bottomRow-(height+1)/2)*(isKnit?4.85:4.9));
+        reading.textContent=(english?`Column ${column}, row ${bottomRow}`:`第 ${column} 列，第 ${bottomRow} 行`) +
+          ` · ${palette[tone][english?2:1]} · X ${xMm} mm · Y ${yMm} mm`;
       }
       on(canvas,'click',event=>{
         const rect=canvas.getBoundingClientRect();

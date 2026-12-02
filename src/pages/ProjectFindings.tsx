@@ -36,31 +36,6 @@ export function HoldLightResults() {
   </ResultsSection>
 }
 
-export function BrewingResults() {
-  const { t } = useSite()
-  return <ResultsSection title={t('Brewing outcomes', '泡茶结果')} context={t(
-    'Two playthroughs used the same light Tieguanyin. The serving screen shows what the player can do next.',
-    '两次游玩选了同一款清香铁观音。上茶时，结算画面会告诉玩家接下来能做什么。',
-  )}>
-    <div className="result-images">
-      <ResultFigure file="between-sips/results/empty-cups.webp" width={1400} height={814}
-        title={t('Empty cups', '空杯上茶')}
-        alt={t('The Chinese serving screen shows empty cups and offers a fresh brew.', '空杯的结算界面提示「尚未成茶」，可以重新调茶。')}
-        note={t('With no tea served, brewing again returned the player to tea selection.', '没有茶入杯，选择重新调茶后回到选茶界面。')} />
-      <ResultFigure file="between-sips/results/spirit-score.webp" width={1400} height={814}
-        title={t('Spirit tea · 99.7/100', '灵茶 · 99.7 分')}
-        alt={t('The Chinese Spirit tea screen shows a 99.7 score and dialogue choices for both dream worlds.', '灵茶结算画面显示总分 99.7，并列出通往深层、浅层世界的对话选项。')}
-        note={t('Both replies became available. Choosing to sit with the guest opened the Shallow World.', '两句回应都已开放。这次选择陪客人坐一会儿，进入了浅层世界。')} />
-    </div>
-    <dl className="result-stats" aria-label={t('Spirit tea subscores out of 100, weighted equally', '灵茶四项得分，各占 25%，满分均为 100')}>
-      <div><dt>{t('Water filling', '注水')}</dt><dd>99.9 / 100</dd></div>
-      <div><dt>{t('Steeping', '候茶')}</dt><dd>100 / 100</dd></div>
-      <div><dt>{t('Pouring', '斟茶')}</dt><dd>100 / 100</dd></div>
-      <div><dt>{t('Portion balance', '分杯')}</dt><dd>98.7 / 100</dd></div>
-    </dl>
-  </ResultsSection>
-}
-
 export function FreezeResults() {
   const { t } = useSite()
   return <ResultsSection title={t('Freeze and collision test', '冻结与碰撞验证')} context={t(

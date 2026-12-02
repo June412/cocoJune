@@ -26,9 +26,9 @@ const featured: Action[] = [
   { plate: 'jump', title: { en: 'Jump & landing', zh: '跳跃与落地' }, source: 'game', frames: 63, fps: 25,
     description: { en: 'Seven poses trace takeoff, the apex, landing and recovery.', zh: '七个关键姿态依次画出起跳、腾空、落地和站稳。' } },
   { plate: 'run-cycle', title: { en: 'Run cycle', zh: '跑步循环' }, source: 'drawings', frames: 16, fps: 24,
-    description: { en: 'Six drawings show how the guest shifts their weight from one foot to the other while running.', zh: '六张跑步原画展示闪屏客迈步时重心如何在两脚之间转移。' } },
+    description: { en: 'Six drawings show how Evan shifts his weight from one foot to the other while running.', zh: '六张跑步原画展示 Evan 迈步时重心如何在两脚之间转移。' } },
   { plate: 'loss-of-balance', title: { en: 'Loss of balance', zh: '失衡倒地' }, source: 'drawings', frames: 19, fps: 18,
-    description: { en: 'The guest tips sideways, loses their footing and comes to rest on the ground.', zh: '闪屏客身体歪向一侧，脚下失去支撑，最后侧倒在地。' } },
+    description: { en: 'Evan tips sideways, loses his footing and comes to rest on the ground.', zh: 'Evan 身体歪向一侧，脚下失去支撑，最后侧倒在地。' } },
 ]
 
 const studies: Action[] = [
@@ -111,7 +111,7 @@ function ActionStudy({ action }: { action: Action }) {
   return <figure className="sips-action-study">
     <Plate name={action.plate} alt={action.description ? copy(action.description, language) : t('Key poses for ' + title.toLowerCase() + '.', title + '的关键姿态。')} />
     <figcaption>
-      <strong>{title}</strong>
+      <span><strong>{title}</strong><small className="sips-action-source">{copy(sources[action.source], language)}</small></span>
       <ProjectZoomButton className="sips-play-action" label={t('Play', '播放') + ' · ' + title} caption={title}
         graphic={<FramePlayer key={action.plate} action={action} />}>
         <span aria-hidden="true" />{t('Play', '播放')}
@@ -128,18 +128,18 @@ export default function CharacterMotion() {
     <ul className="sips-rig-notes">
       <li><b>{t('Two-Bone IK', '双骨骼 IK')}</b>{t('The knees bend towards the ankle targets while the feet stay planted on landing.', '落地时脚掌贴住地面，膝盖随脚踝目标弯曲。')}</li>
       <li><b>{t('UV-Preserving Deformation', '保留 UV 的网格变形')}</b>{t('The trouser mesh bends at the knee while the painted folds keep their shape.', '裤腿网格绕膝盖弯折，手绘的衣褶纹理随之贴合。')}</li>
-      <li><b>{t('Secondary Motion', '跟随动作')}</b>{t('The hair and the loose tuft follow the head with a slight delay, then settle.', '转头时，头发和翘起的发梢稍晚跟上，再慢慢停住。')}</li>
+      <li><b>{t('Secondary Motion', '跟随动作')}</b>{t('Evan’s hair tips and loose tuft lag behind a turn. A damped spring brings them back into place.', '转头时，发梢和翘起的一缕头发稍晚跟上，再由阻尼弹簧拉回原位。')}</li>
     </ul>
     <details className="sips-fold sips-action-fold">
       <summary>{t('More actions & drawing studies', '更多动作与原画')} · {studies.length}</summary>
       <div className="sips-action-library">{studies.map(action => <ActionStudy key={action.plate} action={action} />)}</div>
     </details>
-    <h3 data-project-icon="dialogue">{t('Guest Expressions', '闪屏客的表情')}</h3>
+    <h3 data-project-icon="dialogue">{t('Guest Expressions', 'Evan 的表情')}</h3>
     <div className="sips-guest-faces">
       {faces.map(([key, en, zh]) => {
         const label = t(en, zh)
         const src = assetUrl('projects/between-sips/motion/expressions/' + key + '.webp')
-        const alt = t('The Flicker Guest · ' + en, '闪屏客 · ' + zh)
+        const alt = t('Evan · ' + en, 'Evan · ' + zh)
         return <figure key={key}>
           <ProjectZoomButton src={src} caption={alt}>
             <img src={src} width={419} height={500} alt={alt} loading="lazy" decoding="async" />

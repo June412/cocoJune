@@ -1,0 +1,57 @@
+/* Frame content stays in its project so original captions, zoom and video controls keep working. */
+portfolio-demo-gallery { display: block; min-width: 0; }
+portfolio-demo-gallery > [slot="frame"],
+portfolio-demo-gallery > [slot="video"] { box-sizing: border-box; min-width: 0; width: 100%; max-width: none; margin: 0; }
+portfolio-demo-gallery > [slot="frame"][hidden] { display: none !important; }
+portfolio-demo-gallery > [slot="frame"] > :is(a, button) { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; }
+portfolio-demo-gallery > [slot="frame"] img,
+portfolio-demo-gallery [slot="video"] video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--demo-aspect, 16 / 9);
+  object-fit: contain;
+}
+portfolio-demo-gallery > [slot="frame"] figcaption { margin: .4rem 0 0; }
+
+:host { display: block; min-width: 0; container-type: inline-size; }
+:host .gallery-title { margin: 0 0 1rem; font: inherit; font-size: 1.5em; font-weight: 700; }
+:host [hidden] { display: none !important; }
+:host .gallery-layout { max-width: 31rem; }
+:host .gallery-layout.with-video {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.85rem, 3cqi, 1.5rem);
+  max-width: 59rem;
+}
+:host .gallery-carousel, :host .gallery-video { min-width: 0; }
+:host .gallery-carousel:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+:host .gallery-frames { position: relative; }
+:host .gallery-controls {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  aspect-ratio: var(--demo-aspect, 16 / 9);
+  pointer-events: none;
+}
+:host .gallery-count {
+  margin-top: .15rem;
+  font-size: .85em;
+  font-variant-numeric: tabular-nums;
+  color: var(--prose-ink, #51473d);
+}
+:host .gallery-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@container (max-width: 36rem) {
+  :host .gallery-layout.with-video { grid-template-columns: minmax(0, 1fr); max-width: 31rem; }
+}
+@media print {
+  :host .gallery-controls { display: none; }
+}

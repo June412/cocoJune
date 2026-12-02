@@ -160,8 +160,8 @@ export const projects: Project[] = [
       zh: '在手绘世界中穿过信息过载，用一杯茶的时间找回生活的节奏。',
     },
     overview: {
-      en: 'In an old city alley, a teahouse keeper sets out two cups. Share a pot of tea, then step into the Flicker Guest’s memories. Inside, a factory plays one short video after another.',
-      zh: '《心绪茶寮》里，旧巷的茶寮主理人摆出两只小杯。分饮一壶茶后，你从闪屏客的视角走进记忆。那里有一座工厂，一条接一条地播放着短视频。',
+      en: 'In an old city alley, a teahouse keeper sets out two cups. Share a pot of tea, then step into Evan’s memories. Inside, a factory plays one short video after another.',
+      zh: '《心绪茶寮》里，旧巷的茶寮主理人摆出两只小杯。分饮一壶茶后，你从 Evan 的视角走进记忆。那里有一座工厂，一条接一条地播放着短视频。',
     },
     contributions: [
       {

@@ -401,3 +401,42 @@
     row-gap: .3rem;
   }
 }
+
+.roomies-case #main .roomies-frames {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: .8rem 1.4rem;
+}
+.roomies-case #main .roomies-frames.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.roomies-case #main .roomies-frames.demo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.roomies-case #main .roomies-frames figure { min-width: 0; margin: 0; }
+.roomies-case #main .roomies-frames img { display: block; width: 100%; height: auto; }
+.roomies-case #main .roomies-frames a { display: block; cursor: zoom-in; }
+.roomies-case #main .roomies-frames figcaption { margin: .35rem 0 0; font-size: .92em; }
+.roomies-case #main .roomies-encounters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.roomies-case #main .roomies-encounters article { border-top: 1px solid var(--line); padding-top: .75rem; }
+.roomies-case #main .roomies-proof { margin-block: 2rem; }
+.roomies-case #main .roomies-proof blockquote { border-inline-start: 3px solid var(--line); margin: 1rem 0; padding-inline-start: 1rem; }
+.roomies-case #main .roomies-branches { margin-block: .75rem 1.6rem; }
+.roomies-case #main .roomies-branches details { padding: .55rem .2rem; border-bottom: 1px solid var(--line); }
+.roomies-case #main .roomies-branches summary { cursor: pointer; color: var(--link); font-weight: 600; }
+.roomies-case #main .roomies-branches details > p { padding-inline-start: 1.15rem; }
+.roomies-case #main .roomies-table-scroll { max-width: 100%; overflow-x: auto; margin-block: 1rem 1.5rem; }
+.roomies-case #main .roomies-table-scroll table { margin: 0; }
+.roomies-case #main .roomies-table-scroll caption { text-align: left; font-weight: 600; padding-block: .4rem; }
+@container project-content (max-width: 660px) {
+  .roomies-case #main .roomies-frames.demo { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .roomies-case #main .roomies-encounters { grid-template-columns: minmax(0,1fr); }
+}
+@container project-content (max-width: 475px) {
+  .roomies-case #main .roomies-frames.three, .roomies-case #main .roomies-frames.demo { grid-template-columns: minmax(0,1fr); }
+  .roomies-case #main .roomies-frames.pair { gap: .5rem; }
+  .roomies-case #main .roomies-table-scroll table:has(th:nth-child(4)) { min-width: 32rem; }
+}
+.roomies-case #main .room-reference-art { display: block; margin-bottom: .65rem; }
+.roomies-case #main .room-reference-art img { width: 100%; height: auto; }

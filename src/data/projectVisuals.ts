@@ -86,6 +86,7 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
   },
   'perspective-freeze': {
     illustration: 'illustrations/perspective-freeze-line-v1.webp',
+    cover: 'projects/perspective-freeze/overview.webp',
     demo: {
       video: 'projects/perspective-freeze/overview.mp4', poster: 'projects/perspective-freeze/overview.webp', aspect: '16 / 9',
       captions: [
@@ -98,7 +99,7 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
     },
     previewBorder: 'blue',
     illustrationAlt: { en: 'A small figure looking at a cube through a frame', zh: '透过取景框看方块的小人' },
-    coverAlt: { en: 'Perspective Freeze VR interaction', zh: 'Perspective Freeze 的 VR 交互' },
+    coverAlt: { en: 'Perspective Freeze prototype still from the board experiment', zh: 'Perspective Freeze 板面冻结实验的原型静帧' },
   },
   'x-ray': {
     illustration: 'illustrations/x-ray-line-v2.webp',

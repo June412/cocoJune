@@ -4,48 +4,6 @@ const translatePage = window.bindProjectTranslation(document.body, window.TinyRo
 const inChinese = () => document.documentElement.lang.startsWith("zh");
 const localText = text => inChinese() ? (window.TinyRoomiesChinese[text] ?? text) : text;
 
-const gallery = [
-  { path: "edition/arrival", sizes: [630, 1157], name: "Arrival at the new home", alt: "The five residents sit inside an open wooden suitcase lined with green felt." },
-  { path: "images/gallery/workshop", name: "The unfolded workshop", alt: "Unity simulator view of the open suitcase, with its turntable between two fold-out work areas." },
-  { path: "images/gallery/tools", name: "The workshop inventory", alt: "A layout of the 22 project tools, fixtures and materials, from the joinery mallet to the wax pad." },
-  { path: "images/gallery/residents", name: "The five residents", alt: "Studio renders of Sprout, Keeper, Page, Archivist and Courier." }
-];
-
-let currentPlate = 0;
-function setPlate(step, animate = true) {
-  currentPlate = (currentPlate + step + gallery.length) % gallery.length;
-  const item = gallery[currentPlate];
-  const [small, large] = item.sizes || [720, 1440];
-  const img = document.getElementById("plate");
-  img.srcset = item.path + "-sm.webp " + small + "w, " + item.path + ".webp " + large + "w";
-  img.src = item.path + ".webp";
-  img.alt = localText(item.alt);
-  if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const incoming = currentPlate;
-    img.decode().then(() => {
-      if (incoming !== currentPlate) return;
-      img.animate([
-        { opacity: .55, transform: `translateX(${Math.sign(step) * 6}px)` },
-        { opacity: 1, transform: "translateX(0)" }
-      ], { duration: 180, easing: "ease-out" });
-    }).catch(() => {});
-  }
-  const link = document.getElementById("plate-target");
-  link.href = item.path + ".webp";
-  link.setAttribute("aria-label", localText("Enlarge project image"));
-  document.getElementById("plate-name").textContent = localText(item.name);
-  document.querySelector(".plate-count").textContent = String(currentPlate + 1).padStart(2, "0") + " / 04";
-}
-document.getElementById("prev-plate").addEventListener("click", () => setPlate(-1));
-document.getElementById("next-plate").addEventListener("click", () => setPlate(1));
-
-document.querySelector(".hero-gallery").addEventListener("keydown", event => {
-  if (event.altKey || event.metaKey || event.ctrlKey) return;
-  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-  event.preventDefault();
-  setPlate(event.key === "ArrowRight" ? 1 : -1);
-});
-
 const detailDialog = document.getElementById("art-detail");
 if (detailDialog) {
   const detailImage = detailDialog.querySelector("img");
@@ -273,7 +231,6 @@ drawingGuide.addEventListener("load", notifyManualLanguage);
 document.addEventListener("tinyroomies-language-change", event => {
   translatePage(event.detail);
   document.title = localText("TinyRoomies — Game design portfolio") + " — Junyan He";
-  setPlate(0, false);
   for (const button of document.querySelectorAll(".enlarge-art")) {
     button.setAttribute("aria-label", (inChinese() ? "放大图片：" : "Enlarge image: ") + button.querySelector("img").alt);
   }

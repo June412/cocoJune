@@ -101,9 +101,10 @@
         function overview(originals) {
             const refs = [
                 ['ref-restory','ReStory','© Mandragora',t('损伤决定修补的次序。','The damage sets the order of work.')],
-                ['ref-assemble','Assemble with Care','© ustwo games',t('物件的来历由主人讲述。','The owner gives the object its history.')]
+                ['ref-assemble','Assemble with Care','© ustwo games',t('物件的来历由主人讲述。','The owner gives the object its history.')],
+                ['../portfolio/coraline-reference','Coraline','© LAIKA, LLC.',t('微缩布景启发了房间尺度。固定在一把椅子的视角上，一根针、一颗纽扣就能占满画面。','The miniature sets informed the scale of the room. From one chair, a single needle or button can fill the view.')]
             ];
-            return `<div class="overview-context"><div><h3>${t('Mina 的布偶','Mina’s doll')}</h3><p>${t('保留她的微笑和旧缎带，为缺失的眼睛挑一颗新纽扣。','Keep her smile and old ribbon. Choose a new button eye.')}</p>
+            return `<div class="overview-context"><div><h3>${t('Mina 的布偶','Mina’s doll')}</h3><p>${t('我手缝的 Alice 有毛线头发、纽扣眼睛和一条旧缎带。它们成了第一份委托的规则：给她选一只新眼睛，保留她的笑容和旧缎带。','The yarn hair, button eyes and old ribbon on my own Alice shaped the first commission. Choose a new eye while keeping the doll’s smile and ribbon.')}</p>
                 <h3>${t('生日熊猫','Birthday Panda')}</h3><p>${t('旧皇冠和脸颊亮片出现在历年的生日照里。补好耳朵，把原来的两件配饰都缝回去。','The crown and cheek sequin appear in years of birthday photos. Mend the ear and sew both originals back on.')}</p>${originals}</div>
                 <section class="game-references"><h3 data-project-icon="research-paper">${t('设计参考','Design references')}</h3><div>${refs.map(([id,title,credit,note])=>`<figure><img src="${root}${id}.webp" width="180" height="132" alt="${escape(title)}" loading="lazy"><figcaption><strong>${title}</strong> ${note}<small>${credit}</small></figcaption></figure>`).join('')}</div></section></div>`;
         }
@@ -185,7 +186,8 @@
             const timing = `<table class="story-metrics"><caption>${t('Unity 编辑器实测 · 1920 × 1080 · 帧耗时中位数','Unity Editor · 1920 × 1080 · median frame time')}</caption>
                  <thead><tr>${[t('固定机位','Fixed camera'),t('关闭薄层','Shells off'),t('开启薄层','Shells on'),t('实际绘制','Shells drawn')].map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>
                  <tr><th scope="row">${t('缝纫近景','Sewing close-up')}</th><td>21.0 ms</td><td>25.9 ms</td><td>17</td></tr>
-                 <tr><th scope="row">${t('工作台全景','Desk view')}</th><td>47.1 ms</td><td>47.9 ms</td><td>0</td></tr></tbody></table>`;
+                 <tr><th scope="row">${t('工作台全景','Desk view')}</th><td>47.1 ms</td><td>47.9 ms</td><td>0</td></tr></tbody></table>
+                 <p>${t('缝纫近景中，两处表面共绘制 17 层，帧耗时中位数增加 4.9 ms。每行使用一个固定机位。','In the sewing close-up, drawing 17 shells across two surfaces added 4.9 ms to the median frame time. Each row uses one fixed camera.')}</p>`;
             const closeEar = compare('ear-surface','ear-shells',t('近景 · 表面着色','Close, surface shading'),t('近景 · 毛线轮廓','Close, yarn breaks the outline'));
             const deskEar = compare('ear-desk-off','ear-desk-on',t('工作台 · 关闭薄层','Desk, shells disabled'),t('工作台 · 开启薄层','Desk, shells enabled'));
             const knit = compare('dress-grid','dress-knit',t('方格织纹','Square weave'),t('交扣的 V 形针脚','Interlocking V stitches'));
@@ -194,12 +196,12 @@
             const needle = compare('needle-unlit','needle-bounce',t('仅调节钢材','Steel adjustment'),t('开启针眼补光','Local threading light'));
             return `<div class="story-block technical-plates">
             ${row('panda-knit',t('01 熊猫的针织耳朵','01 Panda’s knitted ear'),[
-                t('近景：从针织高度图裁出薄层，画出耳缘的毛线。','Close-up · Shells cut from the knit height map give the ear a fuzzy edge.'),
+                t('针靠近时，原模型的耳缘看上去像一片平板。我用针织高度图裁出随耳朵一起变形的薄层，让纱线打破轮廓。','At sewing distance the ear had a flat outline. I cut shells from the knit height map on the moving ear mesh so yarn breaks the silhouette.'),
                 t('远景：纱线细于一个屏幕像素时，薄层淡出，露出基础织纹。','Desk view · Below one pixel, the shells fade into the underlying knit.')
             ],`<div class="compare-pair">${closeEar}${deskEar}</div>${timing}`)}
             ${row('dress-weave',t('02 针织连衣裙','02 A knit dress'),[
                 t('近看能分辨交扣的 V 形针脚和纱线捻纹。','Up close, the interlocking V stitches show the twist of the yarn.'),
-                t('拉远时先淡去捻纹，再减弱针脚起伏。','At a distance, yarn twist fades first, then stitch relief.')
+                t('拉远时，一个像素覆盖好几股纱线。着色器用 fwidth 先淡去捻纹，再减弱 V 形针脚的起伏与对比。','At a distance one pixel covers several yarn twists. The shader uses fwidth to fade the twist first, then soften the relief and contrast of the V stitches.')
             ],`<div class="compare-pair">${knit}<div id="feedback-knit">${compare('knit-near','knit-far','1,000 × 1,000','256 × 256')}</div></div>`)}
             ${row('thread-simulation',t('03 工作线','03 The working thread'),[
                 t('两端固定在布面和针上，28 个节点随重力下垂。','Between cloth and needle, 28 points sag under gravity.'),
@@ -245,6 +247,7 @@
             ]);
             const controls = settingsTable([t('操作','Input'),t('反馈','Response')],[
                 [t('手柄按键','Controller button'),t('按键名跟随实际使用的手柄，忽略摇杆漂移。','Labels follow the controller in use. Stick drift leaves them unchanged.')],
+                [t('键盘焦点','Keyboard focus'),t('纸色填充和侧边标记显示当前选中的控件。','A paper-coloured fill and a mark at the side identify the focused control.')],
                 ['F2',t('暂停修补，回看最近的操作提示，最多 40 条。','Pause the repair and review up to 40 recent cues.')],
                 [t('关闭记录','Close the log'),t('保留当前针数，从同一针继续。','Keep the stitch count and resume where you paused.')]
             ]);
