@@ -276,3 +276,72 @@
 @container project-content (max-width: 36rem) {
   .roomies-case #main #quest-demo portfolio-demo-gallery { margin-inline: 2%; }
 }
+
+/* The three drawings each isolate one condition for seating a joint. */
+.casebook .joint-limits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 26px);
+  margin: 1.25rem 0 2rem;
+}
+.casebook .joint-limits figure { min-width: 0; margin: 0; padding-top: .5rem; border-top: 1px solid var(--line); }
+.casebook .joint-limits svg { display: block; width: 100%; height: 88px; fill: none; stroke: #314c4c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.casebook .joint-limits .joint-wood { fill: #e7cda1; stroke: #745a37; }
+.casebook .joint-limits .joint-limit { stroke: #35828a; stroke-dasharray: 4 4; }
+.casebook .joint-limits .joint-guide { stroke: #708280; stroke-dasharray: 3 4; }
+.casebook .joint-limits .joint-fit { stroke: #447541; fill: #dbe6cf; }
+.casebook .joint-limits .joint-obstacle { stroke: #77685b; fill: #e6e0d4; }
+.casebook .joint-limits .joint-overlap { fill: #b75239; stroke: none; }
+.casebook .joint-limits .joint-warning { stroke: #98422f; }
+.casebook .joint-limits figcaption { line-height: 1.35; }
+.casebook .joint-limits figcaption strong, .casebook .joint-limits figcaption b { display: block; }
+.casebook .joint-limits figcaption b { color: #285d64; font-size: 1.25em; }
+.casebook .joint-limits figcaption p { margin: .3rem 0 0; }
+.casebook .study-number { display: inline-block; margin-inline-end: .3em; color: #286c74; font-variant-numeric: tabular-nums; }
+
+.casebook .branch-cue, .casebook .encounter-cue { margin: .8rem 0 .3rem; font-weight: 700; }
+.casebook .choice-branches { margin: .55rem 0 .4rem; padding: 0; list-style: none; }
+.casebook .choice-branches li {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) 1em minmax(0, 1.35fr);
+  position: relative;
+  align-items: start;
+  column-gap: .35em;
+  padding: .4em 0 .4em 1em;
+  margin: 0;
+  line-height: 1.35;
+}
+.casebook .choice-branches li::before {
+  content: ''; position: absolute; left: .12em; top: 0; bottom: 0; border-left: 1px solid #47939a;
+}
+.casebook .choice-branches li:last-child::before { bottom: auto; height: 1.05em; }
+.casebook .choice-branches li::after {
+  content: ''; position: absolute; left: .12em; width: .6em; top: 1.05em; border-top: 1px solid #47939a;
+}
+.casebook .choice-branches i { color: #286c74; text-align: center; font-family: sans-serif; font-style: normal; }
+.casebook .branch-memory { margin: .3rem 0 0; font-style: italic; }
+
+.casebook .input-comparison { border: 0; margin: 1rem 0 0; min-width: 0; padding: 0; }
+.casebook .input-comparison legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.casebook .input-comparison label { display: inline-flex; align-items: center; gap: .35rem; min-height: 40px; margin: 0 .65rem .6rem 0; cursor: pointer; }
+.casebook .input-comparison label input { margin: 0; accent-color: #286c74; }
+.casebook .input-comparison label:has(:checked) { font-weight: 700; color: #285d64; }
+.casebook .input-comparison label:focus-within { outline: 2px solid #286c74; outline-offset: 3px; }
+.casebook .posture-stage a { display: block; }
+.roomies-case #main .posture-study:has(input[value="standing"]:checked) .posture-seated,
+.roomies-case #main .posture-study:has(input[value="seated"]:checked) .posture-standing { display: none; }
+.casebook .drilling-two figure { margin: 0; max-width: 42rem; }
+.casebook .drilling-two img { display: block; width: 100%; height: auto; }
+.roomies-case #main .drilling-compare:has(input[value="two"]:checked) .drilling-one,
+.roomies-case #main .drilling-compare:has(input[value="one"]:checked) .drilling-two { display: none; }
+@container project-content (max-width: 550px) {
+  .casebook .joint-limits { grid-template-columns: 1fr; }
+  .casebook .joint-limits figure { display: grid; grid-template-columns: minmax(80px, .62fr) minmax(0, 1.4fr); align-items: center; gap: .6rem; }
+  .casebook .joint-limits svg { height: auto; }
+}
+@media print {
+  .casebook .input-comparison label { display: none; }
+  .roomies-case #main .posture-study:has(input:checked) .posture-stage a { display: block; }
+  .roomies-case #main .drilling-compare:has(:checked) .drilling-two { display: block; }
+  .roomies-case #main .drilling-compare:has(:checked) .drilling-one { display: grid; }
+}

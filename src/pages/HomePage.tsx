@@ -9,8 +9,8 @@ export default function HomePage() {
   return (
     <div className="wrapper page-content home-page">
       <div className="about-biography">
-        <h1>{t('Hi, I’m Junyan!', '你好，我是 Junyan！')}</h1>
-        <p>{t('You can also call me June.', '你也可以叫我 June。')}</p>
+        <h1>{t('Hi, I’m Junyan!', '嗨，我是 Junyan！')}</h1>
+        <p>{t('I also go by June.', '我也叫 June。')}</p>
         <p>
           {t(
             'I study Information and Computing Science at Xi’an Jiaotong-Liverpool University. My interests meet in game design, technical art, and interaction research.',

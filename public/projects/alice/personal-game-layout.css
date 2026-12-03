@@ -202,6 +202,49 @@
   display: inline-block; font: inherit; font-size: .68em; margin-inline-start: .2em; line-height: 1.12;
 }
 .personal-alice .overview-exhibits { grid-column: 1 / -1; min-width: 0; }
+.personal-alice #main .workshop-origins { margin-block: .8rem 1rem; }
+.personal-alice #main .workshop-origins p { margin: 0 0 .4rem; }
+.personal-alice #main .workshop-origins ul {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem;
+  padding: 0; margin: 0 0 .65rem; list-style: none;
+}
+.workshop-origins li { min-width: 0; }
+.personal-alice #main .workshop-origins li a {
+  display: grid; grid-template-rows: 64px auto; gap: .25rem; text-align: center;
+  color: var(--ink); font-size: .92rem; line-height: 1.2; text-decoration: none;
+}
+.workshop-origins li img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.workshop-origins li a:is(:hover,:focus-visible) span { text-decoration: underline; }
+.personal-alice #main .studio-project-link {
+  display: inline-flex; align-items: center; gap: .65em; padding: .4em .7em;
+  border: 1px solid var(--link); color: var(--link); font-weight: 600; text-decoration: none;
+}
+.personal-alice #main .studio-project-link:is(:hover,:focus-visible) { text-decoration: underline; }
+@media screen {
+  .personal-alice #main #arrival .story-arrival ol {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px;
+    width: min(100%, 860px); margin: 0 auto; padding: 0;
+  }
+  .personal-alice #main #arrival .illustrated-steps > li {
+    display: grid; grid-template-columns: minmax(0, 1fr); align-items: start;
+    align-content: start; gap: 6px; padding: 0; border: 0;
+  }
+  .personal-alice #main #arrival .illustrated-steps > li::before { content: none; }
+  .personal-alice #main #arrival .illustrated-steps > li > :first-child { width: 100%; }
+  .personal-alice #main #arrival .story-arrival li > .story-image img,
+  .personal-alice #main #arrival .story-damage-pair { width: 100%; aspect-ratio: 16 / 9; }
+  .personal-alice #main #arrival .story-arrival li > .story-image img { height: auto; object-fit: contain; }
+  .personal-alice #main #arrival .story-damage-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .personal-alice #main #arrival .story-damage-pair .story-image { min-width: 0; height: 100%; }
+  .personal-alice #main #arrival .story-damage-pair .story-image img { width: 100%; height: 100%; object-fit: cover; }
+  .personal-alice #main #arrival .story-damage-pair .story-image:last-child img { object-position: 8% center; }
+  @container project-content (max-width: 500px) {
+    .personal-alice #main #arrival .story-arrival ol { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  }
+}
+@media (max-width: 650px) {
+  .personal-alice #main .workshop-origins ul { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
 .overview-context { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; align-items: start; margin-top: 1rem; }
 .overview-context h3, .overview-context p, .game-references figure { margin: 0 0 .4rem; }
 .overview-context p + h3 { margin-top: .75rem; }

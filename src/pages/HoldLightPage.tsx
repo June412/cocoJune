@@ -1,4 +1,4 @@
-import { createElement } from 'react'
+import ProjectFacts from '../components/ProjectFacts'
 import { holdLightPaper } from '../data/content'
 import { assetUrl } from '../data/projectVisuals'
 import PortfolioIcon from '../components/PortfolioIcon'
@@ -17,6 +17,7 @@ export default function HoldLightPage() {
           'HoldLight began as a group project for CPT208, the human–computer interaction course I took in the second semester of my third year. It was where I first began to think seriously about accessibility.',
           'HoldLight 最初是我大三下学期人机交互课程 CPT208 的小组作业。我也是从这门课开始认真关注无障碍设计的。',
         )}</p>
+        <ProjectFacts id="holdlight" />
         <h3>{t('Project resources', '项目资料')}</h3>
         <nav className="holdlight-resources" aria-label={t('Project resources', '项目资料')}>
           <a className="holdlight-resource" href="https://github.com/Yuuu-05/HoldLight" target="_blank" rel="noreferrer">
@@ -53,10 +54,6 @@ export default function HoldLightPage() {
               { sketch: 'hold-route', title: t('Preview the route in layers', '分层预览路线') },
               { sketch: 'audio-cue', title: t('Hear the next hold', '听取下一岩点提示') },
             ]} />
-            {createElement('audio-waveform', {
-              'data-en': 'Route guidance · original demo narration',
-              'data-zh': '路线引导 · 原演示英文解说',
-            }, <audio controls preload="none" src={assetUrl('projects/holdlight/route-guidance-narration.m4a')} aria-label={t('Route guidance narration', '路线引导演示解说')} />)}
           </div>
         </section>
         <section id="holdlight-abstract" data-thread-chapter aria-labelledby="paper-heading" className="study-section">

@@ -138,3 +138,18 @@
   }
   .thread-copy .sketch-strip > li:last-child::after { content:none; }
 }
+
+.thread-copy .opening-copy .overview-facts {
+  display: grid; gap: .25em; margin: .9em 0; padding: 0;
+  font: 400 1rem/1.45 var(--portfolio-prose);
+}
+.thread-copy .overview-facts > div {
+  display: grid; grid-template-columns: .45em 4.5em minmax(0, 1fr);
+  gap: .55em; align-items: baseline;
+}
+.thread-copy .overview-facts > div::before {
+  content: ''; align-self: start; width: .32em; height: .32em;
+  margin-top: .55em; border-radius: 50%; background: var(--note-blue);
+}
+.thread-copy .overview-facts dt { font-weight: 700; }
+.thread-copy .overview-facts dd { margin: 0; }

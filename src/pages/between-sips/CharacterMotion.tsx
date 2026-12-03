@@ -130,10 +130,10 @@ export default function CharacterMotion() {
       <li><b>{t('UV-Preserving Deformation', '保留 UV 的网格变形')}</b>{t('The trouser mesh bends at the knee while the painted folds keep their shape.', '裤腿网格绕膝盖弯折，手绘的衣褶纹理随之贴合。')}</li>
       <li><b>{t('Secondary Motion', '跟随动作')}</b>{t('Evan’s hair tips and loose tuft lag behind a turn. A damped spring brings them back into place.', '转头时，发梢和翘起的一缕头发稍晚跟上，再由阻尼弹簧拉回原位。')}</li>
     </ul>
-    <details className="sips-fold sips-action-fold">
-      <summary>{t('More actions & drawing studies', '更多动作与原画')} · {studies.length}</summary>
+    <section className="sips-study">
+      <h4>{t('Actions & drawing studies', '动作与原画')} · {studies.length}</h4>
       <div className="sips-action-library">{studies.map(action => <ActionStudy key={action.plate} action={action} />)}</div>
-    </details>
+    </section>
     <h3 data-project-icon="dialogue">{t('Guest Expressions', 'Evan 的表情')}</h3>
     <div className="sips-guest-faces">
       {faces.map(([key, en, zh]) => {

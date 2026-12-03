@@ -175,9 +175,8 @@
   .roomies-case .case-story .trn-progression { margin-top: 12px; padding-block: 8px; }
   .roomies-case .case-story .trn-gallery figcaption { min-height: 0; }
   .roomies-case .case-story .story-note { margin-top: 14px; border-block-style: dashed; }
-  .roomies-case .story-note > summary { justify-content: flex-start; gap: .6em; font-size: 17px; min-height: 44px; padding-block: 8px; color: var(--link); }
-  .roomies-case .case-story :is(.making-films, .field-note, .making-full-collection) > summary,
-  .roomies-case .case-story .making-full-collection:not([open]) { max-width: var(--reading-width); margin-inline: auto; }
+  .roomies-case .story-note > h3 { margin: 0; padding-block: 8px; }
+  .roomies-case .case-story :is(.field-note, .making-full-collection) > h3 { max-width: var(--reading-width); margin-inline: auto; }
   .roomies-case .case-story .pp-episode, .roomies-case .pp-history li { padding-block: 14px; border-top-style: dashed; }
   .roomies-case .pp-episode .pp-outcomes { margin-top: 5px; }
   .roomies-case .pp-episode .pp-response { min-height: 0; }
@@ -203,21 +202,15 @@
     background-color: transparent;
   }
   .roomies-case .posture-stage { border: none; }
-  .roomies-case .interactive .posture-stage img:not(.standing-layer) { clip-path: inset(0 0 0 var(--standing-share)); }
-  .roomies-case .interactive .posture-divider { background: var(--ink); }
-  .roomies-case .posture-divider span {
-    color: var(--ink); background: var(--paper); border: 1px solid var(--muted);
-    box-shadow: 0 1px 3px color-mix(in srgb, var(--prose-ink) 14%, transparent);
-  }
-  .roomies-case #main :is(.posture-presets, [data-tool-viewer]) { border: 0; }
-  .roomies-case #main :is(.trn-switch, .pp-switches, .posture-presets) {
+  .roomies-case #main [data-tool-viewer] { border: 0; }
+  .roomies-case #main :is(.trn-switch, .pp-switches) {
     display: flex; gap: 3px 14px; flex-wrap: wrap; border-bottom: 1px dashed var(--line);
   }
-  .roomies-case #main :is(.trn-switch, .pp-switches, .posture-presets) button {
+  .roomies-case #main :is(.trn-switch, .pp-switches) button {
     border: 0; border-bottom: 2px solid transparent; padding: 3px 2px; min-height: 44px;
     background: transparent; color: var(--link); font: 500 16px/1.35 var(--prose);
   }
-  .roomies-case #main :is(.trn-switch, .pp-switches, .posture-presets) :is([aria-pressed=true], [aria-selected=true]) {
+  .roomies-case #main :is(.trn-switch, .pp-switches) :is([aria-pressed=true], [aria-selected=true]) {
     border-color: var(--ink); color: var(--ink); font-weight: 700;
   }
   .roomies-case #main [data-tool-viewer] { color: var(--ink); border-block: 1px dashed var(--line); }
@@ -353,7 +346,7 @@
   .personal-project-bar:lang(zh-CN) nav a { font-size: 13px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .roomies-case :is(.plate-controls, .trn-switch, .posture-presets, .pp-switches) button { transition: color .15s, border-color .15s, transform .15s; }
+  .roomies-case :is(.plate-controls, .trn-switch, .pp-switches) button { transition: color .15s, border-color .15s, transform .15s; }
   .roomies-case .plate-controls button:active { transform: translateY(2px); }
   .roomies-case .tm-resident img { transition: transform .18s ease-out; transform-origin: center 85%; }
   .roomies-case .tm-resident:is(:hover,:focus-visible) img { transform: rotate(-3deg) translateY(-2px); }
@@ -423,9 +416,9 @@
 .roomies-case #main .roomies-proof { margin-block: 2rem; }
 .roomies-case #main .roomies-proof blockquote { border-inline-start: 3px solid var(--line); margin: 1rem 0; padding-inline-start: 1rem; }
 .roomies-case #main .roomies-branches { margin-block: .75rem 1.6rem; }
-.roomies-case #main .roomies-branches details { padding: .55rem .2rem; border-bottom: 1px solid var(--line); }
-.roomies-case #main .roomies-branches summary { cursor: pointer; color: var(--link); font-weight: 600; }
-.roomies-case #main .roomies-branches details > p { padding-inline-start: 1.15rem; }
+.roomies-case #main .roomies-branches article { padding: .55rem .2rem; border-bottom: 1px solid var(--line); }
+.roomies-case #main .roomies-branches h3 { margin: 0; font-weight: 600; }
+.roomies-case #main .roomies-branches p { margin: .35rem 0 0; }
 .roomies-case #main .roomies-table-scroll { max-width: 100%; overflow-x: auto; margin-block: 1rem 1.5rem; }
 .roomies-case #main .roomies-table-scroll table { margin: 0; }
 .roomies-case #main .roomies-table-scroll caption { text-align: left; font-weight: 600; padding-block: .4rem; }

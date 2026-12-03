@@ -23,6 +23,11 @@ function img(a,alt,cls='',lazy=true) {
 }
 const photo=(key,caption,cl='')=>`<figure class="${cl}"><button class="image-button" data-image="${key}" aria-label="${esc(t('放大：','Enlarge: ')+caption)}">${img(M[key],caption)}</button><figcaption class="caption">${caption}<span>↗</span></figcaption></figure>`;
 const href=(p,hash='')=>`${p}.html?lang=${lang}${hash?'#'+hash:''}`;
+function overviewFacts(format, period, role) {
+  return `<dl class="overview-facts"><div><dt>${t('形式','Format')}</dt><dd>${format}</dd></div>
+    <div><dt>${t('时间','Period')}</dt><dd>${period}</dd></div>
+    <div><dt>${t('我的职责','My role')}</dt><dd>${role}</dd></div></dl>`;
+}
 function section(id,zh,en,subzh,suben,body) {
     return `<section id="${id}" data-thread-chapter class="section chapter-start" aria-labelledby="${id}-title"><header class="section-head">
         <h2 class="chapter-name" id="${id}-title">${t(zh,en)}</h2></header>
@@ -158,6 +163,7 @@ function gameDemo() {
 function toolkit(){return `
 <header id="overview" data-thread-chapter data-thread-start class="project-opening">${openingMedia('textile','Textile Studio','textile-toolkit-line-v3')}<div class="hero-intro opening-copy"><h2 class="project-overview-title">${t('项目概览','Overview')}</h2>
 <p class="lead">${t('我想让道具制作者能直接在 Unity 模型上缝纫。这个工作台把贴布、绣线和包边留在各自的图层，成品可以导出给游戏使用。','I wanted prop artists to be able to sew directly on a Unity model. This workbench keeps felt, embroidery and binding on editable layers and exports the finished piece.')}</p>
+${overviewFacts(t('布艺制作工具 · Unity','Textile authoring tool · Unity'),t('2026 年 3 月 — 至今','Mar 2026 — Present'),t('技术美术、工具设计与图形程序开发','Technical art, tool design and graphics programming'))}
 <p class="project-connection">${t(
     `我从自己的手缝玩偶 Alice 开始设计这套工具。我想试试，能否在 Unity 中保留布面手作的质感。我负责工具流程、织物材质与几何，并把<a href="#bridge">五件成品</a>放进了<a href="${href('game')}">《Alice 修补工坊》</a>。`,
     `I started with Alice, the doll I sewed by hand. Could a Unity prop keep the feel of handmade cloth? I designed the workbench, textile materials and geometry, then furnished <a href="${href('game')}">Alice, Mending Workshop</a> with <a href="#bridge">five finished pieces</a>.`
@@ -285,11 +291,9 @@ const workshop = workshopAtmosphere();
 const points=(...items)=>`<ul class="mending-points">${items.map(([zh,en])=>`<li>${t(zh,en)}</li>`).join('')}</ul>`;
 return `
 <header id="overview" data-thread-chapter data-thread-start class="project-opening">${openingMedia('alice','Alice, Mending Workshop','alice-line-v7')}<div class="hero-intro opening-copy"><h2 class="project-overview-title">${t('项目概览','Overview')}</h2><p class="lead">${t('这是一个从手缝玩偶 Alice 开始的修补游戏。玩家在同一张工作台上完成两份委托。','A repair game inspired by Alice, the doll I sewed by hand. Two commissions share one work mat.')}</p>
-${para('我负责修补玩法和声音交互。两份委托都从同一个问题开始：修心爱的旧玩具时，哪些地方应该留下？','I designed the repair gameplay and audio interactions. Both commissions start with one question: when you mend a much-loved toy, which details should stay?')}
-<p class="project-connection">${t(
-    `玩家在同一张桌旁使用<a href="#workshop-pieces">工作垫、工具袋、针法手册、窗帘和营业挂牌</a>。五件道具都出自我的 Unity 布艺工具 <a href="${href('toolkit')}">Textile Studio</a>。`,
-    `The <a href="#workshop-pieces">mat, tool organiser, stitch handbook, curtain and open sign</a> all came from <a href="${href('toolkit')}">Textile Studio</a>, my Unity workbench.`
-)}</p>
+${para('我负责游戏开发，并设计了修补玩法与声音交互。两份委托都从同一个问题开始：修心爱的旧玩具时，哪些地方应该留下？','I developed the game and designed its repair mechanics and audio interactions. Both commissions start with one question: which details of a much-loved toy should a repair preserve?')}
+${overviewFacts(t('玩具修补游戏 · Unity','Toy repair game · Unity'),t('2026 年 6 月 — 至今','Jun 2026 — Present'),t('游戏开发、修补玩法设计与声音交互','Game development, repair mechanics and audio interaction'))}
+${window.AliceWorkshopProps.overview(lang,href('toolkit'))}
 <p class="project-connection"><a href="#demo">${t('查看实机画面与下载 Mac 试玩版','View gameplay captures and download the Mac demo')} ↓</a></p>
 </div><div class="overview-exhibits">
 ${story.overview(`<div class="craft-origins">${photo('alicePhysical',t('手缝原作','Hand-sewn Alice'))}${photo('aliceCurrent',t('游戏模型','Game model'))}</div>`)}
@@ -641,13 +645,11 @@ function openFragment(initial=false){
     }
     const target=document.getElementById(id);
     if(target){
-        const aside = target.closest('details');
-        if (aside) aside.open = true;
         const hiddenPanel = target.closest('[hidden][data-ts-panel], .prop-detail[hidden]');
         if (hiddenPanel) document.querySelector('button[aria-controls="' + CSS.escape(hiddenPanel.id) + '"]')?.click();
         const needsReveal=!!target.closest('.sequence-panel[hidden]');
         window.AliceSequences?.reveal(target);
-        if(initial||aside||needsReveal||hiddenPanel||deepWork)target.scrollIntoView({block:'start',behavior:'instant'});
+        if(initial||needsReveal||hiddenPanel||deepWork)target.scrollIntoView({block:'start',behavior:'instant'});
         if(deepWork){target.focus({preventScroll:true});target.click();}
     }
 }

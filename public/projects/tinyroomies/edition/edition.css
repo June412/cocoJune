@@ -39,19 +39,6 @@
 .posture-study { min-width:0; }
 .posture-stage { background:#f4f4f2; border:1px solid var(--line); }
 .posture-stage img { display:block; width:100%; height:auto; }
-.posture-stage input,.posture-divider { display:none; }
-.interactive .posture-stage { aspect-ratio:1.6; position:relative; overflow:hidden; }
-.interactive .posture-stage img { position:absolute; inset:0; width:100%; height:100%; background:#f4f4f2; object-fit:contain; }
-.interactive .standing-layer { clip-path:inset(0 calc(100% - var(--standing-share)) 0 0); }
-.interactive .posture-divider { display:block; position:absolute; inset-block:0; left:var(--standing-share); width:2px; background:#191917; transform:translateX(-50%); pointer-events:none; }
-.posture-divider span { display:grid; place-items:center; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); height:2.6rem; width:2.6rem; background:#fff; border:1px solid #222; border-radius:100%; font-size:1.15rem; }
-.interactive .posture-stage input { display:block; position:absolute; inset:0; margin:0; width:100%; height:100%; cursor:ew-resize; opacity:0; touch-action:pan-y; }
-.posture-stage:focus-within { outline:2px solid #222; outline-offset:3px; }
-.posture-toolbar:not([hidden]) { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem; margin-top:.85rem; }
-.posture-toolbar p { font-size:.88rem; color:var(--muted); }
-.posture-presets { display:flex; flex-wrap:wrap; border:1px solid var(--line); }
-.posture-presets button { min-height:44px; color:#242423; background:#fff; border:0; padding:.35rem .8rem; font-size:.9rem; }
-.posture-presets button[aria-pressed="true"] { background:#242423; color:#fff; }
 .access-readout p,.access-film li { font-size:1.05rem; line-height:1.55; }
 .access-readout p { margin-top:.8rem; max-width:42ch; }
 .access-readout dl { margin:1rem 0 .5rem; }
@@ -118,5 +105,5 @@
   @keyframes panel-change { from { opacity:.45; } to { opacity:1; } }
 }
 @media print {
-  .posture-toolbar,.posture-divider,.posture-stage input,.detail-head,#art-detail[open] { display:none!important; }
+  .detail-head,#art-detail[open] { display:none!important; }
 }

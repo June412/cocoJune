@@ -353,7 +353,7 @@ body.personal-alice {
 .personal-alice #demo .admission-game-download { margin-top: 1rem; }
 .personal-alice .trial-perspective { padding: .5rem 1rem; border-inline-start: 2px solid #98825f; }
 .personal-alice .trial-perspective figcaption { font-size: .9em; }
-.personal-alice .loom-build-notes summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.personal-alice .loom-build-notes h4 { margin: .65rem 0 .25rem; }
 .personal-alice .loom-cell-reading { display: block; margin-block: .65rem; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) {
   .personal-alice .portfolio-stages ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }

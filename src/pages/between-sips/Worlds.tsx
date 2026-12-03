@@ -10,7 +10,7 @@ export function ShallowWorld() {
   const { t } = useSite()
   return <Chapter id="shallow-world" title={t('Shallow World', '浅层世界')}>
     <h3>{t('Realm of Shattered Time', '碎时之境')}</h3>
-    <p>{t('Murky tea opens this route. The first conveyor carries you towards a press. From there, a chain of short landings leads down to a red STOP button.', '浊茶通往浅层世界。第一条传送带把你送向压机。从这里换过几个高低落脚点，就能看见下方的红色停止按钮。')}</p>
+    <p>{t('Murky tea opens this route. The first conveyor carries Evan towards a press. From there, a chain of short landings leads down to a red STOP button.', '浊茶通往浅层世界。第一条传送带把 Evan 送向压机。从这里换过几个高低落脚点，就能看见下方的红色停止按钮。')}</p>
     <figure className="sips-map-wide">
       <Plate name="shallow-map" alt={t('Panorama of the shallow level, from the green press hall on the left down to the orange exit on the right.', '浅层全景。路线从左侧青绿色压机车间向下延伸，尽头是橙色的出口。')} />
       <figcaption>{t('The shallow route runs from left to right. Each transfer leaves the next landing in view.', '浅层路线从左向右展开，起跳前可以先看清下一个落点。')}</figcaption>
@@ -68,15 +68,15 @@ export function DeepWorld() {
   ]
   return <Chapter id="deep-world" title={t('Deep World', '深层世界')}>
     <h3>{t('Endless Playback Factory', '无尽播放工厂')}</h3>
-    <p>{t('Clear and spirit tea open this route. I laid out the factory as a V. Going down feels as effortless as watching another video. On the way back, every uphill belt pushes against you.', '清茶和灵茶都会通向深层世界。我把工厂摆成一个 V 形。下坡像顺手刷到下一条视频一样轻松，回来时，每一段上坡的传送带都推着你往回走。')}</p>
+    <p>{t('Clear and spirit tea open this route. I laid out the factory as a V. Going down feels as effortless as watching another video. On the way back, Evan has to climb against each belt.', '清茶和灵茶都会通向深层世界。我把工厂摆成一个 V 形。下坡像顺手刷到下一条视频一样轻松，返程时，Evan 得逆着传送带往上爬。')}</p>
     <div className="sips-route-spread">
       <DeepRouteMap />
       <ol className="sips-route-key player-loop" role="list" aria-label={t('Deep-world route', '深层行进路线')}>
         {route.map(([title, detail]) => <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}
       </ol>
     </div>
-    <details className="sips-fold">
-      <summary>{t('Level Iteration · three layout studies', '关卡迭代 · 三版布局草图')}</summary>
+    <section className="sips-study">
+      <h4>{t('Level Iteration · three layout studies', '关卡迭代 · 三版布局草图')}</h4>
       <SceneSequence label={t('Development of the V-shaped route', 'V 形路线的演变')} scenes={[
         { image: 'branches', title: t('Branching study', '横向分支'), detail: t('The descent, central room and climb read as separate passages.', '最初的下行、中央房间与上行分散在一条很长的横向路线上。'), alt: t('Early branching layout stretched across a long horizontal grid.', '最早的长条形网格布局稿。') },
         { image: 'v-study', title: t('V-shaped structure', '收拢成 V 形'), detail: t('Moving the bottom to the centre made the uphill return visible.', '把谷底收拢到中央，回程需要爬升的方向一眼可见。'), alt: t('V-shaped layout sketch with rest branches at the side of the climb.', 'V 形改稿，在上坡一侧加入可休息的小支路。') },
@@ -87,7 +87,7 @@ export function DeepWorld() {
         <li>{t('Climbable belts stay at 45° or less. A recovery landing leads back to a refill point after a missed jump.', '可攀爬传送带的坡度不超过 45°。失足后可以从缓冲平台返回补给点。')}</li>
         <li>{t('The upper checkpoint sits outside the pushback zone. Patrols, presses and gates appear individually before the route combines them.', '上层检查点位于击退范围之外。路线先分别介绍巡逻、压机和电闸，再把它们组合起来。')}</li>
       </ul>
-    </details>
+    </section>
     <div className="sips-memory">
       <Plate name="pet-awakes" alt={t('At the bottom of the factory, Evan meets the capybara tea pet for the first time.', '在工厂谷底，Evan 第一次遇见醒来的水豚茶宠。')} />
       <blockquote><p>{t('“Tonight I want to lay out that unfinished drawing first. Even if I only sit with it a while.”', '“今晚回去，我想先把那张没画完的小画摊开。哪怕只坐一会儿。”')}</p>
@@ -111,9 +111,9 @@ export function Mechanisms() {
       </figure>
     </div>
     <p>{t('The scanner checks Evan’s head, shoulders and torso against the same obstacles as the visible beam. Crouching lowers the collider and all test points. Match the crate on the first crossing, then jump out as the next beam sweeps away. Filling the warning meter returns Evan to the checkpoint.', '扫描会检查 Evan 的头、肩与躯干，判断遮挡时使用与可见光束相同的障碍物。下蹲会同步降低碰撞体和检测点。第一次与货箱同步移动，下一次则趁光束移开跳出掩护。警戒槽蓄满后返回检查点。')}</p>
-    <details className="sips-fold"><summary>{t('Scan geometry in Unity', 'Unity 中的扫描几何')}</summary>
+    <section className="sips-study"><h4>{t('Scan geometry in Unity', 'Unity 中的扫描几何')}</h4>
       <figure><Plate name="scanner-code" alt={t('ScoutDrone.cs, lines 136–139, showing the sector boundary calculation.', 'ScoutDrone.cs 第 136–139 行的扇区边界计算。')} /><figcaption>ScoutDrone.cs · 136–139</figcaption></figure>
-    </details>
+    </section>
     <div className="sips-robot-row">
       <figure><Plate name="robot-patrol" alt={t('Patrol drone from the design sheet.', '设定稿中的巡逻无人机。')} /><figcaption>{t('Patrol drone', '巡逻无人机')}</figcaption></figure>
       <figure><Plate name="robot-wheel" alt={t('Wheel robot from the design sheet.', '设定稿中的滚轮机器人。')} /><figcaption>{t('Wheel robot', '滚轮机器人')}</figcaption></figure>

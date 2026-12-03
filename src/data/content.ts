@@ -4,6 +4,16 @@ export type Language = 'en' | 'zh'
 export type Localized = { en: string; zh: string }
 export const copy = (value: Localized, language: Language) => value[language]
 
+export function formatProjectPeriod(period: string, language: Language) {
+  return period.split(' — ').map(part => {
+    if (part === 'Present') return language === 'zh' ? '至今' : 'Present'
+    const [month, year] = part.split('.')
+    if (language === 'zh') return year + ' 年 ' + Number(month) + ' 月'
+    return new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+      .format(new Date(Date.UTC(Number(year), Number(month) - 1)))
+  }).join(' — ')
+}
+
 export type WorkCategory = 'games' | 'tools' | 'research'
 export const workCategories: { id: WorkCategory; label: Localized }[] = [
   { id: 'games', label: { en: 'Games & XR', zh: '游戏与 XR' } },
@@ -56,7 +66,7 @@ export const projects: Project[] = [
     ongoing: true,
     role: { en: 'Game designer, 3D artist & developer', zh: '游戏设计 / 3D 美术 / 开发' },
     description: {
-      en: 'A little workshop. Five tiny residents. A world built inside your own room.',
+      en: 'Five tiny residents bring their workshop into the player’s room.',
       zh: '一间小小的工坊，五位迷你住客，在真实房间里一起制作家具。',
     },
     overview: {
@@ -161,7 +171,7 @@ export const projects: Project[] = [
     },
     overview: {
       en: 'In an old city alley, a teahouse keeper sets out two cups. Share a pot of tea, then step into Evan’s memories. Inside, a factory plays one short video after another.',
-      zh: '《心绪茶寮》里，旧巷的茶寮主理人摆出两只小杯。分饮一壶茶后，你从 Evan 的视角走进记忆。那里有一座工厂，一条接一条地播放着短视频。',
+      zh: '《心绪茶寮》里，旧巷的茶寮主理人摆出两只小杯。分饮一壶茶后，玩家进入 Evan 的记忆。那里有一座工厂，一条接一条地播放着短视频。',
     },
     contributions: [
       {
@@ -189,8 +199,8 @@ export const projects: Project[] = [
     ongoing: true,
     role: { en: 'Final-year project · Design & prototyping', zh: '毕业设计 / 交互设计与原型开发' },
     description: {
-      en: 'Change your viewpoint. Find a shape. Make a fleeting perspective stay.',
-      zh: '改变观看的位置，找到一个形状，再把转瞬即逝的视角留下。',
+      en: 'A shift in viewpoint reveals a shape the user can freeze in place.',
+      zh: '用户改变观察位置，就能发现新的形状，再把它固定下来。',
     },
     overview: {
       en: 'A viewpoint-driven VR interaction for Quest 3. Users reshape an object by moving their viewing position, align it with a target, and freeze the result as a persistent 3D mesh with collision support.',

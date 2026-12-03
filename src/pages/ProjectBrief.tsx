@@ -1,3 +1,4 @@
+import ProjectFacts from '../components/ProjectFacts'
 import { copy, projects } from '../data/content'
 import ProjectOpening from '../components/ProjectOpening'
 import { useSite } from '../lib/SiteContext'
@@ -12,7 +13,7 @@ export default function ProjectBrief() {
     <ProjectOpening id="overview" project={project.id} title={project.title}>
       <p>{copy(project.overview, language)}</p>
       <p>{t('In these Unity prototype stills, the board keeps its silhouette from the original viewpoint. Turn to the side to see its new depth.', '在 Unity 原型截图中，冻结后的板在原视点保持轮廓，侧面则显示出新的深度。')}</p>
-      <p className="project-meta">{copy(project.discipline, language)} · {language === 'zh' ? project.period.replace('Present', '至今') : project.period}</p>
+      <ProjectFacts id={project.id} />
     </ProjectOpening>
     <div className="report-transcript coursework-prose">
       <section id="mechanics" data-thread-chapter className="study-spread">
@@ -21,7 +22,7 @@ export default function ProjectBrief() {
           <p>{copy(project.contributions[0], language)}</p>
         </div>
         <ProjectProcess layout="strip" label={t('Viewpoint interaction', '视角交互步骤')} steps={[
-          { sketch: 'move-viewpoint', title: t('Move your viewpoint', '移动观察位置') },
+          { sketch: 'move-viewpoint', title: t('Shift the viewpoint', '移动观察位置') },
           { sketch: 'align-shape', title: t('Align the shape', '对齐目标形状') },
           { sketch: 'freeze-mesh', title: t('Freeze the mesh', '冻结网格') },
         ]} />

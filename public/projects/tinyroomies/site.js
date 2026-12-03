@@ -89,29 +89,7 @@ document.querySelectorAll("dialog").forEach(dialog => {
   });
 });
 
-for (const study of document.querySelectorAll("[data-posture]")) {
-  const slider = study.querySelector("input[type=range]");
-  const toolbar = study.querySelector(".posture-toolbar");
-  const presets = [...toolbar.querySelectorAll("button")];
-  function setPosition() {
-    const share = Number(slider.value);
-    study.style.setProperty("--standing-share", share + "%");
-    slider.setAttribute("aria-valuetext", inChinese() ? "站姿 " + share + "%，坐姿 " + (100 - share) + "%" : share + "% standing, " + (100 - share) + "% seated");
-    for (const button of presets) button.setAttribute("aria-pressed", String(share === Number(button.dataset.position)));
-  }
-  for (const button of presets) button.addEventListener("click", () => {
-    slider.value = button.dataset.position;
-    setPosition();
-  });
-  document.addEventListener("tinyroomies-language-change", setPosition);
-  slider.addEventListener("input", setPosition);
-  setPosition();
-  study.classList.add("interactive");
-  toolbar.hidden = false;
-  slider.disabled = false;
-}
-
-// Direct links also reveal exhibits and credits inside a closed disclosure.
+// Resolve older section links to their current chapter.
 function revealLinkedContent() {
   const id = location.hash.slice(1);
   const aliases = {
@@ -131,10 +109,6 @@ function revealLinkedContent() {
       history.replaceState(history.state, "", "#" + chapter);
       target.scrollIntoView({ block: "start" });
     }
-  }
-  if (!target) return;
-  for (let node = target; node; node = node.parentElement) {
-    if (node instanceof HTMLDetailsElement) node.open = true;
   }
 }
 window.addEventListener("hashchange", revealLinkedContent);

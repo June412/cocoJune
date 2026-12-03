@@ -2,7 +2,7 @@
 (() => {
     const pieces = [
         { key:'mat', work:'remake-01_WorkMat', model:'mat-model', room:'mat-room', point:[39,93], name:['工作垫','Work mat'],
-          made:['彩线划格，软边收口。','Coloured thread grid and soft binding.'], used:['托住玩偶，留出缝合的位置。','Supports the toy while you stitch.'] },
+          made:['彩线划格，软边收口。','Coloured thread grid and soft binding.'], used:['托住玩偶，留出缝合的位置。','Holds the toy steady during stitching.'] },
         { key:'organiser', work:'remake-02_Organizer', model:'organiser-model', room:'organiser-room', point:[84,56], name:['工具收纳袋','Tool organiser'],
           made:['亚麻底布上用锁边针缝出毛毡口袋。','Felt pockets blanket-stitched to linen.'], used:['从墙袋取剪刀，剪完再放回。','Pick up the scissors and return them to the pocket.'] },
         { key:'handbook', work:'remake-03_NeedleBook', model:'handbook', room:'handbook-room', point:[71,74], name:['针法手册','Stitch handbook'],
@@ -17,6 +17,16 @@
     let selected=pieces.findIndex(p=>p.key===initialKey);
     if(selected<0)selected=0;
 
+    function overview(lang, studioUrl) {
+        const en=lang==='en';
+        const labels=pieces.map(piece=>{
+            const name=piece.name[en?1:0];
+            return `<li><a href="#prop-detail-${piece.key}"><img src="${root}${piece.model}.webp" width="100" height="70" loading="lazy" decoding="async" alt=""><span>${name}</span></a></li>`;
+        }).join('');
+        return `<div class="workshop-origins"><p>${en?'I made these five workshop props in my Unity textile tool.':'我用自己开发的 Unity 布艺工具制作了这五件工坊道具。'}</p>
+            <ul role="list">${labels}</ul><a class="studio-project-link" href="${studioUrl}">${en?'Explore Textile Studio':'查看 Textile Studio 项目'} <span aria-hidden="true">→</span></a></div>`;
+    }
+
     function render(page,lang) {
         const i=lang==='en'?1:0;
         const t=(zh,en)=>i?en:zh;
@@ -27,17 +37,18 @@
             const style=pin?`style="left:${piece.point[0]}%;top:${piece.point[1]}%"`:'';
             return `<button type="button" class="${pin?'prop-pin':'prop-choice'}" data-piece-index="${n}" ${style} aria-controls="prop-detail-${piece.key}" aria-pressed="${n===selected}" aria-label="${pin?location:piece.name[i]}"><span class="prop-number" aria-hidden="true">${n+1}</span>${pin?'':piece.name[i]}</button>`;
         };
-        function photo(file,caption,type) {
+        function photo(file,caption,type,showCaption=true) {
             const label=type==='model'?t('工具成品','Made in the studio'):t('工坊中的用法','At the repair desk');
-            return `<figure class="prop-${type}"><span class="prop-view-label">${label}</span><button type="button" data-story-image="${root}${file}.webp" data-caption="${caption}" aria-label="${t('放大','Enlarge')} · ${caption}"><img src="${root}${file}.webp" loading="lazy" decoding="async" alt="${caption}"></button><figcaption>${caption}</figcaption></figure>`;
+            return `<figure class="prop-${type}"><span class="prop-view-label">${label}</span><button type="button" data-story-image="${root}${file}.webp" data-caption="${caption}" aria-label="${t('放大','Enlarge')} · ${caption}"><img src="${root}${file}.webp" loading="lazy" decoding="async" alt="${caption}"></button>${showCaption?`<figcaption>${caption}</figcaption>`:''}</figure>`;
         }
         const panels=pieces.map((piece,n)=>{
             const next=isGame?`toolkit.html?lang=${lang}#work-${piece.work}`:`game.html?lang=${lang}&amp;piece=${piece.key}#workshop-pieces`;
+            const isGameMat=isGame&&piece.key==='mat';
             return `<div class="prop-detail" id="prop-detail-${piece.key}" ${selected===n?'':'hidden'}>
                 <h3>${piece.name[i]}</h3>
-                <div class="prop-pair browse-frame">${photo(piece.model,piece.made[i],'model')}${photo(piece.room,piece.used[i],'closeup')}
+                <div class="prop-pair browse-frame">${photo(piece.model,piece.made[i],'model',!isGameMat)}${photo(piece.room,piece.used[i],'closeup')}
                     ${window.AliceBrowse.arrows(t('上一件道具','Previous prop'),t('下一件道具','Next prop'),'workshop-prop-gallery')}</div>
-                <a class="text-link" href="${next}">${isGame?t('查看这件作品的原模型','Inspect the original artwork'):t('在游戏中定位','Locate it in the game')}</a>
+                ${isGameMat?'':`<a class="text-link" href="${next}">${isGame?t('查看这件作品的原模型','Inspect the original artwork'):t('在游戏中定位','Locate it in the game')}</a>`}
             </div>`;
         }).join('');
         const scene=window.ALICE_MEDIA.media.gameRoom;
@@ -69,5 +80,5 @@
         }
     }
     customElements.define('alice-prop-atlas',PropAtlas);
-    window.AliceWorkshopProps={render};
+    window.AliceWorkshopProps={render,overview};
 })();

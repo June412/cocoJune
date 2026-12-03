@@ -1,3 +1,4 @@
+import ProjectFacts from '../components/ProjectFacts'
 import { useState, type KeyboardEvent } from 'react'
 import ProjectOpening from '../components/ProjectOpening'
 import { useSite } from '../lib/SiteContext'
@@ -58,6 +59,7 @@ export default function XrayPage() {
           'A Unity renderer turns CT slices or an anatomical mesh into an X-ray projection. Rotate the body to see the ribs overlap, or change the exposure to compare the grain.',
           '这个 Unity 渲染器把 CT 切片或解剖网格转成 X 光投影。旋转人体可以观察肋骨重叠，改变曝光可以比较图像颗粒。',
         )}</p>
+        <ProjectFacts id="x-ray" />
       </ProjectOpening>
       <div className="report-transcript coursework-prose xray-prose">
         <section className="xray-contributions" aria-labelledby="xray-role">

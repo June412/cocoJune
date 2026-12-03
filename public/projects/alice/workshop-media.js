@@ -50,7 +50,7 @@ window.ALICE_WORKSHOP_MEDIA = {
     },
     "conditions": {
       "zh": "点击墙上的钟，可以按 15 分钟调节时刻，也能选择晴、阴、雨。以下画面机位固定，内外窗都敞开，便于比较店面的光线和石板路上的倒影。",
-      "en": "Click the wall clock to set the time in 15-minute steps and choose clear, overcast or rainy weather. The camera stays in place with both windows open so you can compare the shopfront light and its reflection on the paving."
+      "en": "Click the wall clock to set the time in 15-minute steps and choose clear, overcast or rainy weather. With both windows open, the fixed camera shows the shopfront light and its reflection on the paving together."
     },
     "groups": [
       {

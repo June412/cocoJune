@@ -1,0 +1,26 @@
+import { formatProjectPeriod, projects, type ProjectId } from '../data/content'
+import { isReportId, reportFacts } from '../data/graphicsReports'
+import { useSite } from '../lib/SiteContext'
+
+const formats: Record<ProjectId, [string, string]> = {
+  tinyroomies: ['Mixed-reality crafting game · Quest 3', '混合现实手作游戏 · Quest 3'],
+  alice: ['Toy repair game · Unity', '玩具修补游戏 · Unity'],
+  'textile-toolkit': ['Textile authoring tool · Unity', '布艺制作工具 · Unity'],
+  'between-sips': ['Single-player narrative platformer · Unity 2D', '单人叙事平台游戏 · Unity 2D'],
+  'perspective-freeze': ['VR interaction prototype · Unity', 'VR 交互原型 · Unity'],
+  'x-ray': ['Volumetric renderer · Unity / HLSL', '体渲染工具 · Unity / HLSL'],
+  holdlight: ['Accessible climbing guidance · Mobile prototype', '无障碍攀岩引导 · 移动端原型'],
+  'opengl-2d-greeting-card': ['Interactive 2D greeting card · OpenGL', '二维互动贺卡 · OpenGL'],
+  'reality-link-cyber-travel': ['Interactive 3D city · OpenGL', '三维交互城市场景 · OpenGL'],
+}
+
+export default function ProjectFacts({ id }: { id: ProjectId }) {
+  const { t, language } = useSite()
+  const project = isReportId(id) ? reportFacts[id] : projects.find(item => item.id === id)
+  if (!project) return null
+  return <dl className="overview-facts">
+    <div><dt>{t('Format', '形式')}</dt><dd>{t(...formats[id])}</dd></div>
+    <div><dt>{t('Period', '时间')}</dt><dd>{formatProjectPeriod(project.period, language)}</dd></div>
+    <div><dt>{t('My role', '我的职责')}</dt><dd>{project.role[language]}</dd></div>
+  </dl>
+}

@@ -1,3 +1,4 @@
+import ProjectFacts from '../components/ProjectFacts'
 import { reportIntroductions, type ReportId } from '../data/graphicsReports'
 import { copy } from '../data/content'
 import PortfolioIcon from '../components/PortfolioIcon'
@@ -16,6 +17,7 @@ export default function GraphicsReportPage({ id, title }: { id: ReportId; title:
     <a className="eyebrow" href="#/projects/category/tools">← {t('Graphics & tools', '图形与工具')}</a>
     <ProjectOpening id="project-film" project={id} title={title} indexed={false}>
       {reportIntroductions[id].map(paragraph => <p key={paragraph.en}>{copy(paragraph, language)}</p>)}
+      <ProjectFacts id={id} />
       {visual.link && <a className="text-link" href={visual.link.href} target="_blank" rel="noreferrer"><PortfolioIcon id="github" /> GitHub ↗</a>}
     </ProjectOpening>
     <div className="report-transcript coursework-prose">

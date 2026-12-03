@@ -1,3 +1,4 @@
+import ProjectFacts from '../components/ProjectFacts'
 import ProjectOpening from '../components/ProjectOpening'
 import { StitchedVideo } from '../components/ProjectDemoVideo'
 import { GameplayFrames } from './between-sips/PlayerJourney'
@@ -33,7 +34,7 @@ function GameplayFilm() {
 function GameOverview() {
   const { t } = useSite()
   return <Chapter id="game-overview" title={t('Gameplay', '玩法')}>
-    <p>{t('Each chapter follows a different guest. In this demo you play as Evan, who stays up for one more short video because those hours feel like the only time he has to himself. An unfinished drawing waits inside the factory.', '每一章都围绕一位客人展开。在试玩章节里，你扮演 Evan。他深夜还想再刷一条短视频，因为这好像是一天里唯一属于自己的时间。在记忆里的工厂深处，还有一张他没画完的画。')}</p>
+    <p>{t('Each chapter follows a different guest. In the demo, the player takes the role of Evan, who stays up for one more short video because those hours feel like the only time he has to himself. An unfinished drawing waits inside the factory.', '每一章都围绕一位客人展开。在试玩章节里，玩家扮演 Evan。他深夜还想再刷一条短视频，因为这好像是一天里唯一属于自己的时间。在记忆里的工厂深处，还有一张他没画完的画。')}</p>
     <SceneSequence label={t('Chapter progression', '章节流程')} scenes={[
       { image: 'reception', title: t('Reception & Taste', '接待与问味'), detail: t('Talk across the table. Choose a light or roasted Tieguanyin.', '隔桌聊一会儿，从清香和浓香铁观音中选一款。'), alt: t('The pink-haired keeper sits opposite Evan as dialogue choices appear.', '粉发主理人与 Evan 隔桌对坐，画面中出现对话选项。') },
       { image: 'brewing', title: t('Brewing & Evaluation', '泡茶与品评'), detail: t('Steep the leaves and divide one pot between two cups.', '等茶叶浸开，把一壶茶均匀分进两只杯子。'), alt: t('The painted teapot pours a narrow stream into a pair of small cups.', '手绘茶壶在两只小茶杯间巡斟。') },
@@ -46,15 +47,15 @@ function GameOverview() {
         [t('Clear tea', '清茶'), t('Enter the deep world and gain one shallow-world clue.', '进入深层世界，并获得一条浅层世界的线索。'), t('Bring back the clue and the guest can say why they wanted the day to last.', '带回线索后，客人终于说得出，为什么舍不得让这一天结束。')],
         [t('Spirit tea', '灵茶'), t('Enter the deep world.', '进入深层世界。'), t('Returning with all three memories gives the guest a plan to draw again.', '从深层带回三段记忆后，客人决定重新摊开那张画。')],
       ]} />
-    <details className="sips-fold">
-      <summary>{t('Game References', '游戏参考')}</summary>
+    <section className="sips-study">
+      <h4>{t('Game References', '游戏参考')}</h4>
       <div className="sips-reference-pictures"><Plate name="reference-coffee" alt="Coffee Talk" /><Plate name="reference-gris" alt="GRIS" /><Plate name="reference-inside" alt="INSIDE" /></div>
       <ul>
-        <li><b>Coffee Talk</b> · {t('Serving a drink makes room to listen. Here the drink also determines which memories you can reach.', '在调饮的间隙听对方说话。在茶寮里，饮品还决定能走进哪一层记忆。')}</li>
+        <li><b>Coffee Talk</b> · {t('Serving a drink makes room to listen. In Between Sips, the drink also determines which memories the player can enter.', '在调饮的间隙听对方说话。在茶寮里，饮品还决定了玩家能走进哪一层记忆。')}</li>
         <li><b>GRIS</b> · {t('An emotion takes spatial form. The descent and the return climb express two sides of the same habit.', '用空间表现情绪。我让顺带下行和逆带上坡对应同一个习惯的两面。')}</li>
         <li><b>INSIDE</b> · {t('Machine cycles teach through movement. Presses set a rhythm and crates offer moving cover.', '通过移动读懂机器。压机给出节拍，货箱提供移动掩护。')}</li>
       </ul>
-    </details>
+    </section>
   </Chapter>
 }
 
@@ -83,14 +84,14 @@ function CulturalReference() {
       [t('Pouring', '出汤'), t('The share of poured tea that actually reaches a cup.', '倒出的茶汤中，实际进入杯内的比例。')],
       [t('Distribution', '分杯'), t('Both the balance and the quantity in the two cups count.', '同时看两杯是否均匀，以及每杯是否足量。')],
     ].map(([label, detail]) => <div key={label}><dt>{label} <b>25%</b></dt><dd>{detail}</dd></div>)}</dl>
-    <details className="sips-fold">
-      <summary>{t('Clear tea & spirit tea thresholds', '清茶和灵茶的判定门槛')}</summary>
+    <section className="sips-study">
+      <h4>{t('Clear tea & spirit tea thresholds', '清茶和灵茶的判定门槛')}</h4>
       <ul>
         <li><b>{t('Clear tea', '清茶')}</b> · {t('A completed brew scores at least 60 out of 100.', '成功成茶后，总分达到 60 分。')}</li>
         <li><b>{t('Spirit tea', '灵茶')}</b> · {t('At least 85 points, a suitable steep and each cup at least 60% full. Portion deviation and spillage must each stay at or below 15%.', '总分至少 85 分，候茶时长适宜，两杯各达六成满。分杯偏差与洒漏各不超过 15%。')}</li>
         <li>{t('Warming the vessels and offering tea to the pet sit outside the score. Either tea can reach spirit quality.', '温器与献宠都不计分，两种铁观音都能泡出灵茶。')}</li>
       </ul>
-    </details>
+    </section>
   </Chapter>
 }
 
@@ -123,8 +124,8 @@ function TeaPreparation() {
         <div className="sips-wet-key" aria-hidden="true"><span>{t('Dry ceramic', '干燥陶面')}</span><span>{t('Spreading wetness', '湿痕扩散')}</span><span>{t('Fully wetted', '全身润湿')}</span></div>
         <figcaption><b>{t('Tea-Pet Wetness', '茶宠的湿润变化')}</b><span>{t('Wet pigment darkens while fresh highlights fade. Tea caught in the bath raises its waterline. A splash on the outer wall leaves a mark and counts as a spill.', '湿润处颜色加深，刚淋上的亮泽逐渐消退。流进盆内的茶会抬高水位，溅在外壁只留下湿痕，并计入洒漏。')}</span></figcaption></figure>
     </div>
-    <details className="sips-fold">
-      <summary>{t('Surface Masks', '茶宠的表面遮罩')}</summary>
+    <section className="sips-study">
+      <h4>{t('Surface Masks', '茶宠的表面遮罩')}</h4>
       <div className="sips-masks">
         <figure><Plate name="region-mask" alt={t('Colour mask of the capybara body in red, the bath interior in green and the tub wall in blue.', '区域遮罩用红色标记茶宠身体、绿色标记盆内、蓝色标记外壁。')} />
           <figcaption>{t('Where the tea landed · body, bath or outer wall.', '落点判定 · 身体、盆内或外壁。')}</figcaption></figure>
@@ -132,16 +133,16 @@ function TeaPreparation() {
           <figcaption>{t('Wet history · lasting pigment and a short-lived sheen.', '湿润历史 · 分开记录留存的湿色和短暂的亮泽。')}</figcaption></figure>
         <p>{t('A rising elliptical waterline clips to the inside of the bath and the submerged body. The outer wall can darken independently.', '随水量上升的椭圆水线只覆盖盆内与浸入水中的身体。外壁可以独立变暗。')}</p>
       </div>
-    </details>
-    <details className="sips-fold">
-      <summary>{t('Shader details', '着色器细节')}</summary>
+    </section>
+    <section className="sips-study">
+      <h4>{t('Shader details', '着色器细节')}</h4>
       <div className="sips-pair">
         <figure><Plate name="pour-shader" alt={t('Excerpt of HJYStream.shader for the shape and shading of the stream.', 'HJYStream.shader 中控制茶流轮廓与明暗的代码节选。')} />
           <figcaption><b>HJYStream.shader · 89–92, 97, 100–101</b> · {t('A sampled arc forms a tapering strip. Smoothstep softens the edges. An offset highlight and dark rim keep the stream visible.', '沿弧线采样形成渐细的带状网格。smoothstep 柔化边缘，偏置高光和暗边让细茶流清晰可见。')}</figcaption></figure>
         <figure><Plate name="ceramic-shader" alt={t('Excerpt from TeaPetWet.shader for wet pigment and a fading sheen.', 'TeaPetWet.shader 中处理湿色与短暂高光的代码节选。')} />
           <figcaption><b>TeaPetWet.shader · 32–35, 40–42</b> · {t('The history mask stores lasting wetness in red and fresh sheen in green. Luminance normalization keeps the underlying painted marks visible.', '历史遮罩在红通道保存润湿程度，在绿通道保存新鲜水光。亮度归一化让底层的手绘笔触依然可见。')}</figcaption></figure>
       </div>
-    </details>
+    </section>
   </Chapter>
 }
 
@@ -153,11 +154,7 @@ export default function BetweenSipsPage() {
       <ProjectOpening id="overview" project="between-sips" title={project.title}
         film={<GameplayFilm />}>
         <p>{copy(project.overview, language)}</p>
-        <dl className="sips-byline">
-          <div><dt>{t('Format', '形式')}</dt><dd>{t('Single-player narrative platformer · Unity 2D', '单人叙事平台游戏 · Unity 2D')}</dd></div>
-          <div><dt>{t('Period', '时间')}</dt><dd>{language === 'zh' ? project.period.replace('01.2026', '2026 年 1 月').replace('Present', '至今') : project.period}</dd></div>
-          <div><dt>{t('My role', '我的职责')}</dt><dd>{copy(project.role, language)}</dd></div>
-        </dl>
+        <ProjectFacts id="between-sips" />
         <a className="sips-slides" data-project-icon="poster-sheet" href={slides} target="_blank" rel="noreferrer">{t('Read the project slides (PDF)', '阅读项目演示稿（PDF）')}</a>
       </ProjectOpening>
       <div className="report-transcript sips-prose">
@@ -169,11 +166,6 @@ export default function BetweenSipsPage() {
         <DeepWorld />
         <Mechanisms />
         <GameplayFrames />
-        <footer className="sips-credits">
-          <h3>{t('My contribution', '我的创作与分工')}</h3>
-          <ul>{project.contributions.map(item => <li key={item.en}>{copy(item, language)}</li>)}</ul>
-          <p>{project.tools.join(' · ')}</p>
-        </footer>
         <nav className="sips-end-links" aria-label={t('Continue reading', '继续阅读')}>
           <a href={slides} target="_blank" rel="noreferrer">{t('Project slides (PDF)', '项目演示稿（PDF）')}</a>
           <a href="#/projects/category/games">{t('Back to Games & XR', '返回游戏与 XR')}</a>

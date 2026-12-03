@@ -104,8 +104,8 @@
                 ['ref-assemble','Assemble with Care','© ustwo games',t('物件的来历由主人讲述。','The owner gives the object its history.')],
                 ['../portfolio/coraline-reference','Coraline','© LAIKA, LLC.',t('微缩布景启发了房间尺度。固定在一把椅子的视角上，一根针、一颗纽扣就能占满画面。','The miniature sets informed the scale of the room. From one chair, a single needle or button can fill the view.')]
             ];
-            return `<div class="overview-context"><div><h3>${t('Mina 的布偶','Mina’s doll')}</h3><p>${t('我手缝的 Alice 有毛线头发、纽扣眼睛和一条旧缎带。它们成了第一份委托的规则：给她选一只新眼睛，保留她的笑容和旧缎带。','The yarn hair, button eyes and old ribbon on my own Alice shaped the first commission. Choose a new eye while keeping the doll’s smile and ribbon.')}</p>
-                <h3>${t('生日熊猫','Birthday Panda')}</h3><p>${t('旧皇冠和脸颊亮片出现在历年的生日照里。补好耳朵，把原来的两件配饰都缝回去。','The crown and cheek sequin appear in years of birthday photos. Mend the ear and sew both originals back on.')}</p>${originals}</div>
+            return `<div class="overview-context"><div><h3>${t('委托一 · Mina 的布偶 Alice','Commission 1 · Mina’s doll, Alice')}</h3><p>${t('补好开裂的脸颊，缝上一只新的纽扣眼，保留原来的笑容和缎带。','Mend the torn cheek and sew on a new button eye, keeping the doll’s smile and ribbon.')}</p>
+                <h3>${t('委托二 · 生日熊猫','Commission 2 · Birthday Panda')}</h3><p>${t('钩回耳朵上脱落的线圈，把旧皇冠和脸颊亮片缝牢。','Repair the dropped stitches in the ear and secure the old crown and cheek sequin.')}</p>${originals}</div>
                 <section class="game-references"><h3 data-project-icon="research-paper">${t('设计参考','Design references')}</h3><div>${refs.map(([id,title,credit,note])=>`<figure><img src="${root}${id}.webp" width="180" height="132" alt="${escape(title)}" loading="lazy"><figcaption><strong>${title}</strong> ${note}<small>${credit}</small></figcaption></figure>`).join('')}</div></section></div>`;
         }
 
@@ -249,7 +249,7 @@
                 [t('手柄按键','Controller button'),t('按键名跟随实际使用的手柄，忽略摇杆漂移。','Labels follow the controller in use. Stick drift leaves them unchanged.')],
                 [t('键盘焦点','Keyboard focus'),t('纸色填充和侧边标记显示当前选中的控件。','A paper-coloured fill and a mark at the side identify the focused control.')],
                 ['F2',t('暂停修补，回看最近的操作提示，最多 40 条。','Pause the repair and review up to 40 recent cues.')],
-                [t('关闭记录','Close the log'),t('保留当前针数，从同一针继续。','Keep the stitch count and resume where you paused.')]
+                [t('关闭记录','Close the log'),t('保留当前针数，从同一针继续。','The stitch count is saved, so play resumes at the same stitch.')]
             ]);
             const prompts = figures(figure('prompt-upper','动作提示 · 150%','Action prompt at 150%'),figure('prompt-lower','时机提示 · 已对准','Timing cue · Aligned'));
             const inputs = figures(figure('controller-a','Xbox · A','Xbox · A'),figure('controller-cross','PlayStation · 叉号键','PlayStation · Cross'));

@@ -442,11 +442,11 @@
           <div class="ts-chart-build"><div class="ts-chart-pictures">
             ${detailComparison}${plateFigure(craft.result,craft.title)}
           </div><p>${craft.element} ${i?t('62 × 35 格，共 2,170 颗。每格横纵各 4.9 mm，珠孔环向 16 段、截面 12 段。','62 × 35 cells make 2,170 beads at 4.9 mm pitch on both axes. Each ring has 16 segments around its opening and 12 around its cross-section.'):t('34 × 42 格，共 1,428 针。横向间距 4.9 mm，纵向 4.85 mm。线圈两脚伸进下一行，形成交扣的 V 字。','34 × 42 cells make 1,428 stitches at a pitch of 4.9 mm across and 4.85 mm vertically. Each loop reaches into the next row to interlock the Vs.')}</p>
-          <details class="loom-build-notes"><summary>${t('色格怎样变成几何体','How a cell becomes geometry')}</summary><ol>
+          <section class="loom-build-notes"><h4>${t('色格怎样变成几何体','How a cell becomes geometry')}</h4><ol>
             <li>${t('取色格中心的颜色，RGB 各通道量化为 16 级。跳过不透明度不超过 10% 的色格。','Sample the centre of the cell, round each RGB channel to 16 levels and skip cells at or below 10% opacity.')}</li>
             <li>${t('以图表中央为原点、从底部数行，沿模型深度轴投射到布面，再沿表面法线抬高纱线或珠子。','Measure from the chart centre, counting rows from the bottom. Cast along the model depth axis to find the cloth, then lift the element along the surface normal.')}</li>
             <li>${t('同色每 180 格合成一份网格；草莓用 11 份网格容纳 1,428 针。修改后重新构建；若某一点落到布面外，就保留上一次的图案。','Group up to 180 same-colour cells per mesh. The strawberry’s 1,428 stitches fit in 11 meshes. An edit rebuilds the pattern. If a point misses the cloth, the previous pattern stays in place.')}</li>
-          </ol></details>
+          </ol></section>
           </div></div>`,lang,craft.title);
       }).join('')}</div>`;
   }

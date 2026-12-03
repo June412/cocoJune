@@ -1,4 +1,4 @@
-import { projects, copy } from '../data/content'
+import { projects, copy, formatProjectPeriod } from '../data/content'
 import { useSite } from '../lib/SiteContext'
 import PublicationList from '../components/PublicationList'
 import { Arrow } from '../components/Icons'
@@ -15,7 +15,7 @@ export default function ResearchPage() {
         {[projects[4], projects[6]].map((project) => (
           <a key={project.id} href={`#/projects/${project.id}`} className="research-row">
             <span className="eyebrow">
-              {project.period.replace('Present', t('Present', '至今'))}
+              {formatProjectPeriod(project.period, language)}
             </span>
             <div>
               <h3>{project.title}</h3>
@@ -26,7 +26,7 @@ export default function ResearchPage() {
           </a>
         ))}
         <div className="research-row">
-          <span className="eyebrow">08.2025 — 04.2026</span>
+          <span className="eyebrow">{formatProjectPeriod('08.2025 — 04.2026', language)}</span>
           <div>
             <h3>{t('Robotic Grasp Detection', '机器人抓取检测')}</h3>
             <p>
