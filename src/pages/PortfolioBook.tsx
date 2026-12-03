@@ -50,7 +50,7 @@ const chapters: Chapter[] = [
 ]
 const entries = chapters.flatMap(chapter => chapter.pages.map(page => ({ chapter, page })))
 export const pageCount = entries.length
-export const portfolioPDF = assetUrl('portfolio/Portfolio.pdf')
+const portfolioPDF = assetUrl('portfolio/Portfolio.pdf')
 
 export function bookPageNumber(route: string) {
   if (route === '/portfolio') return 1

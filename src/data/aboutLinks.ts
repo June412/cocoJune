@@ -17,6 +17,6 @@ export const aboutLinks: AboutLink[] = [
   { id: 'github', intro: { en: 'Find my code on ', zh: '代码放在' }, label: { en: 'GitHub', zh: 'GitHub' }, href: github, external: true },
   { id: 'cv', illustration: 'illustrations/home-cv-line-v1.webp', intro: { en: 'Take a look at my ', zh: '这里有我的' }, label: { en: 'CV', zh: '简历 CV' }, href: cvUrl, download: 'Junyan_He_CV.pdf' },
   { id: 'research', illustration: 'illustrations/home-research-line-v1.webp', intro: { en: 'Read my ', zh: '看看我的' }, label: { en: 'research & papers', zh: '研究与论文' }, href: '#/research' },
-  { id: 'gallery', illustration: 'illustrations/home-gallery-line-v1.webp', intro: { en: 'Browse my ', zh: '还有我的' }, label: { en: 'drawings & character designs', zh: '绘画与角色设计' }, href: '#/gallery' },
-  { id: 'email', illustration: 'illustrations/home-email-line-v1.webp', intro: { en: 'Say hello at ', zh: '写信给我：' }, label: { en: email, zh: email }, href: `mailto:${email}` },
+  { id: 'gallery', illustration: 'illustrations/home-gallery-line-v1.webp', intro: { en: 'Browse my ', zh: '还有我的' }, label: { en: 'drawings', zh: '绘画' }, href: '#/gallery' },
+  { id: 'email', illustration: 'illustrations/home-email-line-v1.webp', intro: { en: 'Contact me at ', zh: '联系我：' }, label: { en: email, zh: email }, href: `mailto:${email}` },
 ]

@@ -34,15 +34,15 @@ export type ProjectVisual = {
 export const projectVisuals: Record<ProjectId, ProjectVisual> = {
   tinyroomies: {
     illustration: 'illustrations/tinyroomies-line-v2.webp',
-    video: 'projects/tinyroomies/narrative/experience-overview.mp4',
-    cover: 'projects/tinyroomies/narrative/film-poster.webp',
+    video: 'projects/tinyroomies/media/tea-table-card.mp4',
+    cover: 'projects/tinyroomies/media/tea-table-card.webp',
     hoverPlay: true,
     previewAspect: '16 / 9',
     previewScale: 1.2,
     previewBorderScale: 1.03,
     previewBorder: 'red',
     illustrationAlt: { en: 'A bespectacled succulent-pot resident eagerly stepping forward', zh: '戴眼镜的多肉盆栽住客正好奇地迈步向前' },
-    coverAlt: { en: 'TinyRoomies mixed-reality workshop', zh: 'TinyRoomies 混合现实工坊' },
+    coverAlt: { en: 'The TinyRoomies residents gather around a wooden tea table in mixed reality.', zh: 'TinyRoomies 的住客在混合现实场景中围坐在木茶桌旁。' },
   },
   alice: {
     illustration: 'illustrations/alice-line-v7.webp',

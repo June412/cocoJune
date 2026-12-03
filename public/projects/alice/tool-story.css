@@ -51,7 +51,6 @@
 .ts-records a { font-size:.87rem; line-height:1.7; }
 .ts-book { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:.7rem 0 1rem; }
 .tool-story-jumps { display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; grid-column:1/-1; font-size:.94rem; }
-.ts-history-title { margin:2.2em 0 .8em; }
 .ts-catalogue-title { font-size:clamp(1.22rem,2vw,1.6rem); font-weight:500; margin:0 0 1rem; }
 @media (max-width:690px) {
   .ts-night,.ts-evidence { grid-template-columns:1fr; }
@@ -290,14 +289,10 @@ alice-loom-chart output { display:block; margin-top:.25rem; font-size:.93rem; li
 /* Admission reader: start with the gesture, then show the decision behind it. */
 .ts-gesture-film video { display:block; width:100%; height:auto; background:#e4e2d7; }
 .ts-gesture-film figcaption { display:flex; align-items:baseline; flex-wrap:wrap; gap:.25rem .8rem; }
-.ts-gesture-film a,.ts-case-source a { color:#35533f; text-decoration:underline; text-underline-offset:.2em; }
-.ts-selection-study { border-bottom:1px solid var(--line); padding-block:.25rem 2rem; margin-bottom:2rem; }
-.ts-selection-study h3,.ts-fabric-breakdown h3,.ts-ellipse-study h3 { margin:0 0 .6rem; font-size:clamp(1.2rem,2.15vw,1.7rem); font-weight:550; line-height:1.3; }
-.ts-selection-study .ts-path-flow { margin-block:1rem 1.25rem; }
-.ts-suzanne-looks { display:grid; grid-template-columns:1fr 1fr; gap:clamp(.5rem,2vw,1.25rem); max-width:45rem; margin-inline:auto; }
-.ts-suzanne-looks figure,.ts-fabric-breakdown figure { min-width:0; margin:0; }
-.ts-suzanne-looks figcaption,.ts-fabric-breakdown figcaption,.ts-case-source { margin:.45rem 0 0; font-size:.9rem; line-height:1.5; color:#4b574b; }
-.ts-case-source { margin:.75rem 0 0; }
+.ts-gesture-film a { color:#35533f; text-decoration:underline; text-underline-offset:.2em; }
+.ts-fabric-breakdown h3,.ts-ellipse-study h3 { margin:0 0 .6rem; font-size:clamp(1.2rem,2.15vw,1.7rem); font-weight:550; line-height:1.3; }
+.ts-fabric-breakdown figure { min-width:0; margin:0; }
+.ts-fabric-breakdown figcaption { margin:.45rem 0 0; font-size:.9rem; line-height:1.5; color:#4b574b; }
 .ts-fabric-breakdown,.ts-ellipse-study { display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr); gap:clamp(.9rem,3vw,2.2rem); align-items:center; padding-block:1.5rem; border-top:1px solid var(--line); margin-top:1.6rem; }
 .ts-fabric-breakdown p,.ts-ellipse-study p,.ts-catalogue-note { margin:0 0 .8rem; color:#455044; line-height:1.6; }
 .ts-catalogue-note { max-width:65ch; }
@@ -331,5 +326,4 @@ alice-ellipse-demo .ts-choices { margin:0 0 .55rem; }
  .ts-fabric-breakdown > div + div { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2mm; }
  .ts-cloth-crop img { height:25mm; }
  .ts-ellipse-board,.ts-ellipse-tools { display:none; }
- .ts-suzanne-looks { max-width:115mm; }
 }

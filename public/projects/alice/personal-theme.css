@@ -89,9 +89,6 @@ body.personal-alice {
     --alice-wide: min(800px, 100cqi);
     --alice-spread: min(920px, 100cqi);
   }
-  .personal-alice #main .reader-footer { margin-top: 42px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .personal-alice #main .reader-footer nav { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
-  .personal-alice #main .reader-footer .case-print { margin-top: 14px; font-size: 14px; }
   .personal-alice #main > .section { border: 0; margin-top: 28px; padding: 0; }
   .personal-alice #main > .section.chapter-start {
     margin-top: 38px;
@@ -136,7 +133,6 @@ body.personal-alice {
   .personal-alice #main .making-credits { margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--line); }
   .personal-alice #main .making-credits h2 { margin-bottom: 14px; }
   .personal-alice #main .making-credits p { margin: 0 0 12px; }
-  .personal-alice #main .case-print { padding: 4px 0; border: 0; background: transparent; color: var(--link); font: inherit; text-decoration: underline; text-underline-offset: .16em; cursor: pointer; }
   .personal-alice #main .project-opening { display: grid; grid-template-columns: minmax(0,1fr); gap: clamp(10px, 2.5cqi, 26px); }
   .personal-alice #main .opening-resources { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px; }
   .personal-alice #main .opening-resources .admission-film-launch { position: static; margin: 0; }
@@ -295,7 +291,7 @@ body.personal-alice {
   body.personal-alice { color: #242a26; background: white; }
 }
 
-@media print { .personal-alice :is(.project-pages, .reader-footer) { display: none; } }
+@media print { .personal-alice .project-pages { display: none; } }
 
 @media screen {
   .personal-alice #main .sequence-spread {

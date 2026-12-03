@@ -8,7 +8,7 @@
   }
 
   [data-page="toolkit"].personal-alice #main :is(
-    .wg-examples, .step-sequence, .ts-export-images, .ts-suzanne-looks, .ts-gesture-atlas,
+    .wg-examples, .step-sequence, .ts-export-images, .ts-gesture-atlas,
     .ts-reuse, .ts-chart-study, .material-layout, .ts-night,
     .ts-trial-process ol, .prop-atlas
   ) {
@@ -49,7 +49,6 @@
     padding-block: 14px;
   }
   [data-page="toolkit"] #main .ts-review { margin-block: 20px 0; }
-  [data-page="toolkit"] #main .ts-selection-study { padding-bottom: 14px; margin-bottom: 10px; }
   [data-page="toolkit"] #cases article.case-study {
     margin-top: 18px;
   }
@@ -69,7 +68,6 @@
   [data-page="toolkit"] #main .work-image { height: clamp(132px, 16vw, 192px); }
   [data-page="toolkit"] #main .ts-path-flow span { margin-top: 2px; }
   [data-page="toolkit"] #main .ts-showcase { margin-block: 14px 22px; }
-  [data-page="toolkit"] #main .ts-case-source { margin-top: 6px; }
   [data-page="toolkit"] #main .prop-atlas { margin-block: 12px; }
   [data-page="toolkit"] #workflow .project-notes { margin-top: 20px; padding-top: 14px; }
   [data-page="toolkit"] #main .wg-enlarge { margin-top: 4px; }
@@ -77,7 +75,6 @@
   [data-page="toolkit"] #main .gallery-pager { margin-top: 12px; }
   [data-page="toolkit"] #main .ts-trial-process ol { row-gap: 12px; margin-block: 8px 14px; }
   [data-page="toolkit"] #main .ts-ellipse-study { margin-top: 14px; }
-  [data-page="toolkit"] #main .ts-suzanne-looks img { max-height: 290px; }
   [data-page="toolkit"] #cases .case-study > .prose { margin-bottom: 8px; }
   [data-page="toolkit"] #main .wg-examples figure > button { max-height: 100px; }
   [data-page="toolkit"] #main .ts-research :is(th,td) {
@@ -170,10 +167,28 @@
     border: 0; border-top: 1px dashed var(--line); padding: .65em 0;
   }
   [data-page="toolkit"] #main .ts-path-flow > li::after { content: none; }
+  #main #trial .ts-session { align-items: start; gap: 10px; }
+  #main #trial :is(.ts-session, .ts-trial-process, .ts-night) { width: 100%; margin: 0; }
+  #main #trial :is(.ts-session, .ts-trial-process) h3 { margin-block: 0 6px; }
+  #main #trial .illustrated-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%; margin: 8px 0 0; gap: 10px 14px;
+  }
+  #main #trial .illustrated-steps > li {
+    grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start;
+    gap: 5px; padding-block: 7px 0;
+  }
+  #main #trial .illustrated-steps .ts-image { display: block; width: 100%; }
+  #main #trial .illustrated-steps img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
+  #main #trial .illustrated-steps h4 { display: flex; align-items: baseline; gap: .35em; margin: 0; line-height: 1.2; }
+  #main #trial .illustrated-steps p { margin: 2px 0 0; line-height: 1.35; }
   @container project-content (min-width: 720px) {
-    [data-page="toolkit"] #main .crossing-study { grid-template-rows: auto 1fr; }
-    [data-page="toolkit"] #main .crossing-study .ts-trial-process { grid-area: 1 / 2 / span 2; }
-    [data-page="toolkit"] #main .crossing-study .ts-night { grid-area: 2 / 1; grid-template-columns: minmax(0,1fr); }
+    #main #trial .crossing-study {
+      grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr);
+      grid-template-rows: auto 1fr; gap: 16px clamp(20px, 3cqi, 32px);
+    }
+    #main #trial .ts-trial-process { grid-area: 1 / 2 / span 2; }
+    #main #trial .ts-night { grid-area: 2 / 1; grid-template-columns: minmax(0,1fr); gap: 12px; }
   }
   @container project-content (max-width: 500px) {
     [data-page="toolkit"] #main .ts-path-flow > li { grid-template-columns: minmax(0,1fr); }

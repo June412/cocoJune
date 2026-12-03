@@ -54,7 +54,6 @@ function mountView() {
     main.append(...sectionOrder.map(id => sections.get(id)));
     main.querySelectorAll('.opening-media video, #demo video').forEach(film =>
         window.AliceAdmissions.addOpeningCaptions(film, lang, page));
-    if (page === 'toolkit') main.insertAdjacentHTML('beforeend', `<footer class="reader-footer"><button type="button" class="case-print" data-print>${t('打印项目 / PDF','Print project / PDF')}</button></footer>`);
     unmountThread = window.ProjectThread.mount(document.querySelector('.thread-host'), main, lang);
 }
 
@@ -163,7 +162,6 @@ function toolkit(){return `
     `我从自己的手缝玩偶 Alice 开始设计这套工具。我想试试，能否在 Unity 中保留布面手作的质感。我负责工具流程、织物材质与几何，并把<a href="#bridge">五件成品</a>放进了<a href="${href('game')}">《Alice 修补工坊》</a>。`,
     `I started with Alice, the doll I sewed by hand. Could a Unity prop keep the feel of handmade cloth? I designed the workbench, textile materials and geometry, then furnished <a href="${href('game')}">Alice, Mending Workshop</a> with <a href="#bridge">five finished pieces</a>.`
 )}</p>
-${window.AliceAdmissions.film(lang,'toolkit')}
 </div>
 
 </header>
@@ -249,7 +247,6 @@ ${passage('case-patches','贴布、共享缝边与图层依附','Patchwork, shar
 ${passage('case-accessories','纽扣、亮片与连续串珠','Buttons, sequins and continuous beadwork',para('库里有 22 款纽扣。固定线穿过双孔或四孔，珠串则沿一条可编辑的路径连续穿线。','The library has 22 button designs. Thread passes through two or four holes; a bead strand follows one editable path.'),pair(wfig('craft-10','材料卡：真实孔道、配件表面与固定针线。','Sample card: physical holes, accessory surfaces and securing threads.'),wfig('motif-0','珠绣花环：路径排珠与连续穿线。','Bead wreath: a path-based array with continuous thread.')))}
 
 ${passage('case-yarn','绒线体积与参数化缎带','Yarn volume and parametric ribbons',para('点一下生成绒簇，拖出路径排一行。蝴蝶结两条尾带可以分别画，花形结可用 3–16 个结环。','Click for a tuft or drag to plant a row. Draw each bow tail separately. Rosettes use 3–16 loops.'),pair(wfig('craft-8','绒线溪谷：多种成簇与成排绒线结构。','Yarn valley: clustered and path-based yarn structures.'),wfig('ribbon-0','缎面蝴蝶结：结环与尾带分别可调，点击查看侧面。','Satin bow: editable loops and tails; open to inspect the oblique view.')))}</div>
-${window.AliceToolStory.suzanne(lang)}
 <section id="materials" class="tool-substudy"><h3 data-project-icon="woven-swatch">${t('织物材质','Fabric materials')}</h3>
 <p class="ts-copy">${t('用两侧箭头换布，拖动样球看织纹和反光。','Use the arrows to change fabrics. Drag the sphere to inspect the weave and sheen.')}</p>
 <div class="material-layout"><div><div class="material-view"><div class="material-stage" id="material-stage"></div>
@@ -271,13 +268,7 @@ ${window.AliceToolStory.featuredWorks(lang)}
 
 ${section('trial','用户测试','User testing','','',window.AliceToolStory.trial(lang))}
 
-${section('results','工具对照与验证','Tool comparison and validation','','',window.AliceToolStory.results(lang)+`
-<h3 class="ts-history-title">${t('工具的演变','Tool development')}</h3>
-<ol class="ts-path-flow"><li><b>2026.04–06</b><span>${t('Alice 的材料与针脚实验','Fabric and seam studies for Alice')}</span></li>
-<li><b>2026.09–10</b><span>${t('把工艺做成独立工作台','Craft tools become a standalone workbench')}</span></li>
-<li><b>2026.11</b><span>${t('1.0.1 版通过跨项目道具导入验证','Version 1.0.1 tested with cross-project prop imports')}</span></li></ol>
-<p class="ts-input-note">${t('验证环境：macOS，Unity 6.3 / URP 17.3 与 Unity 6.5 / URP 17.5。','Tested on macOS with Unity 6.3 / URP 17.3 and Unity 6.5 / URP 17.5.')}</p>
-`)}
+${section('results','工具对照与验证','Tool comparison and validation','','',window.AliceToolStory.results(lang))}
 
 ${section('bridge','游戏道具','Game props','','',`
 ${window.AliceWorkshopProps.render('toolkit',lang)}
@@ -365,7 +356,6 @@ document.documentElement.lang=lang==='en'?'en':'zh-CN';
 mountView();
 if(document.getElementById('material-stage'))showMaterial(0);
 if(document.getElementById('work-gallery'))renderGallery();
-document.querySelectorAll('[data-print]').forEach(b=>b.onclick=printPage);
 document.querySelectorAll('.compare input, .capture-wipe input').forEach(input => {
     input.oninput = () => input.parentElement.style.setProperty('--split', input.value + '%');
 });
@@ -449,12 +439,6 @@ function finishPrint(){
     printState=null;
 }
 
-async function printPage(){
-    preparePrint();
-    const images=[...document.querySelectorAll('main img[src]')];
-    await Promise.all(images.map(img=>img.decode().catch(()=>{})));
-    window.print();
-}
 window.addEventListener('beforeprint',preparePrint);
 window.addEventListener('afterprint',finishPrint);
 function changeFabric(direction) {

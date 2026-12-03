@@ -32,26 +32,6 @@
   function plateFigure(asset,caption) {
     return `<figure>${zoom(asset,caption)}<figcaption>${escape(caption)}</figcaption></figure>`;
   }
-  function suzanne(lang) {
-    const t=translator(lang);
-    const looks=[
-      ['suzanne-02-look-a',t('A · 青蓝针织，三件配饰','A · Blue knit, three attachments')],
-      ['suzanne-04-look-b',t('B · 陶土色毛毡，两件配饰','B · Terracotta felt, two attachments')]
-    ];
-    const images=looks.map(([id,label])=>{
-      const {images:[photo]}=window.ALICE_MEDIA.works.find(work=>work.id===id);
-      return `<figure><button class="ts-image" type="button" data-story-image="${photo.src}" data-caption="${label}" aria-label="${t('放大','Enlarge')} · ${label}"><img src="${photo.thumb}" alt="${label}" width="${photo.width}" height="${photo.height}" loading="lazy"></button><figcaption>${label}</figcaption></figure>`;
-    }).join('');
-    return `<article class="ts-selection-study" id="suzanne-selection"><h3 data-project-icon="cloth-region">${t('材质选区','Material selection')}</h3>
-      <ol class="ts-path-flow">
-      <li><b>${t('目的','Goal')}</b><span>${t('给导入的 Suzanne 更换主体布料。','Change the body fabric on an imported Suzanne mesh.')}</span></li>
-      <li><b>${t('问题','Problem')}</b><span>${t('选中模型时，额头上的纽扣也被选中了。','Selecting the model also selected the button on its forehead.')}</span></li>
-      <li><b>${t('修改','Change')}</b><span>${t('按原模型的部件名称选布面，配饰单独选择。','Choose a region by its original mesh name. Select attachments separately.')}</span></li></ol>
-      <div class="ts-suzanne-looks">${images}</div>
-      <p class="ts-case-source">${t('Blender 提供基础网格。两图是修改后分别保存、重开的两套造型。','Base mesh by Blender. Both looks were saved and reopened after the selection fix.')}</p>
-      </article>`;
-  }
-
   function fabricBreakdown(lang) {
     const t=translator(lang);
     const stages=[
@@ -265,8 +245,7 @@
     const parts = [
       { short:t('船帆','Sails'), pos:[26,45], img:'crossing-sails', title:t('两片帆分别裁', 'Cut the sails separately'), body:t('移动或重裁任意一片帆，另一片留在原位。','Move or reshape one sail independently of the other.') },
       { short:t('星纹','Stars'), pos:[76,19], img:'crossing-stars', title:t('星光织在底布上','Repeat the stars across the linen'), body:t('移动船帆，规律重复的星纹仍随底布排列。','The repeating stars stay on the linen when a sail moves.') },
-      { short:t('舷窗','Portholes'), pos:[64,64], img:'crossing-portholes', title:t('用四颗珍珠做舷窗','Thread four pearl portholes'), body:t('珠串附在船身，四个舷窗随船身一起移动。','Attach the strand to the hull and all four portholes travel with it.') },
-      { short:t('波浪','Waves'), pos:[29,80], img:'crossing-stitches', title:t('用回针画水面','Draw the water in backstitch'), body:t('每道波浪各有一条回针路径，可以单独重画。','Each wave has its own backstitched path and can be redrawn separately.') }
+      { short:t('舷窗','Portholes'), pos:[64,64], img:'crossing-portholes', title:t('用四颗珍珠做舷窗','Thread four pearl portholes'), body:t('珠串附在船身，四个舷窗随船身一起移动。','Attach the strand to the hull and all four portholes travel with it.') }
     ];
     const checkpoints = [
       ['crossing-blank',t('导入白模','Import the blank'),t('两块网格，各一材质槽。','Two meshes, two material slots.')],
@@ -278,16 +257,15 @@
       ['crossing-portholes',t('穿出舷窗','Thread the portholes'),t('直径 9 mm，间隔 26 mm。','9 mm pearls, 26 mm apart.')],
       ['crossing-layers',t('重开作品','Reopen the scene'),t('七个可编辑工艺层。','Seven editable craft layers.')]
     ];
-    return `<div class="sequence-spread crossing-study"><section class="ts-session"><div><h3 data-project-icon="night-moon">${t('《夜航》抱枕','Night Crossing')}</h3><p>${t('我请一位使用 Unity 的同学设计一只抱枕，保存、重开后单独移动一片帆。她选了星光下的帆船。','I asked a classmate who uses Unity to design a cushion, save it, reopen it and move one sail. She chose a boat sailing by starlight.')}</p>
-      <figure class="trial-perspective"><blockquote>${t('“我想画一只在星光下航行的小船。开始时我只点了一下，还在想船身到哪里去了。我喜欢可以单独移动一片帆。我会重画下面那道波浪，它看起来和第一道太像了。”','“I wanted a little boat sailing by starlight. At first I clicked once and wondered where the hull was. I liked being able to shift one sail. I’d draw the lower wave again. It looks too much like the first.”')}</blockquote><figcaption>${t('作品集中对试用者视角的情境重述','Reconstructed tester perspective from the portfolio')}</figcaption></figure>
-      <h4>${t('由此修改的教学','Changes to the tutorial')}</h4><ul><li>${t('选布前检查两个材质槽。','Check both material slots first.')}</li><li>${t('完整示范按住、描边、松开。','Demonstrate hold, trace and release.')}</li></ul></div><div>${plateFigure('crossing-session',t('用 Textile Studio 试作抱枕','Trying Textile Studio during the cushion session'))}</div></section>
-       <section class="ts-trial-process"><h3>${t('帆船制作步骤','Night Crossing workflow')}</h3><p>${t('上方照片记录试用现场。下方八组画面在试用后依据同学的图案与操作顺序，于 Unity 中复现。','The photograph above documents the session. The eight steps below were reconstructed in Unity afterwards, following the classmate’s design and sequence.')}</p>
-       <ol class="illustrated-steps">${checkpoints.map(([asset,name,copy])=>`<li>${zoom(asset,name)}<div><h4>${name}</h4><p>${copy}</p></div></li>`).join('')}</ol></section>
+    return `<div class="sequence-spread crossing-study"><section class="ts-session"><div><h3 data-project-icon="night-moon">${t('《夜航》抱枕','Night Crossing')}</h3><p>${t('一位使用 Unity 的同学为抱枕设计了星夜帆船图案。她保存并重新打开作品，再单独移动其中一片帆。','A classmate who uses Unity designed a cushion with a sailboat under a starry sky. She saved and reopened the scene, then moved one sail on its own.')}</p>
+      <h4>${t('由此修改的教学','Changes to the tutorial')}</h4><ul><li>${t('选布前检查两个材质槽。','Check both material slots first.')}</li><li>${t('完整示范按住、描边、松开。','Demonstrate hold, trace and release.')}</li></ul></div>${plateFigure('crossing-session',t('《夜航》抱枕试用现场','The Night Crossing cushion test session'))}</section>
+      <section class="ts-trial-process"><h3>${t('帆船制作步骤','Night Crossing workflow')}</h3><p>${t('这八张图是试用结束后，根据同学的设计与操作顺序，在 Unity 中复现的。','These eight views were reconstructed in Unity after the session, following the classmate’s design and sequence.')}</p>
+       <ol class="illustrated-steps" role="list">${checkpoints.map(([asset,name,copy])=>`<li>${zoom(asset,name)}<div><h4>${name}</h4><p>${copy}</p></div></li>`).join('')}</ol></section>
       <section class="ts-night" aria-label="${t('探索抱枕上的工艺','Explore the cushion by craft')}">
         <div class="ts-night-hero"><div class="ts-night-figure" role="group" aria-label="${t('选择图中部位','Choose a part of the cushion')}">
           ${image('crossing-reopened',t('低矮红船身、双帆和四颗珍珠舷窗，背后是蓝绿色星空','A low red hull, two sails and four pearl portholes on a field of blue-green linen and stars'))}
           ${parts.map((v,i)=>`<button type="button" class="ts-pin" style="--x:${v.pos[0]}%;--y:${v.pos[1]}%" data-ts-choice="night" data-ts-index="${i}" aria-controls="ts-night-${i}" aria-pressed="${i===selected.night}">${v.short}</button>`).join('')}
-        </div><button class="ts-zoom-link" type="button" data-story-image="${path('crossing-reopened')}" data-caption="${t('《夜航》抱枕完整外观','The complete Night Crossing cushion')}">${t('放大整件抱枕','Enlarge the cushion')} ↗</button></div>
+        </div></div>
         <div class="ts-night-details" id="ts-night-details">${parts.map((v,i)=>panel('night',i,`<h3>${v.title}</h3><p>${v.body}</p>${browseImage('night',i,parts.map(part=>part.short),lang,'ts-night-details',zoom(v.img,v.title,'ts-night',i))}`,lang,v.title)).join('')}</div></section></div>
       `;
   }
@@ -599,5 +577,5 @@
     splits[Number(group.dataset.tsDiff)] = Number(event.target.value);
     group.style.setProperty('--ts-split',event.target.value+'%');
   });
-  window.AliceToolStory = { ellipse, suzanne, fabricBreakdown, cushionRoute, design, trial, results, beadResults, pattern, featuredWorks };
+  window.AliceToolStory = { ellipse, fabricBreakdown, cushionRoute, design, trial, results, beadResults, pattern, featuredWorks };
 })();
