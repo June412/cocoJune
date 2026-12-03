@@ -14,10 +14,10 @@ export function HoldLightResults() {
           title={t('Before the climb', '上墙前')}
           alt={t('Interface prototype with a red route traced between holds on the wall.', '界面原型在岩壁照片上用红线连接同一路线的岩点。')}
           note={t('A companion can check the highlighted route.', '同伴可以核对高亮路线。')} />
-        <ResultFigure file="holdlight/results/next-hold.webp" width={464} height={837}
+        <ResultFigure file="holdlight/results/on-wall-session.png" width={252} height={445}
           title={t('On the wall', '攀爬中')}
-          alt={t('Mobile guidance screen with a four-o’clock cue for the left hand and a replay button.', '手机引导界面提示左手向四点钟方向移动，并提供重播按钮。')}
-          note={t('The climber can replay the next-hold cue.', '攀岩者可以重听下一岩点的方位。')} />
+          alt={t('A hand taps a mounted phone showing the climbing wall, with a climber high on the wall behind it.', '一只手正在点按支架上的手机，屏幕显示岩壁，背景中一名攀岩者已爬到高处。')}
+          note={t('HoldLight in use at the foot of the wall during a climb.', '攀爬过程中，现场人员在岩壁下使用 HoldLight。')} />
       </div>
       <div>
         <ResultsTable caption={t('Medians across 12 climbers', '12 位攀岩者的中位数')}
