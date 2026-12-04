@@ -16,11 +16,12 @@ const formats: Record<ProjectId, [string, string]> = {
 
 export default function ProjectFacts({ id }: { id: ProjectId }) {
   const { t, language } = useSite()
-  const project = isReportId(id) ? reportFacts[id] : projects.find(item => item.id === id)
+  const coursework = isReportId(id)
+  const project = coursework ? reportFacts[id] : projects.find(item => item.id === id)
   if (!project) return null
   return <dl className="overview-facts">
     <div><dt>{t('Format', '形式')}</dt><dd>{t(...formats[id])}</dd></div>
-    <div><dt>{t('Period', '时间')}</dt><dd>{formatProjectPeriod(project.period, language)}</dd></div>
+    <div><dt>{t('Period', '时间')}</dt><dd>{formatProjectPeriod(project.period, language)}{coursework && t(' (course period)', '（课程时间）')}</dd></div>
     <div><dt>{t('My role', '我的职责')}</dt><dd>{project.role[language]}</dd></div>
   </dl>
 }

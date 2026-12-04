@@ -2,7 +2,7 @@ window.TinyRoomiesChinese = {
   "Format": "形式",
   "Period": "时间",
   "Mixed-reality crafting game · Quest 3": "混合现实手作游戏 · Quest 3",
-  "Jul 2026 — Present": "2026 年 7 月 — 至今",
+  "Jul 2026 — Nov 2026": "2026 年 7 月 — 2026 年 11 月",
   "Game design, 3D art and XR development": "游戏设计、3D 美术与 XR 开发",
   "Snap radius": "吸附半径",
   "28 mm": "28 毫米",

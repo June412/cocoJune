@@ -62,8 +62,8 @@ export const projects: Project[] = [
     title: 'TinyRoomies',
     category: 'games',
     discipline: { en: 'Mixed reality · Game design', zh: '混合现实 · 游戏设计' },
-    period: '07.2026 — Present',
-    ongoing: true,
+    period: '07.2026 — 11.2026',
+    ongoing: false,
     role: { en: 'Game designer, 3D artist & developer', zh: '游戏设计 / 3D 美术 / 开发' },
     description: {
       en: 'Five tiny residents bring their workshop into the player’s room.',
@@ -96,8 +96,8 @@ export const projects: Project[] = [
     title: 'Textile Studio',
     category: 'tools',
     discipline: { en: 'Technical art · Tools', zh: '技术美术 · 工具' },
-    period: '03.2026 — Present',
-    ongoing: true,
+    period: '03.2026 — 07.2026',
+    ongoing: false,
     role: { en: 'Technical artist & graphics programmer', zh: '技术美术 / 图形程序开发' },
     description: {
       en: 'Exploring the texture of cloth, one shader and one stitch at a time.',
@@ -129,8 +129,8 @@ export const projects: Project[] = [
     title: 'Alice',
     category: 'games',
     discipline: { en: 'Game design · Textile interactions', zh: '游戏设计 · 织物交互' },
-    period: '06.2026 — Present',
-    ongoing: true,
+    period: '06.2026 — 09.2026',
+    ongoing: false,
     role: { en: 'Game designer, 3D artist & developer', zh: '游戏设计 / 3D 美术 / 开发' },
     description: {
       en: 'Mending dolls, pulling threads, and finding the stories held in small things.',
@@ -162,8 +162,8 @@ export const projects: Project[] = [
     title: 'Between Sips',
     category: 'games',
     discipline: { en: '2D game · Hand-painted worlds', zh: '2D 游戏 · 手绘场景' },
-    period: '01.2026 — Present',
-    ongoing: true,
+    period: '01.2026 — 05.2026',
+    ongoing: false,
     role: { en: 'Game & level design · Original art & animation', zh: '游戏与关卡设计 · 原画与角色动作' },
     description: {
       en: 'A hand-painted journey through information overload, tea, and a slower way of living.',
@@ -349,4 +349,4 @@ export type GalleryItem = {
 export { galleryItems }
 export const email = 'Junyan.He23@student.xjtlu.edu.cn'
 export const github = 'https://github.com/June412'
-export const cvUrl = `${import.meta.env.BASE_URL}Junyan_He_CV.pdf`
+export const cvUrl = `${import.meta.env.BASE_URL}Junyan_He_CV.pdf?v=eb4df08524`

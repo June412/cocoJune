@@ -4,13 +4,16 @@ export const reportIds = ['opengl-2d-greeting-card', 'reality-link-cyber-travel'
 export type ReportId = typeof reportIds[number]
 export const isReportId = (id: string): id is ReportId => reportIds.some(value => value === id)
 
+// The CV gives a single period for both assignments in the computer graphics course.
+const coursePeriod = '10.2025 — 12.2025'
+
 export const reportFacts: Record<ReportId, { period: string; role: Localized }> = {
   'opengl-2d-greeting-card': {
-    period: '11.2025',
+    period: coursePeriod,
     role: { en: 'Game design, 2D graphics and programming', zh: '玩法设计、二维图形与程序开发' },
   },
   'reality-link-cyber-travel': {
-    period: '12.2025',
+    period: coursePeriod,
     role: { en: 'Scene design, modelling and graphics programming', zh: '场景设计、建模与图形程序开发' },
   },
 }
