@@ -1,9 +1,10 @@
-import type { PropsWithChildren } from 'react'
+import { useState, type PropsWithChildren } from 'react'
 import { copy, galleryCategories, workCategories, type WorkCategory } from '../data/content'
 import { useSite } from '../lib/SiteContext'
 
 export default function SiteLayout({ children, route, projectCategory }: PropsWithChildren<{ route: string; projectCategory?: WorkCategory }>) {
   const { language, setLanguage, t } = useSite()
+  const [namePressed, setNamePressed] = useState(false)
   const links = [
     ['/projects', t('Works', '项目')],
     ['/gallery', t('Gallery', '画廊')],
@@ -43,6 +44,10 @@ export default function SiteLayout({ children, route, projectCategory }: PropsWi
         <a
           className="site-name"
           href="#/"
+          data-pressed={namePressed || undefined}
+          onPointerDown={event => setNamePressed(event.pointerType !== 'mouse' && event.isPrimary)}
+          onPointerUp={() => setNamePressed(false)}
+          onPointerCancel={() => setNamePressed(false)}
           aria-current={route === '/' ? 'page' : undefined}
           aria-label={t('Junyan He — home', 'Junyan He — 首页')}
         >

@@ -31,7 +31,7 @@
   document.body.prepend(header)
   document.body.append(footer)
   const shellSheet = tinyRoot ? tinyRoot + '../alice/personal-shell.css' : 'personal-shell.css'
-  const shellStyles = `<link rel="stylesheet" href="${shellSheet}?v=972c52c988"><link rel="stylesheet" href="${projectRoot}../../styles/site-chrome.css?v=3b331666f7">`
+  const shellStyles = `<link rel="stylesheet" href="${shellSheet}?v=74f28af2e6"><link rel="stylesheet" href="${projectRoot}../../styles/site-chrome.css?v=91dd7dd39a">`
   bottom.innerHTML = shellStyles + `<footer class="site-footer"><span>© Junyan He</span>
     <span class="font-credit"><a href="https://www.dafont.com/cardenio-modern.font" target="_blank" rel="noreferrer">Cardenio Modern by Nils Cordes</a>
     · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></span></footer>`
@@ -75,6 +75,13 @@
           <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="${!zh}">EN</button>
           <span aria-hidden="true">/</span><button type="button" lang="zh-CN" data-language="zh" aria-label="中文" aria-pressed="${zh}">中文</button>
         </div></header>`
+    const homeLink = top.querySelector('.site-name')
+    homeLink.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' && event.isPrimary) homeLink.setAttribute('data-pressed', '')
+    })
+    const releaseHomeLink = () => homeLink.removeAttribute('data-pressed')
+    homeLink.addEventListener('pointerup', releaseHomeLink)
+    homeLink.addEventListener('pointercancel', releaseHomeLink)
     if (tinyRoot) {
       document.documentElement.lang = zh ? 'zh-CN' : 'en'
       document.dispatchEvent(new CustomEvent('tinyroomies-language-change', { detail: next }))

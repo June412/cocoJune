@@ -12,8 +12,7 @@
 :host(:lang(zh-CN)) { --nav-size: 16px; --small-size: 13px; font: 400 18px/1.5 var(--font-body); }
 :host *, :host *::before, :host *::after { box-sizing: border-box; }
 :host button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-:host a { color: var(--link); text-underline-offset: .16em; text-decoration-thickness: 1.5px; }
-:host .site-name, :host .site-name:hover { color: var(--ink); }
+:host :where(a) { color: var(--link); text-underline-offset: .16em; text-decoration-thickness: 1.5px; }
 :host .main-nav a[aria-current] { color: var(--link); }
 :host :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 :host .chrome-skip { position: absolute; z-index: 30; top: -120px; left: 16px; padding: 8px 12px; background: #fff8e8; }
