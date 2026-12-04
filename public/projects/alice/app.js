@@ -23,10 +23,11 @@ function img(a,alt,cls='',lazy=true) {
 }
 const photo=(key,caption,cl='')=>`<figure class="${cl}"><button class="image-button" data-image="${key}" aria-label="${esc(t('放大：','Enlarge: ')+caption)}">${img(M[key],caption)}</button><figcaption class="caption">${caption}<span>↗</span></figcaption></figure>`;
 const href=(p,hash='')=>`${p}.html?lang=${lang}${hash?'#'+hash:''}`;
-function overviewFacts(format, period, role) {
+function overviewFacts(format, period, role, tools) {
   return `<dl class="overview-facts"><div><dt>${t('形式','Format')}</dt><dd>${format}</dd></div>
     <div><dt>${t('时间','Period')}</dt><dd>${period}</dd></div>
-    <div><dt>${t('我的职责','My role')}</dt><dd>${role}</dd></div></dl>`;
+    <div><dt>${t('我的职责','My role')}</dt><dd>${role}</dd></div>
+    <div><dt>${t('工具','Tools')}</dt><dd>${tools}</dd></div></dl>`;
 }
 function section(id,zh,en,subzh,suben,body) {
     return `<section id="${id}" data-thread-chapter class="section chapter-start" aria-labelledby="${id}-title"><header class="section-head">
@@ -92,7 +93,7 @@ function keyboardResults() {
 function shell(){return `<div class="thread-layout">
     <div class="thread-host" data-project="${page === 'game' ? 'alice' : 'textile-toolkit'}"></div>
     <div class="reader-column thread-copy"><main class="main" id="main" tabindex="-1"></main></div>
-</div><dialog class="lightbox" aria-labelledby="dialog-title"><div class="dialog-bar"><span id="dialog-kind"></span><div class="image-tools" role="group" aria-label="${t('图片缩放','Image zoom')}"><button type="button" data-inspect="out" aria-label="${t('缩小','Zoom out')}">−</button><output data-zoom-level aria-live="off">100%</output><button type="button" data-inspect="in" aria-label="${t('放大','Zoom in')}">+</button><button type="button" data-inspect="fit">${t('适应窗口','Fit')}</button></div><button autofocus class="dialog-close" aria-label="${t('关闭','Close')}">×</button></div><div class="dialog-layout"><div class="dialog-view browse-frame"><div class="inspection-stage" tabindex="0" role="group" aria-label="${t('查看图片细节','Inspect image details')}"><img id="dialog-image" alt="" draggable="false"></div><button type="button" class="dialog-arrow dialog-prev browse-arrow browse-prev" aria-controls="dialog-image" aria-label="${t('上一张','Previous image')}"></button><button type="button" class="dialog-arrow dialog-next browse-arrow browse-next" aria-controls="dialog-image" aria-label="${t('下一张','Next image')}"></button></div><div class="dialog-info"><h2 id="dialog-title"></h2><p id="dialog-description"></p><p id="dialog-provenance"></p><div class="view-count" id="dialog-count" aria-live="polite" aria-atomic="true"></div><div class="dialog-thumbs"></div><a class="text-link" id="dialog-original" target="_blank" rel="noopener">${t('打开大图','Open full image')} ↗</a></div></div></dialog>`;}
+</div><dialog class="lightbox" aria-labelledby="dialog-title"><div class="dialog-bar"><span id="dialog-kind"></span><div class="image-tools" role="group" aria-label="${t('图片缩放','Image zoom')}"><button type="button" data-inspect="out" aria-label="${t('缩小','Zoom out')}">−</button><output data-zoom-level aria-live="off">100%</output><button type="button" data-inspect="in" aria-label="${t('放大','Zoom in')}">+</button><button type="button" data-inspect="fit">${t('适应窗口','Fit')}</button></div><button autofocus class="dialog-close" aria-label="${t('关闭','Close')}">×</button></div><div class="dialog-layout"><div class="dialog-view browse-frame browse-side-rails"><div class="inspection-stage browse-slide" tabindex="0" role="group" aria-label="${t('查看图片细节','Inspect image details')}"><img id="dialog-image" alt="" draggable="false"></div><button type="button" class="dialog-arrow dialog-prev browse-arrow browse-prev" aria-controls="dialog-image" aria-label="${t('上一张','Previous image')}"></button><button type="button" class="dialog-arrow dialog-next browse-arrow browse-next" aria-controls="dialog-image" aria-label="${t('下一张','Next image')}"></button></div><div class="dialog-info"><h2 id="dialog-title"></h2><p id="dialog-description"></p><p id="dialog-provenance"></p><div class="view-count" id="dialog-count" aria-live="polite" aria-atomic="true"></div><div class="dialog-thumbs"></div><a class="text-link" id="dialog-original" target="_blank" rel="noopener">${t('打开大图','Open full image')} ↗</a></div></div></dialog>`;}
 
 const para=(zh,en)=>`<p>${t(zh,en)}</p>`;
 const wfig=(id,zh,en,index=0)=>{const w=work(id);return `<figure><button class="image-button" data-work="${id}" aria-label="${esc(t(zh,en))}">${img(w.images[index]||w.images[0],t(zh,en))}</button><figcaption class="caption">${t(zh,en)}</figcaption></figure>`};
@@ -163,7 +164,7 @@ function gameDemo() {
 function toolkit(){return `
 <header id="overview" data-thread-chapter data-thread-start class="project-opening">${openingMedia('textile','Textile Studio','textile-toolkit-line-v3')}<div class="hero-intro opening-copy"><h2 class="project-overview-title">${t('项目概览','Overview')}</h2>
 <p class="lead">${t('我想让道具制作者能直接在 Unity 模型上缝纫。这个工作台把贴布、绣线和包边留在各自的图层，成品可以导出给游戏使用。','I wanted prop artists to be able to sew directly on a Unity model. This workbench keeps felt, embroidery and binding on editable layers and exports the finished piece.')}</p>
-${overviewFacts(t('布艺制作工具 · Unity','Textile authoring tool · Unity'),t('2026 年 3 月 — 2026 年 7 月','Mar 2026 — Jul 2026'),t('技术美术、工具设计与图形程序开发','Technical art, tool design and graphics programming'))}
+${overviewFacts(t('布艺制作工具 · Unity','Textile authoring tool · Unity'),t('2026 年 3 月 — 2026 年 7 月','Mar 2026 — Jul 2026'),t('技术美术、工具设计与图形程序开发','Technical art, tool design and graphics programming'),'Unity URP · HLSL · ShaderLab · C#')}
 <p class="project-connection">${t(
     `我从自己的手缝玩偶 Alice 开始设计这套工具。我想试试，能否在 Unity 中保留布面手作的质感。我负责工具流程、织物材质与几何，并把<a href="#bridge">五件成品</a>放进了<a href="${href('game')}">《Alice 修补工坊》</a>。`,
     `I started with Alice, the doll I sewed by hand. Could a Unity prop keep the feel of handmade cloth? I designed the workbench, textile materials and geometry, then furnished <a href="${href('game')}">Alice, Mending Workshop</a> with <a href="#bridge">five finished pieces</a>.`
@@ -255,8 +256,8 @@ ${passage('case-accessories','纽扣、亮片与连续串珠','Buttons, sequins 
 ${passage('case-yarn','绒线体积与参数化缎带','Yarn volume and parametric ribbons',para('点一下生成绒簇，拖出路径排一行。蝴蝶结两条尾带可以分别画，花形结可用 3–16 个结环。','Click for a tuft or drag to plant a row. Draw each bow tail separately. Rosettes use 3–16 loops.'),pair(wfig('craft-8','绒线溪谷：多种成簇与成排绒线结构。','Yarn valley: clustered and path-based yarn structures.'),wfig('ribbon-0','缎面蝴蝶结：结环与尾带分别可调，点击查看侧面。','Satin bow: editable loops and tails; open to inspect the oblique view.')))}</div>
 <section id="materials" class="tool-substudy"><h3 data-project-icon="woven-swatch">${t('织物材质','Fabric materials')}</h3>
 <p class="ts-copy">${t('用两侧箭头换布，拖动样球看织纹和反光。','Use the arrows to change fabrics. Drag the sphere to inspect the weave and sheen.')}</p>
-<div class="material-layout"><div><div class="material-view"><div class="material-stage" id="material-stage"></div>
-    <div class="material-nav browse-frame">${window.AliceBrowse.arrows(t('上一种材质','Previous fabric'), t('下一种材质','Next fabric'),'material-stage')}</div>
+<div class="material-layout"><div><div class="material-view material-nav browse-frame browse-side-rails"><div class="material-stage browse-slide" id="material-stage"></div>
+    ${window.AliceBrowse.arrows(t('上一种材质','Previous fabric'), t('下一种材质','Next fabric'),'material-stage')}
     </div><h3 class="material-name" aria-live="polite" aria-atomic="true"><span id="material-name"></span> <span class="material-position"></span></h3></div><div><div class="material-buttons" aria-label="${t('材质样本','Material samples')}">${D.materials.map((m,i)=>`<button class="material-btn" data-material="${i}" aria-pressed="${i===0}">${img({...m.image,src:m.image.thumb},materialNames[i][lang==='en'?1:0])}${materialNames[i][lang==='en'?1:0]}</button>`).join('')}</div></div></div>
 ${window.AliceToolStory.fabricBreakdown(lang)}
 <div class="fold-study"><div><h4>${t('布面褶皱','Cloth folds')}</h4><p>${t('拖动分界线，对照褶皱前后的针脚与配件。','Slide the divider to follow the stitches and trims across the fold.')}</p></div>
@@ -292,9 +293,8 @@ const points=(...items)=>`<ul class="mending-points">${items.map(([zh,en])=>`<li
 return `
 <header id="overview" data-thread-chapter data-thread-start class="project-opening">${openingMedia('alice','Alice, Mending Workshop','alice-line-v7')}<div class="hero-intro opening-copy"><h2 class="project-overview-title">${t('项目概览','Overview')}</h2><p class="lead">${t('这是一个从手缝玩偶 Alice 开始的修补游戏。玩家在同一张工作台上完成两份委托。','A repair game inspired by Alice, the doll I sewed by hand. Two commissions share one work mat.')}</p>
 ${para('我负责游戏开发，并设计了修补玩法与声音交互。两份委托都从同一个问题开始：修心爱的旧玩具时，哪些地方应该留下？','I developed the game and designed its repair mechanics and audio interactions. Both commissions start with one question: which details of a much-loved toy should a repair preserve?')}
-${overviewFacts(t('玩具修补游戏 · Unity','Toy repair game · Unity'),t('2026 年 6 月 — 2026 年 9 月','Jun 2026 — Sep 2026'),t('游戏开发、修补玩法设计与声音交互','Game development, repair mechanics and audio interaction'))}
+${overviewFacts(t('玩具修补游戏 · Unity','Toy repair game · Unity'),t('2026 年 6 月 — 2026 年 9 月','Jun 2026 — Sep 2026'),t('游戏开发、修补玩法设计与声音交互','Game development, repair mechanics and audio interaction'),'Unity · C# · Blender · HLSL')}
 ${window.AliceWorkshopProps.overview(lang,href('toolkit'))}
-<p class="project-connection"><a href="#demo">${t('查看实机画面与下载 Mac 试玩版','View gameplay captures and download the Mac demo')} ↓</a></p>
 </div><div class="overview-exhibits">
 ${story.overview(`<div class="craft-origins">${photo('alicePhysical',t('手缝原作','Hand-sewn Alice'))}${photo('aliceCurrent',t('游戏模型','Game model'))}</div>`)}
 ${window.AliceDollOrbit.gallery(lang)}
@@ -306,7 +306,6 @@ ${story.arrival()}
 <div class="section-body">
 ${story.route('alice')}
 ${commissionStep("1. 补回脸颊","1. Pack the cheek",points(["填入四小团棉花。","Add four tufts of cotton."],["用填充棒轻压到两边脸颊对称。","Press gently until the cheeks match."]),photo("fill100",t("整理后的脸颊","Cheek after packing")))}
-${photo('aliceFill',t('棉花袋与填充棒','Cotton bag and packing stick'))}
 ${commissionStep("2. 缝合裂口","2. Close the tear",points(["沿同一侧的布褶入针、出针。","Enter and exit through one fold."],["交替换边，完成六组藏针。","Alternate sides for six ladder stitches."]),photo("aliceSew",t("沿布褶落针","Needle placement along the fold")))}
 ${commissionStep("3. 收线打结","3. Tie off the seam",points(["剪出线尾，慢拉到蓝色张力区。","Cut a working tail and pull into the blue tension band."],["稳住后松手。打结，剪短余线。","Hold, release, knot and trim."]),photo("aliceTension",t("慢拉时的张力条","The tension band while pulling")))}
 ${commissionStep("4. 挑一只新眼睛","4. Fit a new eye",points(["从盒里选纽扣，放到脸颊上。","Choose a button and place it on the cheek."],["按扣孔数量翻开手册。","Open the handbook to its hole pattern."]),story.figure("button-tin","桌上的纽扣盒","The button tin"))}
@@ -372,6 +371,7 @@ if(materialNav){
         if(button)changeFabric(Number(button.dataset.browseStep));
     });
     materialNav.addEventListener('keydown',event=>{
+        if(!event.target.closest('[data-browse-step]'))return;
         if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
         event.preventDefault();
         changeFabric(event.key==='ArrowLeft'?-1:1);
@@ -515,12 +515,12 @@ function workshopAtmosphere() {
         <p>${t('同一机位、双窗敞开。选一种天气或时刻，拖动分界线比较街面反光。','Same camera, both windows open. Choose a view and drag the divider to compare the street reflections.')}</p>
         <alice-weather-comparison data-climate-lang="${lang}">
             <div class="climate-choices" role="group" aria-label="${t('选择对照画面','Choose comparison view')}">${controls}</div>
-            <div class="climate-wipe browse-frame" id="weather-plate" style="--weather-split:50%">
+            <div class="browse-frame browse-side-rails"><div class="climate-wipe browse-slide" id="weather-plate" style="--weather-split:50%">
                 <img class="climate-alternative" src="${first.src}" width="1440" height="1000" decoding="async" loading="lazy" alt="${firstLabel}">
                 <img class="climate-base" src="${baseline.src}" width="1440" height="1000" decoding="async" loading="lazy" alt="${baseLabel}">
                 <i aria-hidden="true"></i>
                 <input type="range" min="0" max="100" value="50" aria-label="${t('左侧晴天画面的显示比例','Width of the clear afternoon view')}" aria-describedby="climate-views">
-                ${window.AliceBrowse.arrows(t('上一种天气或时段','Previous weather or time'),t('下一种天气或时段','Next weather or time'),'weather-plate')}
+                </div>${window.AliceBrowse.arrows(t('上一种天气或时段','Previous weather or time'),t('下一种天气或时段','Next weather or time'),'weather-plate')}
             </div>
             <div class="climate-views" id="climate-views">${zoom('base',baseline,baseLabel)}${zoom('view',first,firstLabel)}</div>
             <span class="climate-status" aria-live="polite"></span>

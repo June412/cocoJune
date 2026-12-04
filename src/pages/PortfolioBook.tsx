@@ -67,10 +67,19 @@ export default function PortfolioBook({ number }: { number: number }) {
   const { language, t } = useSite()
   const dialog = useRef<HTMLDialogElement>(null)
   const detail = useRef<HTMLDivElement>(null)
+  const pageButton = useRef<HTMLButtonElement>(null)
   const { page, chapter } = entries[number - 1]
   const title = t(page[0], page[1])
   const plate = assetUrl('portfolio/plates/page-' + String(number).padStart(2, '0') + '.webp')
-  const goToPage = (target: number) => { window.location.hash = '/portfolio/' + target }
+  function goToPage(target: number) {
+    if (target < 1 || target > pageCount || target === number) return
+    const focused = document.activeElement?.classList
+    if ((target === 1 && focused?.contains('browse-prev')) ||
+        (target === pageCount && focused?.contains('browse-next'))) {
+      pageButton.current?.focus({ preventScroll: true })
+    }
+    window.location.hash = '/portfolio/' + target
+  }
   function inspectPage(event: MouseEvent<HTMLButtonElement>) {
     dialog.current?.showModal()
     const panel = detail.current
@@ -87,21 +96,32 @@ export default function PortfolioBook({ number }: { number: number }) {
       <a href={portfolioPDF} download="Junyan-He-Portfolio.pdf">{t('Download PDF', '下载作品集 PDF')} <small>· 49 MiB</small></a>
     </header>
     <nav className="book-controls" aria-label={t('Portfolio pages', '作品集页码')}>
-      <button type="button" disabled={number === 1} onClick={() => goToPage(number - 1)}>{t('Previous', '上一页')}</button>
       <select aria-label={t('Jump to a portfolio page', '跳至作品集页面')} value={number} onChange={event => goToPage(Number(event.target.value))}>
         {chapters.map(group => <optgroup key={group.en} label={t(group.en, group.zh)}>
           {entries.map(({ chapter: owner, page: item }, i) => owner === group &&
             <option key={i} value={i + 1}>{i + 1} / {pageCount} · {t(item[0], item[1])}</option>)}
         </optgroup>)}
       </select>
-      <button type="button" disabled={number === pageCount} onClick={() => goToPage(number + 1)}>{t('Next', '下一页')}</button>
     </nav>
     <figure>
-      <button type="button" className="book-plate" onClick={inspectPage} aria-haspopup="dialog" aria-label={t('Enlarge the original page', '放大原版页面')}>
-        <img src={plate} width="2739" height="1370" alt={title} />
-      </button>
+      <div className="browse-frame browse-side-rails" onKeyDown={event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+        const targets: Record<string, number> = { ArrowLeft: number - 1, ArrowRight: number + 1, Home: 1, End: pageCount }
+        if (!(event.key in targets)) return
+        event.preventDefault()
+        goToPage(targets[event.key])
+      }}>
+        <button type="button" className="browse-arrow browse-prev" disabled={number === 1} aria-controls="book-current-plate"
+          aria-label={t('Previous page', '上一页')} onClick={() => goToPage(number - 1)} />
+        <button type="button" className="book-plate browse-slide" ref={pageButton} onClick={inspectPage}
+          aria-haspopup="dialog" aria-label={t('Enlarge the original page', '放大原版页面')}>
+          <img id="book-current-plate" src={plate} width="2739" height="1370" alt={title} />
+        </button>
+        <button type="button" className="browse-arrow browse-next" disabled={number === pageCount} aria-controls="book-current-plate"
+          aria-label={t('Next page', '下一页')} onClick={() => goToPage(number + 1)} />
+      </div>
       <figcaption>
-        <span>{t('Page', '页码')} {number} / {pageCount}</span>
+        <span aria-live="polite" aria-atomic="true">{t('Page', '页码')} {number} / {pageCount}</span>
         <a href={caseUrl(chapter, page[2], language)}>{chapter.project ? t('Explore this section', '打开本节交互案例') : t('Explore the drawings', '查看画作原图')}</a>
       </figcaption>
     </figure>

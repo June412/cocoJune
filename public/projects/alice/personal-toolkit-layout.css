@@ -246,14 +246,6 @@
   gap:12px clamp(16px,3cqi,34px); margin:16px auto 0; max-width:760px;
 }
 [data-page="toolkit"] #materials #ts-fabric-views { width:min(100%,318px); justify-self:center; }
-[data-page="toolkit"] #fabric-breakdown .ts-browse-frame {
-  display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"prev swatch next";
-  align-items:center; gap:5px;
-}
-#fabric-breakdown .ts-cloth-crop { grid-area:swatch; }
-#fabric-breakdown .browse-arrow { position:static; transform:none; width:36px; height:36px; }
-#fabric-breakdown .browse-prev { grid-area:prev; }
-#fabric-breakdown .browse-next { grid-area:next; }
 [data-page="toolkit"] #materials .ts-cloth-crop img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; }
 [data-page="toolkit"] #materials .fold-study .study { width:100%; margin:0; }
 [data-page="toolkit"] #main .fold-study h4 { margin:0 0 6px; }

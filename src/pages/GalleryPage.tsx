@@ -121,8 +121,8 @@ export default function GalleryPage({ category }: { category: GalleryCategory })
         </button>
         {selected && (
           <figure>
-            <div className="browse-frame">
-              <img src={assetUrl(selected.src)} alt={copy(selected.alt, language)} />
+            <div className={sequence.length > 1 ? "browse-frame browse-side-rails" : "browse-frame"}>
+              <img className="browse-slide" src={assetUrl(selected.src)} alt={copy(selected.alt, language)} />
               {sequence.length > 1 && <>
                 <button type="button" className="browse-arrow browse-prev" aria-label={t('Previous image', '上一张图片')} onClick={() => step(-1)} />
                 <button type="button" className="browse-arrow browse-next" aria-label={t('Next image', '下一张图片')} onClick={() => step(1)} />

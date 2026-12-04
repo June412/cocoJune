@@ -29,9 +29,10 @@ body[data-page="game"] { --sewing-ink:#293e34; --sewing-thread:#8b643b; --sewing
 .story-arrival-note { margin-top:1.4rem; }
 alice-commission-route { display:block; margin:1rem 0 1.5rem; }
 alice-commission-route ol { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(7px,1.2vw,15px); }
-alice-commission-route button { padding:0 0 .45rem; background:transparent; border:0; border-bottom:2px solid transparent; text-align:left; width:100%; height:100%; color:#475249; vertical-align:top; }
-alice-commission-route button[aria-pressed="true"] { border-bottom-color:var(--sewing-thread); color:var(--sewing-ink); }
+alice-commission-route button { padding:0; background:transparent; border:0; text-decoration:none; text-align:left; width:100%; height:100%; color:#475249; vertical-align:top; }
+alice-commission-route button[aria-pressed="true"] { color:var(--sewing-ink); }
 alice-commission-route .repair-sketch { display:block; width:clamp(44px,5vw,66px); max-width:100%; height:auto; aspect-ratio:1; object-fit:contain; filter:var(--line-art-filter); }
+#main alice-commission-route button[aria-pressed="true"] .repair-sketch { filter:none; background:#cae4df; border-radius:10px; }
 alice-commission-route button span { display:block; margin-top:.45rem; font-size:.9rem; line-height:1.3; }
 
 .story-workmat { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.03fr); gap:clamp(24px,4vw,48px); margin:0 0 clamp(26px,4vw,42px); align-items:start; }

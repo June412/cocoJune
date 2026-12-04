@@ -22,3 +22,11 @@
     .lightbox[open] { animation:image-dialog-in 150ms ease-out; }
     @keyframes image-dialog-in { from { opacity:.3; } to { opacity:1; } }
 }
+
+.dialog-view.browse-side-rails { padding-inline: clamp(2px, .6vw, 10px); }
+.dialog-view.browse-side-rails .inspection-stage { position: relative; inset: auto; height: 100%; min-height: 0; }
+.dialog-view.browse-side-rails .dialog-arrow { position: static; inset: auto; transform: none; }
+.dialog-view.browse-side-rails:has(.dialog-prev[hidden]):has(.dialog-next[hidden]) {
+    grid-template-columns: 0 minmax(0,1fr) 0;
+    column-gap: 0;
+}

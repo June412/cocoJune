@@ -1,6 +1,8 @@
 import { createElement } from 'react'
+import { ProjectZoomButton } from '../../components/ProjectImageZoom'
 import { useSite } from '../../lib/SiteContext'
 import { Chapter } from './CaseElements'
+import { StitchedVideo } from '../../components/ProjectDemoVideo'
 import type { PlateName } from './plateSizes'
 import { assetUrl, projectVisuals } from '../../data/projectVisuals'
 
@@ -76,7 +78,8 @@ export default function PlayerJourney() {
             </tr>
           </tbody>
         </table>
-        <section className="sips-journey-energy" aria-labelledby="energy-sources-heading">
+        <section className="sips-journey-energy" aria-labelledby="energy-sources-heading"
+          style={{ borderImageSource: `url("${plateUrl('energy-hud')}")` }}>
           <h4 id="energy-sources-heading">{t('Energy sources and uses', '能量来源与用途')}</h4>
           <div className="sips-journey-energy-grid">
             <figure className="sips-energy-token"><img src={plateUrl('energy-crate')} width="340" height="290" alt="" loading="lazy" /><figcaption>{t('Energy crate', '能量箱')}</figcaption></figure>
@@ -116,16 +119,19 @@ const frames: { image: PlateName; caption: TextPair }[] = [
 
 export function GameplayFrames() {
   const { language, t } = useSite()
-  const { demo } = projectVisuals['between-sips']
+  const { demo, previewBorder } = projectVisuals['between-sips']
+  const images = frames.map(frame => ({ src: plateUrl(frame.image), caption: t(...frame.caption) }))
   return <Chapter id="demo" title={t('Game demo', '游戏演示')}>
     {createElement('portfolio-demo-gallery', { lang: language, heading: 'external' },
-      frames.map(frame => <figure key={frame.image} slot="frame">
-        <img src={plateUrl(frame.image)} width="827" height="465" alt={t(...frame.caption)} loading="lazy" decoding="async" />
-        <figcaption>{t(...frame.caption)}</figcaption>
+      images.map((image, index) => <figure key={image.src} slot="frame">
+        <ProjectZoomButton images={images} index={index}>
+          <img src={image.src} width="827" height="465" alt={image.caption} loading="lazy" decoding="async" />
+        </ProjectZoomButton>
+        <figcaption>{image.caption}</figcaption>
       </figure>),
       demo && <figure slot="video">
-        <video controls playsInline preload="none" poster={assetUrl(demo.poster)} src={assetUrl(demo.video)}
-          aria-label={t('Between Sips gameplay recording', '《心绪茶寮》实机录屏')} />
+        <StitchedVideo src={assetUrl(demo.video)} poster={assetUrl(demo.poster)} aspect={demo.aspect} border={previewBorder}
+          title={t('Between Sips gameplay recording', '《心绪茶寮》实机录屏')} />
         <figcaption>{t('Gameplay recording · 2 min 16 sec', '实机录屏 · 2 分 16 秒')}</figcaption>
       </figure>,
     )}

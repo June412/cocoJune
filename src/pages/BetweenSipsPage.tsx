@@ -27,14 +27,13 @@ function GameplayFilm() {
         { seconds: 53, label: t('Shallow world', '浅层') },
         { seconds: 73, label: t('Deep world', '深层') },
       ]} />
-    <figcaption>{t('Gameplay recording · 2 min 16 sec. The spirit-tea menu in the footage offers both worlds. The portfolio routes spirit tea to the deep world.', '实机录屏 · 2 分 16 秒。片中的灵茶菜单提供深层和浅层两种选择，作品集中的灵茶通向深层世界。')}</figcaption>
   </figure>
 }
 
 function GameOverview() {
   const { t } = useSite()
   return <Chapter id="game-overview" title={t('Gameplay', '玩法')}>
-    <p>{t('Each chapter follows a different guest. In the demo, the player takes the role of Evan, who stays up for one more short video because those hours feel like the only time he has to himself. An unfinished drawing waits inside the factory.', '每一章都围绕一位客人展开。在试玩章节里，玩家扮演 Evan。他深夜还想再刷一条短视频，因为这好像是一天里唯一属于自己的时间。在记忆里的工厂深处，还有一张他没画完的画。')}</p>
+    <p>{t('Between Sips is a playable story demo. This chapter follows Evan, who stays up watching short videos because those late hours feel like the only time he has to himself. At the tea table, the player talks with the keeper, chooses a tea, steeps the leaves and pours into two cups. Where the water lands, the steeping time, the pour and the balance between the cups determine the tea’s quality and which inner world opens. The player guides Evan across the factory platforms to explore his memories. Back at the same table, the clues and memories he brings back change his response to the keeper.', '《心绪茶寮》是一个可玩的故事 Demo。这一章的客人是 Evan。他深夜还想再刷一条短视频，因为那好像是一天里唯一属于自己的时间。玩家在茶桌前与主理人交谈，选茶、候茶，再把一壶茶分进两只杯子。注水落点、候茶时间、出汤和分杯均衡共同决定茶汤品质，也决定能进入哪一层内心世界。玩家带着 Evan 穿过工厂里的平台与机关，探索他的记忆。回到同一张茶桌，带回的线索和记忆会改变 Evan 对主理人的回应。')}</p>
     <SceneSequence label={t('Chapter progression', '章节流程')} scenes={[
       { image: 'reception', title: t('Reception & Taste', '接待与问味'), detail: t('Talk across the table. Choose a light or roasted Tieguanyin.', '隔桌聊一会儿，从清香和浓香铁观音中选一款。'), alt: t('The pink-haired keeper sits opposite Evan as dialogue choices appear.', '粉发主理人与 Evan 隔桌对坐，画面中出现对话选项。') },
       { image: 'brewing', title: t('Brewing & Evaluation', '泡茶与品评'), detail: t('Steep the leaves and divide one pot between two cups.', '等茶叶浸开，把一壶茶均匀分进两只杯子。'), alt: t('The painted teapot pours a narrow stream into a pair of small cups.', '手绘茶壶在两只小茶杯间巡斟。') },
@@ -49,12 +48,17 @@ function GameOverview() {
       ]} />
     <section className="sips-study">
       <h4>{t('Game References', '游戏参考')}</h4>
-      <div className="sips-reference-pictures"><Plate name="reference-coffee" alt="Coffee Talk" /><Plate name="reference-gris" alt="GRIS" /><Plate name="reference-inside" alt="INSIDE" /></div>
-      <ul>
-        <li><b>Coffee Talk</b> · {t('Serving a drink makes room to listen. In Between Sips, the drink also determines which memories the player can enter.', '在调饮的间隙听对方说话。在茶寮里，饮品还决定了玩家能走进哪一层记忆。')}</li>
-        <li><b>GRIS</b> · {t('An emotion takes spatial form. The descent and the return climb express two sides of the same habit.', '用空间表现情绪。我让顺带下行和逆带上坡对应同一个习惯的两面。')}</li>
-        <li><b>INSIDE</b> · {t('Machine cycles teach through movement. Presses set a rhythm and crates offer moving cover.', '通过移动读懂机器。压机给出节拍，货箱提供移动掩护。')}</li>
-      </ul>
+      <div className="sips-reference-pictures">
+        <figure><Plate name="reference-coffee" alt={t('A café conversation in Coffee Talk.', '《Coffee Talk》中的咖啡馆对话。')} />
+          <figcaption><a href="https://www.togeproductions.com/project/coffee-talk/" target="_blank" rel="noreferrer">Coffee Talk · Toge Productions</a>
+            <p>{t('Serving a drink gives the guest time to speak. In Between Sips, the tea also determines which memories the player can enter.', '准备饮品时，客人有时间慢慢开口。在《心绪茶寮》，泡出的茶还决定玩家能进入哪一层记忆。')}</p></figcaption></figure>
+        <figure><Plate name="reference-gris" alt={t('A painted landscape in GRIS.', '《GRIS》中的手绘场景。')} />
+          <figcaption><a href="https://nomada.studio/gris-game/" target="_blank" rel="noreferrer">GRIS · Nomada Studio</a>
+            <p>{t('GRIS gives emotion a physical landscape. Evan’s effortless descent expresses his loss of control. Climbing back takes sustained effort.', '《GRIS》把情绪画成可以穿行的空间。Evan 被传送带轻易带下坡，对应他失去掌控的时刻；逆带爬回去，则需要持续用力。')}</p></figcaption></figure>
+        <figure><Plate name="reference-inside" alt={t('An industrial scene in INSIDE.', '《INSIDE》中的工业场景。')} />
+          <figcaption><a href="https://playdead.com/games/inside/" target="_blank" rel="noreferrer">INSIDE · Playdead</a>
+            <p>{t('Moving through the machinery teaches its rhythm. In Evan’s factory, belts direct movement, presses set the timing and crates block the scanners.', '《INSIDE》让玩家在移动中读懂机器的节奏。在 Evan 的工厂，传送带引导方向，压机决定通过时机，货箱挡住扫描线。')}</p></figcaption></figure>
+      </div>
     </section>
   </Chapter>
 }
@@ -84,13 +88,25 @@ function CulturalReference() {
       [t('Pouring', '出汤'), t('The share of poured tea that actually reaches a cup.', '倒出的茶汤中，实际进入杯内的比例。')],
       [t('Distribution', '分杯'), t('Both the balance and the quantity in the two cups count.', '同时看两杯是否均匀，以及每杯是否足量。')],
     ].map(([label, detail]) => <div key={label}><dt>{label} <b>25%</b></dt><dd>{detail}</dd></div>)}</dl>
-    <section className="sips-study">
-      <h4>{t('Clear tea & spirit tea thresholds', '清茶和灵茶的判定门槛')}</h4>
-      <ul>
+    <section className="sips-study sips-tea-outcomes">
+      <div>
+        <h4>{t('Clear tea & spirit tea thresholds', '清茶和灵茶的判定门槛')}</h4>
+        <ul>
         <li><b>{t('Clear tea', '清茶')}</b> · {t('A completed brew scores at least 60 out of 100.', '成功成茶后，总分达到 60 分。')}</li>
         <li><b>{t('Spirit tea', '灵茶')}</b> · {t('At least 85 points, a suitable steep and each cup at least 60% full. Portion deviation and spillage must each stay at or below 15%.', '总分至少 85 分，候茶时长适宜，两杯各达六成满。分杯偏差与洒漏各不超过 15%。')}</li>
         <li>{t('Warming the vessels and offering tea to the pet sit outside the score. Either tea can reach spirit quality.', '温器与献宠都不计分，两种铁观音都能泡出灵茶。')}</li>
-      </ul>
+        </ul>
+      </div>
+      <ol className="sips-tea-routes" aria-label={t('Tea quality and world access', '茶汤品质与世界路线')}>
+        {[
+          { cup: 'murky', tea: t('Murky tea', '浊茶'), world: t('Shallow World', '浅层世界') },
+          { cup: 'clear', tea: t('Clear tea', '清茶'), world: t('Deep World', '深层世界'), clue: t('+ one shallow-world clue', '＋一条浅层世界线索') },
+          { cup: 'spirit', tea: t('Spirit tea', '灵茶'), world: t('Deep World', '深层世界') },
+        ].map(({ cup, tea, world, clue }) => <li key={cup}>
+          <img src={assetUrl(`projects/between-sips/plates/cup-${cup}.png`)} width="640" height="350" alt="" loading="lazy" />
+          <strong>{tea}</strong><span className="sips-route-arrow" aria-hidden="true">↳</span><div>{world}{clue && <small>{clue}</small>}</div>
+        </li>)}
+      </ol>
     </section>
   </Chapter>
 }

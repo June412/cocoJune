@@ -221,13 +221,16 @@
 }
 .personal-alice #main .studio-project-link:is(:hover,:focus-visible) { text-decoration: underline; }
 @media screen {
+  .personal-alice #main #workshop-pieces .prop-at-desk { margin-block-end: 0; }
+  .personal-alice #main > #arrival { margin-block-start: 18px; padding-block-start: 8px; }
   .personal-alice #main #arrival .story-arrival ol {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px;
-    width: min(100%, 860px); margin: 0 auto; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(132px, 1fr)); gap: 12px;
+    width: min(100%, 776px); margin: 0; padding: 3px 3px 7px;
+    overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity;
   }
   .personal-alice #main #arrival .illustrated-steps > li {
     display: grid; grid-template-columns: minmax(0, 1fr); align-items: start;
-    align-content: start; gap: 6px; padding: 0; border: 0;
+    align-content: start; gap: 5px; padding: 0; border: 0; scroll-snap-align: start;
   }
   .personal-alice #main #arrival .illustrated-steps > li::before { content: none; }
   .personal-alice #main #arrival .illustrated-steps > li > :first-child { width: 100%; }
@@ -238,9 +241,6 @@
   .personal-alice #main #arrival .story-damage-pair .story-image { min-width: 0; height: 100%; }
   .personal-alice #main #arrival .story-damage-pair .story-image img { width: 100%; height: 100%; object-fit: cover; }
   .personal-alice #main #arrival .story-damage-pair .story-image:last-child img { object-position: 8% center; }
-  @container project-content (max-width: 500px) {
-    .personal-alice #main #arrival .story-arrival ol { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  }
 }
 @media (max-width: 650px) {
   .personal-alice #main .workshop-origins ul { grid-template-columns: repeat(3, minmax(0,1fr)); }

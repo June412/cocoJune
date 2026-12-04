@@ -43,7 +43,6 @@
                 if (isCushion) label = next.matches('.figure-pair')
                     ? (isEn ? 'Blanket stitches and binding' : '毛毡锁边与抱枕包边')
                     : (isEn ? 'Satin thread up close' : '叶片绣线细节');
-                if (next.querySelector('[data-image="aliceFill"]')) label = isEn ? 'Full workbench' : '工作台全景';
                 if (next.querySelector('[data-image="aliceSend"]')) label = isEn ? 'Return parcel' : '寄回包裹';
                 panel.append(detailView(label, next));
             }
@@ -83,23 +82,33 @@
         const sequence = node('div','step-sequence');
         firstRow.before(sequence);
         const panels = groupSteps(section, isEn);
-        const toolbar = node('div','sequence-toolbar');
-        const progress = node('span','sequence-progress');
-        const meter = node('span','sequence-meter');
-        meter.setAttribute('aria-hidden','true');
-        const ticks = panels.map(() => node('i'));
-        meter.append(...ticks);
+        const isCommission = section.id !== 'cushion';
+        const progress = isCommission ? null : node('span','sequence-progress');
+        const ticks = isCommission ? [] : panels.map(() => node('i'));
+        if (progress) {
+            const toolbar = node('div','sequence-toolbar');
+            const meter = node('span','sequence-meter');
+            meter.setAttribute('aria-hidden','true');
+            meter.append(...ticks);
+            toolbar.append(progress, meter);
+            sequence.append(toolbar);
+        }
         const stage = node('div','sequence-stage');
         stage.id = section.id + '-steps';
         const frames = panels.map(panel => {
             const image = panel.querySelector('.process-row > figure > button');
             if (!image) {
-                panel.classList.add('browse-frame');
+                const slide = node('div', 'browse-slide');
+                slide.append(...panel.children);
+                panel.append(slide);
+                panel.classList.add('browse-frame', 'browse-side-rails');
                 return panel;
             }
-            const frame = node('div','sequence-picture browse-frame');
-            if ((section.id === 'alice' || section.id === 'panda') && image.dataset.storyImage) {
-                image.querySelector('img').src = image.dataset.storyImage;
+            const frame = node('div','sequence-picture browse-frame browse-side-rails');
+            image.classList.add('browse-slide');
+            if (isCommission) {
+                image.parentElement.querySelector('figcaption')?.remove();
+                if (image.dataset.storyImage) image.querySelector('img').src = image.dataset.storyImage;
             }
             image.before(frame);
             frame.append(image);
@@ -120,7 +129,6 @@
             b.addEventListener('click', () => go(index + delta));
             return b;
         });
-        toolbar.append(progress, meter);
         sequence.setAttribute('role','group');
         sequence.setAttribute('aria-roledescription', isEn ? 'carousel' : '轮播');
         const title = section.querySelector('h2, h3');
@@ -137,7 +145,7 @@
             return text;
         });
         stage.append(...panels);
-        sequence.append(toolbar, stage, announcement);
+        sequence.append(stage, announcement);
 
         let index = -1;
         function go(next, animate = true) {
@@ -146,18 +154,19 @@
             const focused = document.activeElement;
             index = next;
             lastStep.set(section.id, next);
-            panels.forEach((panel, n) => {
-                panel.hidden = n !== next;
-                ticks[n].classList.toggle('is-current', n === next);
-                ticks[n].classList.toggle('is-past', n < next);
+            panels.forEach((panel, n) => { panel.hidden = n !== next; });
+            ticks.forEach((tick, n) => {
+                tick.classList.toggle('is-current', n === next);
+                tick.classList.toggle('is-past', n < next);
             });
-            progress.textContent = (isEn ? 'Step ' : '步骤 ') + (next + 1) + ' / ' + panels.length;
+            const position = (isEn ? 'Step ' : '步骤 ') + (next + 1) + ' / ' + panels.length;
+            if (progress) progress.textContent = position;
             controls[0].setAttribute('aria-disabled', String(next === 0));
             controls[1].setAttribute('aria-disabled', String(next === panels.length - 1));
             frames[next].append(...controls);
             if (controls.includes(focused)) focused.focus({preventScroll:true});
             if (previous >= 0) {
-                announcement.textContent = progress.textContent + ' · ' + titles[next];
+                announcement.textContent = position + ' · ' + titles[next];
                 if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                     const shift = next > previous ? 8 : -8;
                     panels[next].animate?.([{opacity:.45,transform:`translateX(${shift}px)`},{opacity:1,transform:'none'}],

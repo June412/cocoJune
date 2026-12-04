@@ -5,8 +5,8 @@
 .window-film video, .window-film .window-print { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:contain; background:#282b26; }
 .window-film figcaption { margin:9px 0 0; color:inherit; line-height:1.55; font-size:.95rem; }
 .window-cues { display:flex; flex-wrap:wrap; gap:3px 16px; }
-.window-cues button { border:0; border-bottom:1px solid var(--line,var(--rule)); background:transparent; color:inherit; padding:6px 0; font:inherit; text-align:left; cursor:pointer; }
-.window-cues button:hover, .window-cues button:focus-visible { border-color:currentColor; }
+.window-cues button { border:0; background:transparent; color:inherit; padding:6px 0; font:inherit; text-align:left; text-decoration:none; cursor:pointer; }
+.window-cues button:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
 .window-cues .cue-time { font-variant-numeric:tabular-nums; margin-right:.2em; }
 .window-film .window-print { display:none; }
 .workshop-comparisons { padding-top:22px; border-top:1px solid var(--line,var(--rule)); }

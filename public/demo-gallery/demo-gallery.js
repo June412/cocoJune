@@ -3,8 +3,8 @@
   if (customElements.get('portfolio-demo-gallery')) return;
 
   const source = document.currentScript.src;
-  const galleryStyles = new URL('demo-gallery.css', source).href;
-  const arrowStyles = new URL('../styles/image-arrows.css', source).href;
+  const galleryStyles = new URL('demo-gallery.css?v=0b31bd301e', source).href;
+  const arrowStyles = new URL('../styles/image-arrows.css?v=0340016643', source).href;
 
   class PortfolioDemoGallery extends HTMLElement {
     static get observedAttributes() { return ['lang', 'heading']; }

@@ -25,7 +25,7 @@
     const next = labels[(index + 1) % labels.length];
     const arrows = window.AliceBrowse.arrows(tr(lang,'上一项','Previous')+' · '+previous, tr(lang,'下一项','Next')+' · '+next, controls);
     const current=escape(`${labels[index]} · ${index+1} / ${labels.length}`);
-    return `<div class="browse-frame ts-browse-frame${protectSurface?' ts-browse-gutters':''}" data-ts-browse="${key}" role="group" aria-label="${current}">${visual}${arrows}</div>`;
+    return `<div class="browse-frame browse-side-rails ts-browse-frame${protectSurface?' ts-browse-gutters':''}" data-ts-browse="${key}" role="group" aria-label="${current}"><div class="browse-slide">${visual}</div>${arrows}</div>`;
   }
 
   const translator = lang => (zh,en) => tr(lang,zh,en);

@@ -1,6 +1,5 @@
 .swatch-orbit { width: 100%; min-width: 0; }
 .material-view { position:relative; }
-.material-view > .material-nav { position:absolute; top:0; left:0; width:100%; aspect-ratio:1; pointer-events:none; }
 .material-position { margin-inline-start:.5em; color:var(--muted); font:400 .85rem/1.4 var(--sans); font-variant-numeric:tabular-nums; }
 .swatch-orbit-picture { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; }
 .swatch-orbit-picture.is-interactive { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }

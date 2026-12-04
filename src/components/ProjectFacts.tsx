@@ -23,5 +23,6 @@ export default function ProjectFacts({ id }: { id: ProjectId }) {
     <div><dt>{t('Format', '形式')}</dt><dd>{t(...formats[id])}</dd></div>
     <div><dt>{t('Period', '时间')}</dt><dd>{formatProjectPeriod(project.period, language)}{coursework && t(' (course period)', '（课程时间）')}</dd></div>
     <div><dt>{t('My role', '我的职责')}</dt><dd>{project.role[language]}</dd></div>
+    <div><dt>{t('Tools', '工具')}</dt><dd>{project.tools.join(' · ')}</dd></div>
   </dl>
 }

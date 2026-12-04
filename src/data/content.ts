@@ -170,8 +170,8 @@ export const projects: Project[] = [
       zh: '在手绘世界中穿过信息过载，用一杯茶的时间找回生活的节奏。',
     },
     overview: {
-      en: 'In an old city alley, a teahouse keeper sets out two cups. Share a pot of tea, then step into Evan’s memories. Inside, a factory plays one short video after another.',
-      zh: '《心绪茶寮》里，旧巷的茶寮主理人摆出两只小杯。分饮一壶茶后，玩家进入 Evan 的记忆。那里有一座工厂，一条接一条地播放着短视频。',
+      en: 'An old-city teahouse is the setting for this hand-painted story demo. A pot of Chaozhou gongfu tea brings Evan to the keeper’s table. Inside his memories lies the Endless Playback Factory.',
+      zh: '这个手绘故事 Demo 从旧城巷里的一间茶寮开始。Evan 坐到主理人对面，桌上正泡着潮州工夫茶。他记忆里的世界，是一座无尽播放工厂。',
     },
     contributions: [
       {
@@ -291,7 +291,7 @@ export const projects: Project[] = [
         zh: '参与路线理解与引导需求的问卷研究，并整理用户研究、界面迭代和系统实现的项目作品集。',
       },
     ],
-    tools: ['React', 'TypeScript', 'UI/UX', 'Accessibility'],
+    tools: ['React', 'TypeScript'],
     note: {
       en: 'Supervised by Yue Li, XJTLU. Published at ASSETS ’26.',
       zh: '指导老师：西交利物浦大学 Yue Li。相关论文发表于 ASSETS ’26。',

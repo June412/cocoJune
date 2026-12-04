@@ -9,8 +9,9 @@
   <link rel="icon" type="image/png" sizes="128x128" href="../../favicon.png?v=fc418c585a">
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../favicon.svg?v=64c4738997">
   <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="../../demo-gallery/demo-gallery.css?v=5fafe51900">
-  <script defer src="../../demo-gallery/demo-gallery.js?v=c52eb9bbb6"></script>
+  <link rel="stylesheet" href="../../demo-gallery/demo-gallery.css?v=0b31bd301e">
+  <link rel="stylesheet" href="../../styles/image-arrows.css?v=0340016643">
+  <script defer src="../../demo-gallery/demo-gallery.js?v=e359d600d7"></script>
   <link rel="stylesheet" href="story.css">
   <link rel="stylesheet" href="field/field.css">
   <link rel="stylesheet" href="research/research.css">
@@ -22,10 +23,10 @@
   <link rel="stylesheet" href="edition/edition.css?v=373d15df02">
   <noscript><style>.index-trigger{display:none}.mast-type{margin-right:auto}</style></noscript>
   <script defer src="../../styles/project-translation.js?v=904d5234a3"></script>
-  <script defer src="chinese.js?v=aaa8a17279"></script>
-  <script src="site.js?v=a11765e590" defer></script>
+  <script defer src="chinese.js?v=77f4ccb6e2"></script>
+  <script src="site.js?v=a271f5641c" defer></script>
   <script src="model/viewer.js?v=01d7a6c3b5" defer></script>
-<link rel="stylesheet" href="./../alice/personal-shell.css?v=972c52c988"><link rel="stylesheet" href="./../alice/personal-media.css?v=8d5ffd6b3d"><link rel="stylesheet" href="./personal.css?v=7994e90952"><link rel="stylesheet" href="studio-outlines.css"><link rel="stylesheet" href="../../thread-rail/reader.css?v=1efd767daf"><link rel="stylesheet" href="casebook.css?v=c9bcc4b585"><script defer src="../../thread-rail/reader.js?v=d468ebf05a"></script><link rel="stylesheet" href="../../styles/project-annotations.css?v=e6f8c818e3"><link rel="stylesheet" href="../../styles/project-icons.css?v=8dee133487"><link rel="stylesheet" href="../../styles/project-results.css?v=fabf8757ce">
+<link rel="stylesheet" href="./../alice/personal-shell.css?v=972c52c988"><link rel="stylesheet" href="./../alice/personal-media.css?v=8d5ffd6b3d"><link rel="stylesheet" href="./personal.css?v=7994e90952"><link rel="stylesheet" href="studio-outlines.css"><link rel="stylesheet" href="../../thread-rail/reader.css?v=1efd767daf"><link rel="stylesheet" href="casebook.css?v=0750af96fd"><script defer src="../../thread-rail/reader.js?v=d468ebf05a"></script><link rel="stylesheet" href="../../styles/project-annotations.css?v=e6f8c818e3"><link rel="stylesheet" href="../../styles/project-icons.css?v=8dee133487"><link rel="stylesheet" href="../../styles/project-results.css?v=fabf8757ce">
   <link rel="stylesheet" href="../../styles/audio-waveform.css?v=a92fae567c">
   <script defer src="../../styles/sound-peaks.js?v=4a4da90a0f"></script>
   <script defer src="../../styles/audio-waveform.js?v=4703c75a71"></script>
@@ -56,6 +57,7 @@
         <div><dt>Format</dt><dd>Mixed-reality crafting game · Quest 3</dd></div>
         <div><dt>Period</dt><dd>Jul 2026 — Nov 2026</dd></div>
         <div><dt>My role</dt><dd>Game design, 3D art and XR development</dd></div>
+        <div><dt>Tools</dt><dd>Unity · C# · Blender · OpenXR · Meta XR</dd></div>
       </dl>
       <p class="headset-entry"><a href="#quest-demo">View the game demo</a></p>
       <div data-project-navigation></div>
@@ -65,7 +67,6 @@
     </div>
   </div>
   <dl class="project-facts">
-    <div><dt>Built with</dt><dd>Unity · Blender<br>OpenXR on Quest 3</dd></div>
     <div><dt>At the workbench</dt><dd><a href="#tool-models">22 workshop objects</a><br><a href="#furniture-collection">10 furniture models</a></dd></div>
     <div><dt>In the room</dt><dd>Five residents<br>Shared routines</dd></div>
   </dl>
@@ -278,38 +279,26 @@
         </figure>
       </div></div>
       <div class="belonging-group"><h4>After the invitation · Four further projects</h4><div class="belonging-grid">
-        <figure id="piece-stool" data-furniture="stool" data-studio="images/story/stool.webp" data-studio-alt="Low wooden stool" data-room="images/furniture/use-stool.webp" data-room-alt="Sprout sits on the low stool beside the workshop.">
-          <div class="piece-images">
-            <div class="model-stage" data-kind="furniture" data-model="stool"><img src="making/stool-cutout.webp" width="600" height="450" alt="Low wooden stool" loading="lazy">
-              </div>
-            <a data-art-link href="images/furniture/use-stool.webp"><img src="images/furniture/use-stool.webp" width="1100" height="688" loading="lazy" alt="Sprout sits on the low stool beside the workshop."></a>
+        <figure id="piece-stool" data-furniture="stool" data-studio="images/story/stool.webp" data-studio-alt="Low wooden stool">
+          <div class="model-stage" data-kind="furniture" data-model="stool"><img src="making/stool-cutout.webp" width="600" height="450" alt="Low wooden stool" loading="lazy">
           </div>
           <figcaption><strong>Sprout’s Stool</strong><span>Take a break to look at a leaf together.</span></figcaption>
           <noscript><a href="images/story/stool.webp">Studio model</a></noscript>
         </figure>
-        <figure id="piece-collection-cabinet" data-furniture="collection-cabinet" data-studio="images/story/collection-cabinet.webp" data-studio-alt="Cabinet with two green doors and an open compartment" data-room="images/furniture/use-collection-cabinet.webp" data-room-alt="The display cabinet with a wood sample on its upper shelf.">
-          <div class="piece-images">
-            <div class="model-stage" data-kind="furniture" data-model="collection-cabinet"><img src="making/collection-cabinet-cutout.webp" width="600" height="450" alt="Cabinet with two green doors and an open compartment" loading="lazy">
-              </div>
-            <a data-art-link href="images/furniture/use-collection-cabinet.webp"><img src="images/furniture/use-collection-cabinet.webp" width="1100" height="688" loading="lazy" alt="The display cabinet with a wood sample on its upper shelf."></a>
+        <figure id="piece-collection-cabinet" data-furniture="collection-cabinet" data-studio="images/story/collection-cabinet.webp" data-studio-alt="Cabinet with two green doors and an open compartment">
+          <div class="model-stage" data-kind="furniture" data-model="collection-cabinet"><img src="making/collection-cabinet-cutout.webp" width="600" height="450" alt="Cabinet with two green doors and an open compartment" loading="lazy">
           </div>
           <figcaption><strong>Display Cabinet</strong><span>Keep a wood sample and leave space for future finds.</span></figcaption>
           <noscript><a href="images/story/collection-cabinet.webp">Studio model</a></noscript>
         </figure>
-        <figure id="piece-folding-workdesk" data-furniture="folding-workdesk" data-studio="images/story/folding-workdesk.webp" data-studio-alt="Worktable with a folding side tray" data-room="images/furniture/use-folding-workdesk.webp" data-room-alt="Three tools on the folding worktable with its side tray extended.">
-          <div class="piece-images">
-            <div class="model-stage" data-kind="furniture" data-model="folding-workdesk"><img src="making/folding-workdesk-cutout.webp" width="600" height="450" alt="Worktable with a folding side tray" loading="lazy">
-              </div>
-            <a data-art-link href="images/furniture/use-folding-workdesk.webp"><img src="images/furniture/use-folding-workdesk.webp" width="1100" height="688" loading="lazy" alt="Three tools on the folding worktable with its side tray extended."></a>
+        <figure id="piece-folding-workdesk" data-furniture="folding-workdesk" data-studio="images/story/folding-workdesk.webp" data-studio-alt="Worktable with a folding side tray">
+          <div class="model-stage" data-kind="furniture" data-model="folding-workdesk"><img src="making/folding-workdesk-cutout.webp" width="600" height="450" alt="Worktable with a folding side tray" loading="lazy">
           </div>
           <figcaption><strong>Folding Worktable</strong><span>Put away three tools or invite Keeper to rest.</span></figcaption>
           <noscript><a href="images/story/folding-workdesk.webp">Studio model</a></noscript>
         </figure>
-        <figure id="piece-plant-reading-rack" data-furniture="plant-reading-rack" data-studio="images/story/plant-reading-rack.webp" data-studio-alt="A stepped wooden rack with space for plants and books" data-room="images/furniture/use-plant-reading-rack.webp" data-room-alt="The planter shelf with books in its upper compartment.">
-          <div class="piece-images">
-            <div class="model-stage" data-kind="furniture" data-model="plant-reading-rack"><img src="making/plant-reading-rack-cutout.webp" width="600" height="450" alt="A stepped wooden rack with space for plants and books" loading="lazy">
-              </div>
-            <a data-art-link href="images/furniture/use-plant-reading-rack.webp"><img src="images/furniture/use-plant-reading-rack.webp" width="1100" height="688" loading="lazy" alt="The planter shelf with books in its upper compartment."></a>
+        <figure id="piece-plant-reading-rack" data-furniture="plant-reading-rack" data-studio="images/story/plant-reading-rack.webp" data-studio-alt="A stepped wooden rack with space for plants and books">
+          <div class="model-stage" data-kind="furniture" data-model="plant-reading-rack"><img src="making/plant-reading-rack-cutout.webp" width="600" height="450" alt="A stepped wooden rack with space for plants and books" loading="lazy">
           </div>
           <figcaption><strong>Planter Shelf</strong><span>Keep the plant and the book within reach.</span></figcaption>
           <noscript><a href="images/story/plant-reading-rack.webp">Studio model</a></noscript>
@@ -606,8 +595,12 @@
 <a class="project-end-return" data-project-return href="../../#/projects/category/games">← Back to games &amp; XR</a>
 </main></div></div>
 <dialog id="art-detail" aria-labelledby="detail-title">
-  <div class="detail-head"><h2 id="detail-title">Project image</h2><button type="button" data-zoom aria-pressed="false">Magnify 2×</button><button type="button" data-dismiss>Close</button></div>
-  <div class="detail-viewport" tabindex="0" aria-label="Image detail"><img alt="" draggable="false"></div>
+  <div class="detail-head"><h2 id="detail-title" aria-live="polite" aria-atomic="true">Project image</h2><button type="button" data-zoom aria-pressed="false">Magnify 2×</button><button type="button" data-dismiss>Close</button></div>
+  <div class="detail-stage">
+    <button type="button" class="browse-arrow browse-prev" aria-label="Previous screenshot" hidden></button>
+    <div class="detail-viewport browse-slide" tabindex="0" aria-label="Image detail"><img alt="" draggable="false"></div>
+    <button type="button" class="browse-arrow browse-next" aria-label="Next screenshot" hidden></button>
+  </div>
 </dialog>
 <script defer src="./../alice/personal-shell.js?v=b87e2e3675" data-tiny-root="./"></script><script defer src="./../alice/personal-media.js?v=65fe0c1c64"></script></body>
 </html>

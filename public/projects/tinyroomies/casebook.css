@@ -62,7 +62,6 @@
 .casebook .model-stage.is-turned canvas { visibility: visible; }
 .casebook #tool-models { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,94px),1fr)); gap: 6px 10px; }
 .roomies-case #main .tool-line figcaption { text-align: center; font-size: 14px; line-height: 1.2; }
-.casebook .piece-images { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 4px; }
 .casebook .exploded-bench { width: min(100%, 260px); }
 .casebook .residents, .roomies-case #main [data-drawing-gallery], .roomies-case #main [data-prototype-archive], .casebook .recipe-source ol {
   display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 185px),1fr)); gap: 14px; align-items: start;

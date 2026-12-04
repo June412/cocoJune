@@ -115,12 +115,12 @@
 
         function arrival() {
             const cards=[
-                [image('sign-room',t('窗边的营业牌','The Open sign at the workshop window')),t('开窗营业','Open the shop'),t("开内窗、推木窗、挂牌。","Open both windows and hang the sign.")],
-                [image('unwrap',t('沿纸箱接缝揭开胶带','Peeling the parcel tape')),t('拆开包裹','Unwrap the parcel'),t("沿盒盖接缝揭开纸胶带。","Peel the tape along the lid seam.")],
-                [image('mina-note',t('Mina 写给修补师的来信','Mina’s letter to the mender')),t('钉起来信','Pin the request'),t('读完委托清单，把来信钉上毛毡板。','Read the checklist and pin the request above the work mat.')],
-                [`<div class="story-damage-pair">${image('torn-cheek',t('Alice 缺失的眼睛','Alice’s missing eye'))}${image('loose-ear',t('熊猫脱线的耳朵','Panda’s unravelling ear'))}</div>`,t('检查损伤','Inspect the damage'),t("找到脸颊裂口或掉针的耳朵。","Find the torn cheek or unravelled ear.")]
+                [image('sign-room',t('窗边的营业牌','The Open sign at the workshop window')),t('开窗营业','Open the shop')],
+                [image('unwrap',t('沿纸箱接缝揭开胶带','Peeling the parcel tape')),t('拆开包裹','Unwrap the parcel')],
+                [image('mina-note',t('Mina 写给修补师的来信','Mina’s letter to the mender')),t('钉起来信','Pin the request')],
+                [`<div class="story-damage-pair">${image('torn-cheek',t('Alice 缺失的眼睛','Alice’s missing eye'))}${image('loose-ear',t('熊猫脱线的耳朵','Panda’s unravelling ear'))}</div>`,t('检查损伤','Inspect the damage')]
             ];
-            return `<div class="story-arrival"><h3>${t('从收件到修补清单','From parcel to repair list')}</h3><ol class="illustrated-steps">${cards.map(([visual,title,body],i)=>`<li${i===2?' id="mina-letter"':''}>${visual}<div><h4>${title}</h4><p>${body}</p></div></li>`).join('')}</ol></div>`;
+            return `<div class="story-arrival"><h3>${t('从收件到修补清单','From parcel to repair list')}</h3><ol class="illustrated-steps" role="list">${cards.map(([visual,title],i)=>`<li${i===2?' id="mina-letter"':''}>${visual}<h4>${title}</h4></li>`).join('')}</ol></div>`;
         }
 
         function transfer() {

@@ -11,6 +11,10 @@ if (detailDialog) {
   const viewport = detailDialog.querySelector(".detail-viewport");
   const zoom = detailDialog.querySelector("[data-zoom]");
   const close = detailDialog.querySelector("[data-dismiss]");
+  const stage = detailDialog.querySelector(".detail-stage");
+  const previous = stage.querySelector(".browse-prev");
+  const next = stage.querySelector(".browse-next");
+  let gallery;
   let dragging;
 
   function fitImage() {
@@ -21,17 +25,33 @@ if (detailDialog) {
     viewport.scrollTo(0, 0);
     dragging = null;
   }
-  function openImage(src, alt, caption) {
+  function displayImage(trigger) {
+    const img = trigger.querySelector("img");
     fitImage();
-    detailImage.src = src;
-    detailImage.alt = alt;
-    title.textContent = caption || alt;
-    detailDialog.showModal();
-    close.focus();
+    detailImage.src = trigger.href || img.dataset.full || img.currentSrc || img.src;
+    detailImage.alt = img?.alt || trigger.textContent;
+    title.textContent = trigger.closest("figure")?.querySelector("figcaption strong")?.textContent || detailImage.alt;
+  }
+  function step(direction) {
+    gallery.show(gallery.index + direction, false);
+    displayImage(gallery.frames[gallery.index].querySelector("a[data-art-link]"));
   }
 
+  previous.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  detailDialog.addEventListener("keydown", event => {
+    if (!gallery || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target === viewport && viewport.classList.contains("magnified")) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    step(event.key === "ArrowLeft" ? -1 : 1);
+  });
   close.addEventListener("click", () => detailDialog.close());
-  detailDialog.addEventListener("close", fitImage);
+  detailDialog.addEventListener("close", () => {
+    fitImage();
+    gallery?.frames[gallery.index].querySelector("a[data-art-link]").focus({ preventScroll: true });
+    gallery = null;
+  });
   zoom.addEventListener("click", () => {
     if (viewport.classList.contains("magnified")) {
       fitImage();
@@ -76,8 +96,13 @@ if (detailDialog) {
     const img = trigger.querySelector("img");
     if (!img && !trigger.href) return;
     event.preventDefault();
-    const caption = trigger.closest("figure")?.querySelector("figcaption strong");
-    openImage(trigger.href || img.dataset.full || img.currentSrc || img.src, img?.alt || trigger.textContent, caption?.textContent);
+    const host = trigger.closest("portfolio-demo-gallery");
+    gallery = host?.frames?.length > 1 ? host : null;
+    stage.classList.toggle("browse-side-rails", !!gallery);
+    previous.hidden = next.hidden = !gallery;
+    displayImage(trigger);
+    detailDialog.showModal();
+    close.focus();
   });
 }
 

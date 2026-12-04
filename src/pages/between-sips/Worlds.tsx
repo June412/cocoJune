@@ -88,12 +88,6 @@ export function DeepWorld() {
         <li>{t('The upper checkpoint sits outside the pushback zone. Patrols, presses and gates appear individually before the route combines them.', '上层检查点位于击退范围之外。路线先分别介绍巡逻、压机和电闸，再把它们组合起来。')}</li>
       </ul>
     </section>
-    <div className="sips-memory">
-      <Plate name="pet-awakes" alt={t('At the bottom of the factory, Evan meets the capybara tea pet for the first time.', '在工厂谷底，Evan 第一次遇见醒来的水豚茶宠。')} />
-      <blockquote><p>{t('“Tonight I want to lay out that unfinished drawing first. Even if I only sit with it a while.”', '“今晚回去，我想先把那张没画完的小画摊开。哪怕只坐一会儿。”')}</p>
-        <cite>{t('Evan, back at the tea table', 'Evan，回到茶桌后')}</cite>
-      </blockquote>
-    </div>
     <PlayerJourney />
   </Chapter>
 }

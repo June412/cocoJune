@@ -234,14 +234,7 @@ alice-loom-chart { display:block; min-width:0; }
 .ts-chart-frame canvas { display:block; width:auto; height:auto; max-width:100%; max-height:300px; cursor:crosshair; image-rendering:pixelated; }
 .ts-browse-frame { min-width:0; }
 /* Keep the comparison slider and every cell of the chart available to the pointer. */
-.ts-browse-gutters { --browse-inset:0px; padding-inline:46px; }
 .ts-browse-gutters .ts-chart-frame { padding-inline:4px; }
-@media (min-width:970px) {
-  .ts-comparison .ts-browse-gutters { --browse-inset:-48px; padding-inline:0; }
-}
-@media print {
-  .ts-browse-gutters { padding-inline:0; }
-}
 .ts-chart-frame canvas:focus-visible,.ts-colour-keys button:focus-visible { outline:2px solid #334f3a; outline-offset:3px; }
 .ts-chart-help { margin:.5rem 0 .25rem; line-height:1.45; font-size:.9rem; }
 .ts-colour-keys { display:flex; flex-wrap:wrap; gap:2px; margin:.35rem 0; }

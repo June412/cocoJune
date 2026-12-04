@@ -16,6 +16,9 @@ const stages = [
 export default function TeaRitual() {
   const { language, t } = useSite()
   const [selected, setSelected] = useState(0)
+  const changeStep = (direction: number) => {
+    setSelected(current => (current + direction + stages.length) % stages.length)
+  }
   const step = stages[selected]
   const caption = t(step.action[0], step.action[1])
   return <div className="sips-ritual">
@@ -31,7 +34,17 @@ export default function TeaRitual() {
       </ol>
     </div>
     <figure id="ritual-view">
-      <Plate name={`tea-${language}-${step.key}`} alt={caption} />
+      <div className="browse-frame browse-side-rails" onKeyDown={event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+        event.preventDefault()
+        changeStep(event.key === 'ArrowLeft' ? -1 : 1)
+      }}>
+        <button className="browse-arrow browse-prev" type="button" onClick={() => changeStep(-1)}
+          aria-label={t('Previous tea preparation step', '上一个茶席步骤')} aria-controls="ritual-view" />
+        <div className="browse-slide"><Plate name={`tea-${language}-${step.key}`} alt={caption} /></div>
+        <button className="browse-arrow browse-next" type="button" onClick={() => changeStep(1)}
+          aria-label={t('Next tea preparation step', '下一个茶席步骤')} aria-controls="ritual-view" />
+      </div>
       <figcaption aria-live="polite"><b>{t(step.en, step.zh)}</b> · {caption}</figcaption>
     </figure>
   </div>

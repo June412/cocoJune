@@ -46,7 +46,7 @@
             const isGameMat=isGame&&piece.key==='mat';
             return `<div class="prop-detail" id="prop-detail-${piece.key}" ${selected===n?'':'hidden'}>
                 <h3>${piece.name[i]}</h3>
-                <div class="prop-pair browse-frame">${photo(piece.model,piece.made[i],'model',!isGameMat)}${photo(piece.room,piece.used[i],'closeup')}
+                <div class="browse-frame browse-side-rails"><div class="prop-pair browse-slide">${photo(piece.model,piece.made[i],'model',!isGameMat)}${photo(piece.room,piece.used[i],'closeup')}</div>
                     ${window.AliceBrowse.arrows(t('上一件道具','Previous prop'),t('下一件道具','Next prop'),'workshop-prop-gallery')}</div>
                 ${isGameMat?'':`<a class="text-link" href="${next}">${isGame?t('查看这件作品的原模型','Inspect the original artwork'):t('在游戏中定位','Locate it in the game')}</a>`}
             </div>`;

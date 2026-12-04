@@ -7,13 +7,17 @@ export const isReportId = (id: string): id is ReportId => reportIds.some(value =
 // The CV gives a single period for both assignments in the computer graphics course.
 const coursePeriod = '10.2025 — 12.2025'
 
-export const reportFacts: Record<ReportId, { period: string; role: Localized }> = {
+const courseTools = ['C++', 'OpenGL', 'FreeGLUT']
+
+export const reportFacts: Record<ReportId, { period: string; role: Localized; tools: string[] }> = {
   'opengl-2d-greeting-card': {
     period: coursePeriod,
+    tools: courseTools,
     role: { en: 'Game design, 2D graphics and programming', zh: '玩法设计、二维图形与程序开发' },
   },
   'reality-link-cyber-travel': {
     period: coursePeriod,
+    tools: courseTools,
     role: { en: 'Scene design, modelling and graphics programming', zh: '场景设计、建模与图形程序开发' },
   },
 }
