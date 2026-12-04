@@ -195,7 +195,7 @@ img { height: auto; }
 .eyebrow { font-size: var(--small-size); color: var(--muted); }
 #main-content:has(.research-page) { width: min(46rem, calc(100% - 48px)); }
 .research-page { font: 400 17px/1.5 var(--font-body); }
-.research-page h1 { font: 700 clamp(32px, 4vw, 40px)/1.2 var(--font-hand); }
+.research-publications > h2 { font: 700 clamp(32px, 4vw, 40px)/1.2 var(--font-hand); }
 .publication-list, .research-project-list { list-style: none; padding: 0; margin: 0; }
 .publication-list > li { padding-block: 22px; }
 .publication-list > li + li, .research-projects { border-top: 1px solid var(--line); }
@@ -207,16 +207,21 @@ img { height: auto; }
 }
 .publication-authors { margin-top: 6px; color: var(--muted); font-size: 15px; }
 .publication-authors strong { font-weight: 700; color: var(--ink); }
-.publication-summary { margin-top: 9px; }
 .research-details { margin: 9px 0 0; color: var(--muted); font-size: 15px; }
 .research-details > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); column-gap: .6em; }
 .research-details dt { font-weight: 700; }
 .research-details dd { margin: 0; }
-.research-projects { margin-top: 16px; padding-top: 22px; }
-.research-projects h2 { font: 700 26px/1.3 var(--font-hand); }
-.research-project-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 20px 36px; margin-top: 12px; }
-.research-project-list h3 { font: 700 22px/1.35 var(--font-hand); }
+.research-projects { margin-top: 24px; padding-top: 22px; }
+.research-projects > h2 { font: 700 26px/1.3 var(--font-hand); }
+.research-project-list { display: grid; gap: 22px; margin-top: 16px; }
+.research-project-list h3 { font: 700 clamp(20px, 2.5vw, 22px)/1.35 var(--font-hand); }
 .research-project-list p { margin-top: 4px; font-size: 16px; }
+@media (min-width: 720px) {
+  .research-project-list > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 33%); gap: 2rem; }
+  .research-details { margin: 0; }
+  .research-details > div { display: block; }
+  .research-details > div + div { margin-top: 5px; }
+}
 .quiet-link { display: inline-block; margin-top: 12px; font-size: var(--small-size); }
 .gallery-empty { padding-top: 48px; text-align: center; }
 .gallery-empty p { font-size: var(--label-size); }

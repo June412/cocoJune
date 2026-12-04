@@ -56,8 +56,6 @@ export type Project = ProjectEntry & {
   note?: Localized
 }
 
-const holdLightResearch = { supervisors: ['Yue Li'], period: '02.2026 — 03.2026' }
-
 export const projects: Project[] = [
   {
     id: 'tinyroomies',
@@ -207,8 +205,8 @@ export const projects: Project[] = [
       zh: '用户改变观察位置，就能发现新的形状，再把它固定下来。',
     },
     overview: {
-      en: 'A viewpoint-driven VR interaction for Quest 3. Users reshape an object by moving their viewing position, align it with a target, and freeze the result as a persistent 3D mesh with collision support.',
-      zh: '面向 Quest 3 的视角驱动 VR 交互。用户通过改变观看位置重塑物体，将其与目标对齐后，将结果冻结为具有碰撞支持的持久化三维网格。',
+      en: 'In this Quest 3 prototype, users move to a new viewpoint, line up a shape with a target and freeze it as a solid 3D object. A planned study will compare this technique with moving the object directly, measuring alignment accuracy and physical effort.',
+      zh: '在 Quest 3 原型中，用户移动观察位置，把眼前的形状与目标对齐，再将它固定为可碰触的三维物体。后续实验计划比较视角对齐与直接移动物体两种操作的精度和身体负担。',
     },
     contributions: [
       {
@@ -270,7 +268,8 @@ export const projects: Project[] = [
     title: 'HoldLight',
     category: 'research',
     discipline: { en: 'Accessibility · Human–computer interaction', zh: '无障碍 · 人机交互' },
-    ...holdLightResearch,
+    supervisors: ['Yue Li'],
+    period: '02.2026 — 03.2026',
     ongoing: false,
     role: {
       en: 'UI design lead and front-end developer, with contributions to user studies and hold-colour recognition',
@@ -281,8 +280,8 @@ export const projects: Project[] = [
       zh: '让盲人和低视力攀岩者更容易理解攀岩路线。',
     },
     overview: {
-      en: 'A mobile system for blind and low-vision climbers, with a layered audio preview before the climb and brief next-hold directions on the wall.',
-      zh: '一套面向盲人和低视力攀岩者的手机引导系统。上墙前可分层收听路线，攀爬中可听取下一岩点的简短方位提示。',
+      en: 'Twelve blind and low-vision climbers tested a mobile system that previews a route by audio before the climb and gives short directions to the next hold on the wall.',
+      zh: '12 位盲人和低视力攀岩者测试了这套手机引导系统。他们在上墙前分层收听路线预览，攀爬时根据简短的语音提示寻找下一处岩点。',
     },
     contributions: [
       {
@@ -317,23 +316,14 @@ export type Publication = {
   authors: string
   venue: string
   url: string
-  summary: Localized
-  supervisors: string[]
-  period: string
-  approximatePeriod?: boolean
 }
 
 export const holdLightPaper: Publication = {
-  ...holdLightResearch,
   title:
     'HoldLight: Making Indoor Climbing More Accessible for Blind and Low-Vision Climbers through Layered Route Preview and Real-Time Next-Hold Guidance',
   authors: 'Chenyu Du, Junyan He, Jiafei Sun, Yue Li',
   venue: 'ACM ASSETS ’26',
   url: 'https://doi.org/10.1145/3797867.3829070',
-  summary: {
-    en: 'Twelve blind and low-vision climbers tried a spoken route preview before climbing and short audio cues for the next hold on the wall.',
-    zh: '12 位盲人和低视力攀岩者在上墙前收听路线预览，攀爬时通过简短的语音提示寻找下一处岩点。',
-  },
 }
 
 export const publications: Publication[] = [
@@ -344,20 +334,46 @@ export const publications: Publication[] = [
       'Xiaoyu Xia, Chengcheng Hu, Leyi Liu, Junyan He, Kaiyue Chen, Yuhao Jin, Yong Yue, Xiaohui Zhu',
     venue: 'ICAC 2026',
     url: 'https://doi.org/10.1109/ICAC70325.2026.11712412',
-    supervisors: ['Yong Yue'],
-    period: '08.2025 — 04.2026',
-    summary: {
-      en: 'The system predicts two contact points in an RGB image to set the gripper’s position, angle and opening. I helped collect images, calibrate the setup, tune parameters and debug the detector.',
-      zh: '系统从 RGB 图像中预测两个接触点，据此确定夹爪的位置、角度和开口宽度。我参与了图像采集、实验标定、参数调整和检测器调试。',
-    },
   },
   {
     title: 'Semantic-aware Lightweight Temporal Enhancement for Skeleton-based Action Recognition',
     authors: 'Jiayi Chu, Yuxiao Tang, Qizhong Gao, Junyan He, Xiaohui Zhu, Yong Yue',
     venue: 'ICAC 2026',
     url: 'https://doi.org/10.1109/ICAC70325.2026.11712510',
+  },
+]
+
+export type ResearchStudy = Pick<Project, 'period' | 'ongoing' | 'supervisors'> & {
+  title: Localized
+  summary: Localized
+  projectId?: ProjectId
+  approximatePeriod?: boolean
+}
+
+export const researchStudies: ResearchStudy[] = [
+  ...projects.filter(project => project.category === 'research').map(project => ({
+    projectId: project.id,
+    title: { en: project.title, zh: project.title },
+    summary: project.overview,
+    period: project.period,
+    ongoing: project.ongoing,
+    supervisors: project.supervisors,
+  })),
+  {
+    title: { en: 'Robotic Grasp Detection', zh: '机器人抓取检测' },
+    supervisors: ['Yong Yue'],
+    period: '08.2025 — 04.2026',
+    ongoing: false,
+    summary: {
+      en: 'The system predicts two contact points in an RGB image to set the gripper’s position, angle and opening. I helped collect images, calibrate the setup, tune parameters and debug the detector.',
+      zh: '系统从 RGB 图像中预测两个接触点，据此确定夹爪的位置、角度和开口宽度。我参与了图像采集、实验标定、参数调整和检测器调试。',
+    },
+  },
+  {
+    title: { en: 'Skeleton-based Action Recognition', zh: '基于骨架的动作识别' },
     supervisors: ['Yong Yue', 'Xiaohui Zhu'],
     period: '08.2025 — 04.2026',
+    ongoing: false,
     approximatePeriod: true,
     summary: {
       en: 'During training, descriptions of actions and body parts help the model learn which joints matter for each movement. It then recognises an action from the joint trajectories alone.',

@@ -14,7 +14,7 @@ export default function ResearchDetails({ supervisors, period, approximatePeriod
       {supervisors && (
         <div>
           <dt>{t(supervisors.length > 1 ? 'Supervisors' : 'Supervisor', '指导老师')}</dt>
-          <dd>{new Intl.ListFormat(language).format(supervisors)}</dd>
+          <dd>{language === 'zh' ? supervisors.join('、') : new Intl.ListFormat(language).format(supervisors)}</dd>
         </div>
       )}
       <div>
