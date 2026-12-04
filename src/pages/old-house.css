@@ -3,7 +3,8 @@
   margin: 0;
 }
 .old-house-mechanics img,
-.old-house-stills img {
+.old-house-stills img,
+.old-house-ending img {
   display: block;
   width: 100%;
   height: auto;
@@ -21,8 +22,20 @@
   font-size: 1.12em;
   color: var(--ink);
 }
+.report-transcript .old-house-recovery { margin-top: 1rem; }
+.old-house-ending {
+  display: grid;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.old-house-ending :is(h3, p, figure) { margin: 0; }
+.old-house-ending h3 { margin-bottom: .4rem; }
 @container project-content (min-width: 540px) {
   .old-house-stills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .old-house-ending { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 }
 @container project-content (min-width: 820px) {
   .old-house-rooms .old-house-stills { grid-template-columns: repeat(3, minmax(0, 1fr)); }

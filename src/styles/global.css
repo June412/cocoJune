@@ -171,9 +171,9 @@ img { height: auto; }
 .project-preview { width: 100%; aspect-ratio: 8 / 5; overflow: hidden; }
 .project-preview-media { width: 100%; height: 100%; overflow: hidden; }
 .project-preview video, .project-preview img { width: 100%; height: 100%; object-fit: contain; }
-.project-preview--hover-video { position: relative; overflow: visible; transform-origin: center; }
+:is(.project-preview--hover-video, .project-preview--framed) { position: relative; overflow: visible; transform-origin: center; }
 /* Enlarge the visible media window, keeping the stitched overlay at its existing size. */
-.project-preview--hover-video .project-preview-media { transform: scale(1.03); transform-origin: center; }
+:is(.project-preview--hover-video, .project-preview--framed) .project-preview-media { transform: scale(1.03); transform-origin: center; }
 .project-preview--hover-video video { pointer-events: none; user-select: none; object-fit: var(--preview-video-fit, contain); transform: scale(var(--preview-video-zoom, 1)); transform-origin: center; clip-path: inset(var(--preview-video-crop-top, 0%) var(--preview-video-crop-right, 0%) var(--preview-video-crop-bottom, 0%) var(--preview-video-crop-left, 0%)); }
 .project-preview--scaled { overflow: visible; position: relative; z-index: 1; transform: scale(var(--preview-scale, 1)); transform-origin: center; }
 .project-preview-border { position: absolute; left: var(--border-left); top: var(--border-top); z-index: 1; width: var(--border-width) !important; height: var(--border-height) !important; max-width: none; object-fit: fill !important; transform: scale(var(--preview-border-scale, 1)); transform-origin: center; pointer-events: none; user-select: none; }
@@ -307,7 +307,8 @@ img { height: auto; }
   .project-index { gap: 58px; }
   .project-entry { grid-template-columns: minmax(0, 1fr) 80px; gap: 20px 22px; }
   .project-preview, .report-cover-link { grid-column: 1 / -1; }
-  .project-preview--scaled { max-width: calc((100vw - 48px) / var(--preview-scale, 1)); transform-origin: left center; }
+  /* The widest stitch frame extends about 7% past each side of its cover. */
+  .project-preview--scaled { max-width: calc(min(100%, 86vw) / var(--preview-scale, 1)); margin-inline: auto; transform-origin: center; }
   .project-caption { text-align: left; }
   .project-caption:last-child { grid-column: 1 / -1; }
   .project-entry h3 { font-size: 29px; }

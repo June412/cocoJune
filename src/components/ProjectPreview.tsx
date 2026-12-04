@@ -7,6 +7,7 @@ export default function ProjectPreview({ id, title }: { id: ProjectId; title: st
   const { language, t } = useSite()
   const visual = projectVisuals[id]
   const videoRef = useRef<HTMLVideoElement>(null)
+  const border = (visual.cover || visual.video) ? visual.previewBorder : undefined
 
   useEffect(() => {
     const video = videoRef.current
@@ -23,6 +24,7 @@ export default function ProjectPreview({ id, title }: { id: ProjectId; title: st
 
   const previewClasses = [
     'project-preview',
+    border ? 'project-preview--framed' : '',
     visual.hoverPlay ? 'project-preview--hover-video' : '',
     visual.previewScale ? 'project-preview--scaled' : '',
   ].filter(Boolean).join(' ')
@@ -83,11 +85,11 @@ export default function ProjectPreview({ id, title }: { id: ProjectId; title: st
           </div>
         )}
       </div>
-      {visual.video && visual.previewBorder && (
+      {border && (
         <img
           className="project-preview-border"
-          data-color={visual.previewBorder}
-          src={previewBorderUrl(visual.previewBorder)}
+          data-color={border}
+          src={previewBorderUrl(border)}
           alt=""
           aria-hidden="true"
         />

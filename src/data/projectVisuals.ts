@@ -87,13 +87,16 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
   'perspective-freeze': {
     illustration: 'illustrations/perspective-freeze-line-v1.webp',
     cover: 'projects/perspective-freeze/old-house/turning-box.webp',
+    previewAspect: '16 / 9',
+    previewScale: 1.2,
+    previewBorderScale: 1.03,
     demo: {
       video: 'projects/perspective-freeze/old-house/gameplay-10s.mp4',
       poster: 'projects/perspective-freeze/old-house/turning-box.webp', aspect: '16 / 9', sound: true,
       captions: [
         { timing: '00:00:00.000 --> 00:00:02.300', text: { en: 'The wooden puppet crosses the frozen plank.', zh: '木偶走过冻结的木板。' } },
         { timing: '00:00:02.300 --> 00:00:05.433', text: { en: 'The puppet pushes a box towards the wall.', zh: '木偶把箱子推向墙边。' } },
-        { timing: '00:00:05.433 --> 00:00:08.233', text: { en: 'The paper figure walks along a strip of shadow on the wall.', zh: '纸影沿着墙面投影的上缘前进。' } },
+        { timing: '00:00:05.433 --> 00:00:08.233', text: { en: 'The shadow figure walks along a strip of shade on the wall.', zh: '墙影沿着投影的上缘前进。' } },
         { timing: '00:00:08.233 --> 00:00:10.000', text: { en: 'The wooden box turns to reveal another room.', zh: '木盒转动，露出另一间房。' } },
       ],
     },
