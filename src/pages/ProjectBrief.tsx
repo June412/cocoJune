@@ -5,15 +5,17 @@ import { useSite } from '../lib/SiteContext'
 import ProjectProcess from '../components/ProjectProcess'
 import { oldHouseAsset } from './old-house/media'
 
-export default function ProjectBrief() {
+export default function ProjectBrief({ previewGame }: { previewGame: boolean }) {
   const { language, t } = useSite()
   const project = projects.find(item => item.id === 'perspective-freeze')!
+  const prototypeStill = <img src={oldHouseAsset('reel-poster.webp')} width="1920" height="1080" loading="lazy"
+    alt={t('Old House · a photograph forms a bridge beside the puppet', '《旧屋》中，一张相纸在木偶身旁展开成桥')} />
   return <article className="graphics-report brief-project">
     <a className="eyebrow" href={'#/projects/category/' + project.category}>← {t('Interaction', '交互设计')}</a>
     <ProjectOpening id="overview" project={project.id} title={project.title}>
       <p>{copy(project.overview, language)}</p>
       <ProjectFacts id={project.id} />
-      <a className="text-link" href="#/projects/old-house">{t('Explore Old House', '走进《旧屋》')} →</a>
+      {previewGame && <a className="text-link" href="#/projects/old-house">{t('Explore Old House', '走进《旧屋》')} →</a>}
     </ProjectOpening>
     <div className="report-transcript coursework-prose">
       <section id="mechanics" data-thread-chapter className="study-spread">
@@ -61,11 +63,11 @@ export default function ProjectBrief() {
       <section id="old-house" data-thread-chapter className="study-spread">
         <div>
           <h2>{t('Old House', '旧屋')}</h2>
-          <p>{t('I first built Perspective Freeze into a tabletop puzzle. A wooden puppet crosses the furniture while her shadow finds a path along the wallpaper. A single photograph can give them both a way across.',
-            '我先把视角冻结做成了桌面解谜游戏《旧屋》。木偶在家具间穿行，她的影子沿墙纸找路。一张照片可以同时给她们搭出两条路。')}</p>
-          <a className="text-link" href="#/projects/old-house">{t('Explore the game', '查看游戏设计')} →</a>
+          <p>{t('I’m currently developing the prototype for Old House, a tabletop VR puzzle game. A photograph can form a bridge for the puppet and cast a path for her shadow.',
+            '我正在开发桌面 VR 解谜游戏《旧屋》的原型。玩家可以拍出一座让木偶通行的桥，再借桥的投影为墙上的影子铺路。')}</p>
+          {previewGame && <a className="text-link" href="#/projects/old-house">{t('Explore the game', '查看游戏设计')} →</a>}
         </div>
-        <figure><a href="#/projects/old-house"><img src={oldHouseAsset('reel-poster.webp')} width="1920" height="1080" loading="lazy" alt={t('Old House · a photograph forms a bridge beside the puppet', '《旧屋》中，一张相纸在木偶身旁展开成桥')} /></a></figure>
+        <figure>{previewGame ? <a href="#/projects/old-house">{prototypeStill}</a> : prototypeStill}</figure>
       </section>
     </div>
   </article>

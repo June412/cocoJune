@@ -16,15 +16,18 @@ import { isReportId } from './data/graphicsReports'
 import { SiteContext } from './lib/SiteContext'
 import { copy, galleryCategories, projectIndex, workCategories, type Language } from './data/content'
 
-const OldHouseGame = lazy(() => import('./pages/OldHouseGame'))
+const previewOldHouse = import.meta.env.DEV || import.meta.env.MODE === 'local-preview'
+const OldHouseGame = previewOldHouse ? lazy(() => import('./pages/OldHouseGame')) : null
+const prototypeSection = '/projects/perspective-freeze#old-house'
 const redirects = new Map([
   ['/about', '/'],
   ['/gallery/drawings', '/gallery/illustrations'],
   ['/gallery/photographs', '/gallery/illustrations'],
   ['/gallery/on-paper', '/gallery/illustrations'],
-  ['/projects/perspective-freeze#old-house-design', '/projects/old-house#mechanics'],
-  ['/projects/perspective-freeze#old-house-demo', '/projects/old-house#rooms'],
+  ['/projects/perspective-freeze#old-house-design', previewOldHouse ? '/projects/old-house#mechanics' : prototypeSection],
+  ['/projects/perspective-freeze#old-house-demo', previewOldHouse ? '/projects/old-house#rooms' : prototypeSection],
 ])
+if (!previewOldHouse) redirects.set('/projects/old-house', prototypeSection)
 const currentPath = () => window.location.hash.slice(1).split('#', 1)[0].replace(/\/$/, '') || '/'
 const currentRedirect = () => redirects.get(window.location.hash.slice(1)) ?? redirects.get(currentPath())
 const getRoute = () => {
@@ -51,7 +54,8 @@ export default function App() {
   useEffect(() => {
     const onHashChange = () => {
       const redirect = currentRedirect()
-      if (redirect) window.history.replaceState(null, '', `#${redirect}`)
+      // Fragment navigation lets the chapter rail follow the new address too.
+      if (redirect) window.location.replace(`#${redirect}`)
       setRoute(getRoute())
     }
     onHashChange()
@@ -116,8 +120,8 @@ export default function App() {
   else if (detailProject?.id === 'holdlight') page = <HoldLightPage />
   else if (detailProject?.id === 'x-ray') page = <XrayPage />
   else if (detailProject?.id === 'between-sips') page = <BetweenSipsPage />
-  else if (detailProject?.id === 'perspective-freeze') page = <ProjectBrief />
-  else if (oldHouse) page = <Suspense fallback={<p className="wrapper" role="status">{language === 'en' ? 'Loading Old House…' : '正在打开《旧屋》…'}</p>}><OldHouseGame /></Suspense>
+  else if (detailProject?.id === 'perspective-freeze') page = <ProjectBrief previewGame={previewOldHouse} />
+  else if (oldHouse && OldHouseGame) page = <Suspense fallback={<p className="wrapper" role="status">{language === 'en' ? 'Loading Old House…' : '正在打开《旧屋》…'}</p>}><OldHouseGame /></Suspense>
   else if (detailProject && isReportId(detailProject.id))
     page = <GraphicsReportPage id={detailProject.id} title={detailProject.title} />
   else if (route === '/projects' || workCategory)

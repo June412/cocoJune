@@ -8,6 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const result = await build({
   root,
   base: './',
+  mode: 'local-preview',
   define: {
     'process.env.NODE_ENV': JSON.stringify('production'),
     'import.meta.env.BASE_URL': JSON.stringify('./public/'),

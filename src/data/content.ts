@@ -205,8 +205,8 @@ export const projects: Project[] = [
       zh: '用户改变观察位置，就能发现新的形状，再把它固定下来。',
     },
     overview: {
-      en: 'In Perspective Freeze, players reshape an object by changing their viewpoint. I built Old House, a Quest 3 puzzle game, around this interaction. A planned study will compare it with direct 3D manipulation and test how well players can predict the frozen shape.',
-      zh: '在 Perspective Freeze 中，玩家换一个角度观察，就能改变物体的形状。我把这个交互做成了 Quest 3 解谜游戏《旧屋》。后续实验将比较视角冻结与直接三维操控，并研究玩家能否预判冻结后的形状。',
+      en: 'In Perspective Freeze, players reshape an object by changing their viewpoint. I’m exploring this interaction in Old House, a Quest 3 puzzle prototype. A planned study will compare it with direct 3D manipulation and test how well players can predict the frozen shape.',
+      zh: '在 Perspective Freeze 中，玩家换一个角度观察，就能改变物体的形状。《旧屋》是我用来探索这一交互的 Quest 3 解谜原型。后续实验将比较视角冻结与直接三维操控，并研究玩家能否预判冻结后的形状。',
     },
     contributions: [
       {
@@ -218,8 +218,8 @@ export const projects: Project[] = [
         zh: '计划与直接三维操控进行对比，关注任务效率、精度、形状可预测性，以及改变视角所需的身体负担。',
       },
       {
-        en: 'Designed and built Old House, a six-room tabletop VR puzzle game that uses frozen geometry and the shadows it casts.',
-        zh: '设计并开发了桌面 VR 解谜游戏《旧屋》。六个房间的谜题都围绕冻结后的物体及其投影展开。',
+        en: 'Prototyping tabletop VR puzzles in Old House using frozen objects and the shadows they cast.',
+        zh: '在《旧屋》原型中设计桌面 VR 谜题，探索冻结后的物体与投影如何配合。',
       },
     ],
     tools: ['Unity', 'C#', 'Quest 3'],
