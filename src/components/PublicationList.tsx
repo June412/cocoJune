@@ -1,45 +1,22 @@
-import { publications } from '../data/content'
+import type { publications } from '../data/content'
 import { Arrow } from './Icons'
-import { useSite } from '../lib/SiteContext'
 
-export default function PublicationList({ compact = false }: { compact?: boolean }) {
-  const { t } = useSite()
+export default function PublicationList({ papers }: { papers: typeof publications }) {
   return (
-    <ol className={`publication-list${compact ? ' compact' : ''}`}>
-      {publications.map((publication) => (
-        <li key={publication.id}>
-          <span className="publication-number">{publication.id}</span>
-          <div className="publication-content">
-            <p className="eyebrow">
-              {publication.venue} <span> / {publication.year}</span>
-            </p>
-            <a
-              className="publication-title"
-              href={publication.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {publication.title}
-              <Arrow diagonal />
-            </a>
-            {!compact && (
-              <p className="publication-authors">
-                {publication.authors.split('Junyan He').map((part, index) => (
-                  <span key={index}>
-                    {index > 0 && <strong>Junyan He</strong>}
-                    {part}
-                  </span>
-                ))}
-              </p>
-            )}
-            {!compact && (
-              <a className="quiet-link" href={publication.url} target="_blank" rel="noreferrer">
-                {t('Read publication', '阅读论文')} ↗
-              </a>
-            )}
-          </div>
+    <ul className="publication-list">
+      {papers.map(paper => (
+        <li key={paper.id}>
+          <p className="eyebrow">{paper.id} · {paper.venue}</p>
+          <a className="publication-title" href={paper.url} target="_blank" rel="noreferrer">
+            {paper.title}<Arrow diagonal />
+          </a>
+          <p className="publication-authors">
+            {paper.authors.split(', ').map((author, index) => (
+              <span key={author}>{index > 0 && ', '}{author === 'Junyan He' ? <strong>{author}</strong> : author}</span>
+            ))}
+          </p>
         </li>
       ))}
-    </ol>
+    </ul>
   )
 }

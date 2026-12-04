@@ -18,7 +18,7 @@
 .category-nav-slot { min-height: 40px; }
 .secondary-nav { gap: 0 18px; animation: content-enter var(--motion-fast) var(--motion-ease) backwards; }
 .secondary-nav a { font-size: var(--small-size); }
-.language-switch { position: absolute; right: 0; top: 22px; display: flex; align-items: center; gap: 8px; font-family: var(--font-body); font-weight: 400; font-size: 11px; }
+.language-switch { position: absolute; right: 0; top: 22px; display: flex; align-items: center; gap: 8px; font: 700 17px/1.2 var(--font-hand); }
 .language-switch button { padding: 8px 3px; color: var(--muted); }
 .language-switch button[aria-pressed='true'] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .language-switch > span { color: var(--muted); }

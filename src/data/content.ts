@@ -268,14 +268,17 @@ export const projects: Project[] = [
     discipline: { en: 'Accessibility · Human–computer interaction', zh: '无障碍 · 人机交互' },
     period: '02.2026 — 03.2026',
     ongoing: false,
-    role: { en: 'UI design & front-end development', zh: 'UI 设计 / 前端开发' },
+    role: {
+      en: 'UI design lead and front-end developer, with contributions to user studies and hold-colour recognition',
+      zh: '主导 UI 设计，开发前端，参与用户实验与岩点颜色识别',
+    },
     description: {
       en: 'Making climbing routes easier to understand for blind and low-vision climbers.',
       zh: '让盲人和低视力攀岩者更容易理解攀岩路线。',
     },
     overview: {
-      en: 'An accessible climbing guidance system combining wall scanning, route preview, and climbing guidance. My work focused on the interface and front end, with contributions to color classification and questionnaire research.',
-      zh: '一个结合岩壁扫描、路线预览与攀爬引导的无障碍攀岩系统。我主要负责界面设计和前端开发，并参与颜色分类与问卷研究。',
+      en: 'A mobile system for blind and low-vision climbers, with a layered audio preview before the climb and brief next-hold directions on the wall.',
+      zh: '一套面向盲人和低视力攀岩者的手机引导系统。上墙前可分层收听路线，攀爬中可听取下一岩点的简短方位提示。',
     },
     contributions: [
       {
@@ -287,11 +290,11 @@ export const projects: Project[] = [
         zh: '参与岩点颜色分类，结合分割区域的颜色特征、HSV 规则与轻量分类器。',
       },
       {
-        en: 'Contributed to questionnaire research and produced a portfolio documenting research, interface iterations, and implementation.',
-        zh: '参与路线理解与引导需求的问卷研究，并整理用户研究、界面迭代和系统实现的项目作品集。',
+        en: 'Contributed to user testing and a survey of 11 blind and low-vision climbers. Produced the course portfolio and poster.',
+        zh: '参与用户测试及面向 11 位盲人和低视力攀岩者的问卷调查，制作课程作品集与海报。',
       },
     ],
-    tools: ['React', 'TypeScript'],
+    tools: ['React', 'TypeScript', 'MediaPipe Pose', 'Web Speech API', 'Node.js / Express', 'MongoDB', 'Python / OpenCV', 'PyTorch / Detectron2'],
     note: {
       en: 'Supervised by Yue Li, XJTLU. Published at ASSETS ’26.',
       zh: '指导老师：西交利物浦大学 Yue Li。相关论文发表于 ASSETS ’26。',
@@ -301,8 +304,8 @@ export const projects: Project[] = [
 
 export const projectIndex: ProjectEntry[] = [
   ...projects,
-  { id: 'opengl-2d-greeting-card', title: 'Pixel Light Greeting Card', category: 'tools' },
   { id: 'reality-link-cyber-travel', title: 'Reality Link: Cyber Travel', category: 'tools' },
+  { id: 'opengl-2d-greeting-card', title: 'Pixel Light Greeting Card', category: 'tools' },
 ]
 
 export const holdLightPaper = {
@@ -316,9 +319,10 @@ export const holdLightPaper = {
 }
 
 export const publications = [
-  holdLightPaper,
+  { ...holdLightPaper, researchTopic: 'holdlight' },
   {
     id: 'P2',
+    researchTopic: 'robotic-grasp-detection',
     title: 'Real-Time 3-DoF Robotic Grasp Detection via Keypoint Regression',
     authors:
       'Xiaoyu Xia, Chengcheng Hu, Leyi Liu, Junyan He, Kaiyue Chen, Yuhao Jin, Yong Yue, Xiaohui Zhu',
@@ -328,6 +332,7 @@ export const publications = [
   },
   {
     id: 'P3',
+    researchTopic: 'skeleton-action-recognition',
     title: 'Semantic-aware Lightweight Temporal Enhancement for Skeleton-based Action Recognition',
     authors: 'Jiayi Chu, Yuxiao Tang, Qizhong Gao, Junyan He, Xiaohui Zhu, Yong Yue',
     venue: 'ICAC 2026',

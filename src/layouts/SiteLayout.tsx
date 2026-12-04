@@ -65,7 +65,7 @@ export default function SiteLayout({ children, route, projectCategory }: PropsWi
               </a>
             ))}
           </nav>
-          <div className="category-nav-slot">
+          <div className="category-nav-slot" hidden={route === '/research'}>
             {secondaryLinks.length > 0 && (
               <nav
                 key={route.startsWith('/projects') ? 'projects' : 'gallery'}
@@ -103,7 +103,7 @@ export default function SiteLayout({ children, route, projectCategory }: PropsWi
             aria-pressed={language === 'zh'}
             onClick={() => setLanguage('zh')}
           >
-            中文
+            CN
           </button>
         </div>
       </header>

@@ -31,7 +31,7 @@
   document.body.prepend(header)
   document.body.append(footer)
   const shellSheet = tinyRoot ? tinyRoot + '../alice/personal-shell.css' : 'personal-shell.css'
-  const shellStyles = `<link rel="stylesheet" href="${shellSheet}?v=74f28af2e6"><link rel="stylesheet" href="${projectRoot}../../styles/site-chrome.css?v=91dd7dd39a">`
+  const shellStyles = `<link rel="stylesheet" href="${shellSheet}?v=74f28af2e6"><link rel="stylesheet" href="${projectRoot}../../styles/site-chrome.css?v=a557ff7ef1">`
   bottom.innerHTML = shellStyles + `<footer class="site-footer"><span>© Junyan He</span>
     <span class="font-credit"><a href="https://www.dafont.com/cardenio-modern.font" target="_blank" rel="noreferrer">Cardenio Modern by Nils Cordes</a>
     · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></span></footer>`
@@ -73,7 +73,7 @@
           ${categories.map(item => link(item, item[0] === '/projects/category/' + section)).join('')}</nav></div></div>
         <div class="language-switch" role="group" aria-label="${zh ? '语言' : 'Language'}">
           <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="${!zh}">EN</button>
-          <span aria-hidden="true">/</span><button type="button" lang="zh-CN" data-language="zh" aria-label="中文" aria-pressed="${zh}">中文</button>
+          <span aria-hidden="true">/</span><button type="button" lang="zh-CN" data-language="zh" aria-label="中文" aria-pressed="${zh}">CN</button>
         </div></header>`
     const homeLink = top.querySelector('.site-name')
     homeLink.addEventListener('pointerdown', event => {
