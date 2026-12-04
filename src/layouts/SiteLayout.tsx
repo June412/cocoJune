@@ -1,5 +1,6 @@
 import { useState, type PropsWithChildren } from 'react'
 import { copy, galleryCategories, workCategories, type WorkCategory } from '../data/content'
+import { assetUrl } from '../data/projectVisuals'
 import { useSite } from '../lib/SiteContext'
 
 export default function SiteLayout({ children, route, projectCategory }: PropsWithChildren<{ route: string; projectCategory?: WorkCategory }>) {
@@ -110,6 +111,11 @@ export default function SiteLayout({ children, route, projectCategory }: PropsWi
       <main id="main-content" className={route.startsWith('/gallery') ? 'gallery-main' : undefined} tabIndex={-1}>
         <div key={route.startsWith('/portfolio') ? '/portfolio' : route} className="page-transition">
           {children}
+          {(route === '/projects' || route === '/gallery' || route === '/gallery/all') && (
+            <p className="collection-ending" lang="en">
+              <img src={assetUrl('illustrations/to-be-continued.svg')} width="856" height="230" alt="To Be Continued" />
+            </p>
+          )}
         </div>
       </main>
       <footer className="site-footer">

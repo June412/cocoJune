@@ -107,6 +107,10 @@ img { height: auto; }
 .text-link svg, .research-row h3 svg, .publication-title svg { width: 17px; height: 17px; flex-shrink: 0; }
 .project-index { display: flex; flex-direction: column; gap: 76px; }
 .work-group + .work-group { margin-top: 88px; }
+.collection-ending {
+  width: min(84%, 22rem);
+  margin: clamp(32px, 5vw, 64px) auto 0;
+}
 .category-heading { margin-bottom: 30px; }
 .project-entry { display: grid; grid-template-columns: 260px minmax(0, 1fr) 104px; gap: 30px; align-items: center; width: 100%; }
 .project-caption { min-width: 0; text-align: center; }
