@@ -74,7 +74,6 @@ export default function HoldLightPage() {
             <li><strong>{t('Find the next hold.', '听取下一岩点方位。')}</strong>{' '}{t('A phone facing the wall tracks movement. A brief cue gives the hand or foot, clock direction and distance. The system stays quiet while the climber moves smoothly.', '架在岩壁前的手机跟踪动作。短提示说明用哪只手或脚、几点钟方向和大致距离。动作顺畅时，系统保持安静。')}</li>
             <li><strong>{t('Recover when unsure.', '不确定时重新定位。')}</strong>{' '}{t('The climber can repeat a cue, ask for detail, pause or call a guide. If tracking fails, HoldLight suspends specific directions. A person oversees safety throughout.', '攀岩者可要求重复、补充细节、暂停或请求人工引导。跟踪失效时，系统暂停具体方位提示，全程由现场人员负责安全保护。')}</li>
           </ol>
-          <a href="https://arxiv.org/html/2610.13445v1#S4.F3" target="_blank" rel="noreferrer">{t('Workflow in the paper, Fig. 3', '查看论文图 3 的完整流程')} ↗</a>
         </section>
         <section aria-labelledby="holdlight-role" className="study-section">
           <h2 id="holdlight-role" data-thread-chapter>{t('My role', '我的职责')}</h2>
