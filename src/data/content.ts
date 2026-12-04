@@ -205,8 +205,8 @@ export const projects: Project[] = [
       zh: '用户改变观察位置，就能发现新的形状，再把它固定下来。',
     },
     overview: {
-      en: 'In this Quest 3 prototype, users move to a new viewpoint, line up a shape with a target and freeze it as a solid 3D object. A planned study will compare this technique with moving the object directly, measuring alignment accuracy and physical effort.',
-      zh: '在 Quest 3 原型中，用户移动观察位置，把眼前的形状与目标对齐，再将它固定为可碰触的三维物体。后续实验计划比较视角对齐与直接移动物体两种操作的精度和身体负担。',
+      en: 'In this Quest 3 prototype, players reshape a virtual object by changing where they stand. A planned study will compare this technique with direct 3D manipulation and test how well players can predict the frozen shape.',
+      zh: '在这个 Quest 3 原型中，玩家通过改变站位给虚拟物体塑形。后续实验计划将这种方式与直接三维操控作比较，并研究玩家能否预判冻结后的形状。',
     },
     contributions: [
       {
@@ -224,8 +224,8 @@ export const projects: Project[] = [
     ],
     tools: ['Unity', 'C#', 'Quest 3'],
     note: {
-      en: 'Supervised by Nan Xiang, XJTLU. Evaluation is planned; results are not yet reported.',
-      zh: '指导老师：西交利物浦大学 Nan Xiang。对比评估处于计划阶段，尚未报告结果。',
+      en: 'Supervised by Nan Xiang, Xi’an Jiaotong-Liverpool University.',
+      zh: '指导老师 · Nan Xiang，西交利物浦大学',
     },
   },
   {

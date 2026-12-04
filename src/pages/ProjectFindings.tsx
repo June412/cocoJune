@@ -36,35 +36,6 @@ export function HoldLightResults() {
   </ResultsSection>
 }
 
-export function FreezeResults() {
-  const { t } = useSite()
-  return <ResultsSection title={t('Freeze and collision test', '冻结与碰撞验证')} context={t(
-    'One board, two cameras. Each camera stayed fixed while the Unity prototype changed the board’s depth.',
-    '同一块板、两个机位。Unity 原型改变板的深度时，两个机位均保持固定。',
-  )}>
-    <div className="result-spread">
-      <div><h3>{t('Original viewpoint', '原视点')}</h3><div className="result-images result-sequence">
-        <ResultFigure file="perspective-freeze/results/fixed-before.webp" width={1920} height={1080}
-          title={t('Before freezing', '冻结前')} alt={t('Original camera showing the board before its depth changes.', '冻结前，原机位看到的板与远端平台。')} />
-        <ResultFigure file="perspective-freeze/results/fixed-after.webp" width={1920} height={1080}
-          title={t('After freezing', '冻结后')} alt={t('Same camera after freezing, with the board occupying the same silhouette.', '冻结后，从同一机位看到的板仍保持原有轮廓。')} />
-      </div><p className="result-note">{t(
-        'Only 16 of 2,073,600 pixels changed. The largest change in any colour channel was 1/255.',
-        '逐像素比对了 2,073,600 个位置，仅 16 个有变化。单个颜色通道最大差值为 1/255。',
-      )}</p></div>
-      <div><h3>{t('Side view', '侧视')}</h3><div className="result-images result-sequence">
-        <ResultFigure file="perspective-freeze/results/side-before.webp" width={1230} height={544}
-          title={t('Gap before freezing', '冻结前的缺口')} alt={t('Side camera shows a gap between the end of the short board and the far platform.', '侧面可以看到短板与远端平台之间留有空隙。')} />
-        <ResultFigure file="perspective-freeze/results/side-after.webp" width={1230} height={544}
-          title={t('Test ball reaches the platform', '测试球抵达平台')} alt={t('The extended board spans the gap and the yellow collision-test ball has reached the far platform.', '变长的板跨过缺口，黄色碰撞测试球已到达远端平台。')} />
-      </div><p className="result-note">{t(
-        'The longer board supported the ball all the way across the gap.',
-        '伸长的板提供了连续的碰撞面，测试球顺利通过。',
-      )}</p></div>
-    </div>
-  </ResultsSection>
-}
-
 export function SphereResults() {
   const { t } = useSite()
   return <ResultsSection title={t('Sphere boundary check', '球体边缘验证')} context={t(
