@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react'
 import SiteLayout from './layouts/SiteLayout'
 import ProjectReader from './components/ProjectReader'
 import ProjectBrief from './pages/ProjectBrief'
@@ -16,8 +16,11 @@ import { isReportId } from './data/graphicsReports'
 import { SiteContext } from './lib/SiteContext'
 import { copy, galleryCategories, projectIndex, workCategories, type Language } from './data/content'
 
-const previewOldHouse = import.meta.env.DEV || import.meta.env.MODE === 'local-preview'
-const OldHouseGame = previewOldHouse ? lazy(() => import('./pages/OldHouseGame')) : null
+const [loadOldHouseDraft] = import.meta.env.DEV || import.meta.env.MODE === 'local-preview'
+  ? Object.values(import.meta.glob<{ default: ComponentType }>('../local-drafts/old-house/OldHouseGame.tsx'))
+  : []
+const OldHouseGame = loadOldHouseDraft ? lazy(loadOldHouseDraft) : null
+const previewOldHouse = OldHouseGame !== null
 const prototypeSection = '/projects/perspective-freeze#old-house'
 const redirects = new Map([
   ['/about', '/'],

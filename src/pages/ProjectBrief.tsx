@@ -3,12 +3,12 @@ import { copy, projects } from '../data/content'
 import ProjectOpening from '../components/ProjectOpening'
 import { useSite } from '../lib/SiteContext'
 import ProjectProcess from '../components/ProjectProcess'
-import { oldHouseAsset } from './old-house/media'
+import { assetUrl } from '../data/projectVisuals'
 
 export default function ProjectBrief({ previewGame }: { previewGame: boolean }) {
   const { language, t } = useSite()
   const project = projects.find(item => item.id === 'perspective-freeze')!
-  const prototypeStill = <img src={oldHouseAsset('reel-poster.webp')} width="1920" height="1080" loading="lazy"
+  const prototypeStill = <img src={assetUrl('projects/perspective-freeze/old-house/reel-poster.webp')} width="1920" height="1080" loading="lazy"
     alt={t('Old House · a photograph forms a bridge beside the puppet', '《旧屋》中，一张相纸在木偶身旁展开成桥')} />
   return <article className="graphics-report brief-project">
     <a className="eyebrow" href={'#/projects/category/' + project.category}>← {t('Interaction', '交互设计')}</a>

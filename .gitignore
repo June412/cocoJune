@@ -1,6 +1,7 @@
 node_modules/
 dist/
 Junyan-He.html
+/local-drafts/old-house/
 *.local
 .env
 .env.*
