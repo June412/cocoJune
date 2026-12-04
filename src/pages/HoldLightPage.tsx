@@ -10,6 +10,7 @@ import { HoldLightResults } from './ProjectFindings'
 import './holdlight.css'
 
 const workflowFigure = assetUrl('projects/holdlight/paper-figure-1.webp')
+const conferencePhoto = assetUrl('projects/holdlight/conference-photo.png')
 
 export default function HoldLightPage() {
   const { t } = useSite()
@@ -20,6 +21,10 @@ export default function HoldLightPage() {
   const figureAlt = t(
     'A climber photographs the wall. Two wall diagrams show the detected holds and the selected route. On the wall, the climber hears the next move.',
     '攀岩者先用手机拍摄岩壁。中间两幅图分别显示识别出的岩点和选定路线。上墙后，攀岩者听取下一步提示。',
+  )
+  const conferenceCaption = t(
+    'Junyan He and Chenyu Du at the conference presentation on HoldLight.',
+    'Junyan He 和 Chenyu Du 在 HoldLight 会议报告现场。',
   )
   return (
     <article className="graphics-report holdlight-page">
@@ -75,7 +80,7 @@ export default function HoldLightPage() {
             <li><strong>{t('Recover when unsure.', '不确定时重新定位。')}</strong>{' '}{t('The climber can repeat a cue, ask for detail, pause or call a guide. If tracking fails, HoldLight suspends specific directions. A person oversees safety throughout.', '攀岩者可要求重复、补充细节、暂停或请求人工引导。跟踪失效时，系统暂停具体方位提示，全程由现场人员负责安全保护。')}</li>
           </ol>
         </section>
-        <section aria-labelledby="holdlight-role" className="study-section">
+        <section aria-labelledby="holdlight-role" className="study-section holdlight-role">
           <h2 id="holdlight-role" data-thread-chapter>{t('My role', '我的职责')}</h2>
           <ul>
             <li><strong>{t('Interface & front end', '界面与前端')}</strong> · {t('I led UI design and built the React and TypeScript screens for wall scanning, route preview and in-climb guidance.', '我主导 UI 设计，用 React 和 TypeScript 开发岩壁扫描、路线预览和攀爬引导界面。')}</li>
@@ -83,6 +88,13 @@ export default function HoldLightPage() {
             <li><strong>{t('Hold-colour recognition', '岩点颜色识别')}</strong> · {t('I contributed to a classifier that combines HSV colour rules with a 55-feature neural network to distinguish white, black and other holds.', '我参与岩点颜色分类，将 HSV 颜色规则与使用 55 项特征的神经网络结合，区分白色、黑色和其他颜色岩点。')}</li>
             <li><strong>{t('Course portfolio & poster', '课程作品集与海报')}</strong> · {t('I produced both to document the user research, interface iterations and working prototype.', '我制作了作品集与海报，记录用户研究、界面迭代和原型实现。')}</li>
           </ul>
+          <figure className="holdlight-conference-photo">
+            <ProjectZoomButton src={conferencePhoto} caption={conferenceCaption}>
+              <img src={conferencePhoto} width="437" height="327" loading="lazy" decoding="async"
+                alt={t('An audience member raises a hand as the team stands beside the HoldLight slides.', '团队站在 HoldLight 报告的投影幕旁，一位听众举手提问。')} />
+            </ProjectZoomButton>
+            <figcaption>{conferenceCaption}</figcaption>
+          </figure>
         </section>
         <HoldLightResults />
       </div>
