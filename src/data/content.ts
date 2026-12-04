@@ -52,8 +52,11 @@ export type Project = ProjectEntry & {
   overview: Localized
   contributions: Localized[]
   tools: string[]
+  supervisors?: string[]
   note?: Localized
 }
+
+const holdLightResearch = { supervisors: ['Yue Li'], period: '02.2026 — 03.2026' }
 
 export const projects: Project[] = [
   {
@@ -196,6 +199,7 @@ export const projects: Project[] = [
     category: 'research',
     discipline: { en: 'VR · Interaction research', zh: '虚拟现实 · 交互研究' },
     period: '09.2026 — Present',
+    supervisors: ['Nan Xiang'],
     ongoing: true,
     role: { en: 'Final-year project · Design & prototyping', zh: '毕业设计 / 交互设计与原型开发' },
     description: {
@@ -266,7 +270,7 @@ export const projects: Project[] = [
     title: 'HoldLight',
     category: 'research',
     discipline: { en: 'Accessibility · Human–computer interaction', zh: '无障碍 · 人机交互' },
-    period: '02.2026 — 03.2026',
+    ...holdLightResearch,
     ongoing: false,
     role: {
       en: 'UI design lead and front-end developer, with contributions to user studies and hold-colour recognition',
@@ -308,36 +312,57 @@ export const projectIndex: ProjectEntry[] = [
   { id: 'opengl-2d-greeting-card', title: 'Pixel Light Greeting Card', category: 'tools' },
 ]
 
-export const holdLightPaper = {
-  id: 'P1',
+export type Publication = {
+  title: string
+  authors: string
+  venue: string
+  url: string
+  summary: Localized
+  supervisors: string[]
+  period: string
+  approximatePeriod?: boolean
+}
+
+export const holdLightPaper: Publication = {
+  ...holdLightResearch,
   title:
     'HoldLight: Making Indoor Climbing More Accessible for Blind and Low-Vision Climbers through Layered Route Preview and Real-Time Next-Hold Guidance',
   authors: 'Chenyu Du, Junyan He, Jiafei Sun, Yue Li',
   venue: 'ACM ASSETS ’26',
-  year: '2026',
   url: 'https://doi.org/10.1145/3797867.3829070',
+  summary: {
+    en: 'Twelve blind and low-vision climbers tried a spoken route preview before climbing and short audio cues for the next hold on the wall.',
+    zh: '12 位盲人和低视力攀岩者在上墙前收听路线预览，攀爬时通过简短的语音提示寻找下一处岩点。',
+  },
 }
 
-export const publications = [
-  { ...holdLightPaper, researchTopic: 'holdlight' },
+export const publications: Publication[] = [
+  holdLightPaper,
   {
-    id: 'P2',
-    researchTopic: 'robotic-grasp-detection',
     title: 'Real-Time 3-DoF Robotic Grasp Detection via Keypoint Regression',
     authors:
       'Xiaoyu Xia, Chengcheng Hu, Leyi Liu, Junyan He, Kaiyue Chen, Yuhao Jin, Yong Yue, Xiaohui Zhu',
     venue: 'ICAC 2026',
-    year: '2026',
     url: 'https://doi.org/10.1109/ICAC70325.2026.11712412',
+    supervisors: ['Yong Yue'],
+    period: '08.2025 — 04.2026',
+    summary: {
+      en: 'The system predicts two contact points in an RGB image to set the gripper’s position, angle and opening. I helped collect images, calibrate the setup, tune parameters and debug the detector.',
+      zh: '系统从 RGB 图像中预测两个接触点，据此确定夹爪的位置、角度和开口宽度。我参与了图像采集、实验标定、参数调整和检测器调试。',
+    },
   },
   {
-    id: 'P3',
-    researchTopic: 'skeleton-action-recognition',
     title: 'Semantic-aware Lightweight Temporal Enhancement for Skeleton-based Action Recognition',
     authors: 'Jiayi Chu, Yuxiao Tang, Qizhong Gao, Junyan He, Xiaohui Zhu, Yong Yue',
     venue: 'ICAC 2026',
-    year: '2026',
     url: 'https://doi.org/10.1109/ICAC70325.2026.11712510',
+    supervisors: ['Yong Yue', 'Xiaohui Zhu'],
+    period: '08.2025 — 04.2026',
+    approximatePeriod: true,
+    summary: {
+      en: 'During training, descriptions of actions and body parts help the model learn which joints matter for each movement. It then recognises an action from the joint trajectories alone.',
+      zh: '训练时，模型借助对动作和身体部位的文字描述，学习每种动作应关注哪些关节。识别时，只需输入关节的运动轨迹。',
+    },
   },
 ]
 
