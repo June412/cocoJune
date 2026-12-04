@@ -11,7 +11,7 @@ declare global {
   }
 }
 
-export default function ProjectReader({ id, children }: { id: ProjectId; children: ReactNode }) {
+export default function ProjectReader({ id, children }: { id: ProjectId | 'old-house'; children: ReactNode }) {
   const { language } = useSite()
   const host = useRef<HTMLDivElement>(null)
   const article = useRef<HTMLDivElement>(null)

@@ -1,137 +1,111 @@
-import { ProjectZoomButton } from '../components/ProjectImageZoom'
-import ProjectProcess from '../components/ProjectProcess'
-import { assetUrl } from '../data/projectVisuals'
+import { StitchedVideo } from '../components/ProjectDemoVideo'
+import ProjectReader from '../components/ProjectReader'
 import { useSite } from '../lib/SiteContext'
+import Mechanics from './old-house/Mechanics'
+import PuppetViewer from './old-house/PuppetViewer'
+import RoomExplorer from './old-house/RoomExplorer'
+import Still from './old-house/Still'
+import { oldHouseAsset } from './old-house/media'
 import './old-house.css'
 
-type GameStill = { file: string; title: string; detail: string; alt: string }
-
-function stillUrl(file: string) {
-  return assetUrl('projects/perspective-freeze/old-house/' + file + '.webp')
+function Hero() {
+  const { t } = useSite()
+  const stats = [
+    ['6', t('Non-Euclidean Rooms', '非欧房间')],
+    ['3D ⇄ 2D', t('Real-Time Shadow Coupling', '实时光影联动')],
+    ['72 Hz', t('Standalone VR Target', '一体机目标刷新率')],
+    ['0 B', t('Hot-Path GC Allocation', '高频运算内存分配')],
+  ]
+  return <header className="oh-hero">
+    <a className="eyebrow" href="#/projects/perspective-freeze">← Perspective Freeze</a>
+    <div className="oh-hero-spread">
+      <div>
+        <h1 id="overview" data-thread-chapter data-thread-start>{t('Old House', '旧屋')}</h1>
+        <p className="oh-tagline">{t('A non-Euclidean VR diorama puzzle about packing away memory.', '一款关于收拾旧日记忆的非欧 VR 箱庭解谜游戏。')}</p>
+        <ul className="oh-tags">
+          <li>Meta Quest 3 · VR &amp; MR</li><li>Unity · URP · OpenXR</li>
+          <li>{t('Solo Design & Tech Art', '独立设计与技术美术')}</li>
+        </ul>
+      </div>
+      <div className="oh-reel"><StitchedVideo src={oldHouseAsset('gameplay-reel.mp4')} poster={oldHouseAsset('reel-poster.webp')}
+        title={t('Old House · gameplay reel', '《旧屋》实机演示')} aspect="16 / 9" border="blue" /></div>
+    </div>
+    <dl className="oh-stats">{stats.map(([value, label]) => <div key={value}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+  </header>
 }
 
-function GameStills({ stills }: { stills: GameStill[] }) {
-  const images = stills.map(still => ({ src: stillUrl(still.file), caption: still.title + ' · ' + still.detail }))
-  return <div className="old-house-stills">
-    {stills.map(({ file, title, detail, alt }, index) => <figure key={file}>
-      <ProjectZoomButton images={images} index={index}>
-        <img src={images[index].src} width="1280" height="720" alt={alt} loading="lazy" decoding="async" />
-      </ProjectZoomButton>
-      <figcaption><strong>{title}</strong>{detail}</figcaption>
-    </figure>)}
-  </div>
+function Story() {
+  const { t } = useSite()
+  const cast = [
+    [t('You (Outside)', '盒外的玩家'), t('Present Self', '当下的自己'), t('Move the brass lamp, aim the camera and turn the six-sided box.', '推移黄铜灯，举起相机，转动六面木盒。')],
+    [t('3D Puppet', '立体木偶'), t('Moving On', '准备出发'), t('Walks the furniture, pushes boxes and holds down heavy floor switches.', '走过家具，推开箱子，踩住沉重的地面压板。')],
+    [t('2D Shadow', '墙上剪影'), t('Left Behind', '仍有牵挂'), t('Climbs furniture shadows on the wallpaper to reach high wall switches.', '沿墙纸上的家具投影攀爬，触到高处的开关。')],
+  ]
+  const beats = [
+    ['lamp-lit', t('Light the Lamp', '点亮台灯'), t('Switch on the desk lamp to unseal the box.', '点亮桌灯，解开木盒的封印。'), t('The box opens in lamplight to reveal the first room.', '桌灯亮起，木盒打开，露出第一间房。')],
+    ['silent-cues', t('Silent Cues', '无声的回应'), t('A wave, a glance back, a spark when one helps the other.', '挥手、回望，彼此搭把手时亮起一簇星光。'), t('Golden sparks appear above the puppet at the bridge.', '金色星光浮现在桥边的木偶上方。')],
+    ['keepsakes', t('Six Keepsakes', '六件纪念物'), t('Each room leaves a journal stamp and a keepsake on the desk.', '每过一间房，手账添一枚印章，桌边多一件纪念物。'), t('A key, bookmark, coaster, button, yarn ball and doorplate sit in a row.', '钥匙、书签、杯垫、纽扣、毛线团和门牌在桌边排成一列。')],
+    ['morning-door', t('Morning Door', '晨光里的门'), t('Her shadow settles beneath her shoes. The box ties shut.', '影子滑回鞋底，木盒系绳封存。'), t('Morning light falls across the doormat as the puppet reaches the threshold.', '木偶抵达门槛，晨光斜落在门垫上。')],
+  ]
+  return <section id="story" className="study-section" data-thread-chapter>
+    <h2>{t('The Story', '故事')}</h2>
+    <div className="oh-story-spread">
+      <div>
+        <p>{t('On the last night before moving out, a six-sided wooden box sits on a quiet desk beside a brass lamp and a vintage camera. Each face opens into a different room of an old home—fractured by memory, separating a small 3D puppet from her 2D wall shadow. Instead of picking them up directly, you reshape their world through light, perspective, and turning the box itself.',
+          '搬家前的最后一晚，安静的书桌上摆着一只六面木盒、一盏黄铜灯和一台老相机。木盒每一面都通向旧家的一间房。记忆把房间拆散，也把小木偶和她墙上的影子分开了。玩家在盒外移灯、取景、转动木盒，为她们重新搭出会合的路。')}</p>
+        <div className="oh-cast">{cast.map(([name, role, text]) => <div key={name}><h3>{name}</h3><em>{role}</em><p>{text}</p></div>)}</div>
+        <div className="oh-beats">{beats.map(([file, name, text, alt]) => <div key={file}>
+          <Still file={file} alt={alt} /><h3>{name}</h3><p>{text}</p>
+        </div>)}</div>
+      </div>
+      <PuppetViewer />
+    </div>
+  </section>
+}
+
+function DiegeticUX() {
+  const { t } = useSite()
+  const photos = [
+    ['journal', t('Moving Journal', '搬家手账'), t('Coloured room tabs and a vermilion Packed stamp on a kraft-paper chapter list.', '牛皮纸章节表上的彩色房间标签和朱红色装箱印章。')],
+    ['keepsakes', t('Desk Keepsakes', '桌边纪念物'), t('Six miniature mementos below the brass desk plaque.', '黄铜铭牌下排着六件微缩纪念物。')],
+    ['lamp-lit', t('Opening Light', '开场灯光'), t('Warm light reaches the entryway as the wooden box opens.', '木盒敞开时，暖光照进玄关。')],
+    ['reunion', t('Shadow Reunion', '双影重逢'), t('At the last door, the shadow slips onto the floor beneath the girl’s shoes.', '最后一道家门前，墙影回落到女孩脚下。')],
+    ['sealed-box', t('Sealed Box', '系绳封箱'), t('The closed wooden box on the desk with its packing label, twine and six keepsakes.', '桌上的木盒已经合拢，封签、包裹绳与六件纪念物留在灯下。')],
+  ]
+  return <section id="desk" className="study-section" data-thread-chapter>
+    <h2>{t('Diegetic UX', '桌上交互')}</h2>
+    <div className="oh-desk-grid">{photos.map(([file, title, alt]) => <Still key={file} file={file} alt={alt} caption={title} />)}</div>
+    <div className="oh-notes">
+      <div><h3>{t('Tactile Desk UI', '桌上的界面')}</h3><p>{t('Choose a room by its coloured journal tab. A vermilion stamp marks it packed. Controls fold into a postcard, and light sweeps across the brass nameplate when a hint is ready.',
+        '循着手账的彩色标签选房间，朱红印章记下已装箱的房间。操作说明收在桌角的明信片里，提示出现时，一道光掠过黄铜铭牌。')}</p></div>
+      <div><h3>{t('Comfort & Accessibility', '舒适与无障碍')}</h3><p>{t('The rooms turn on a stationary tabletop. Seated Auto-Focus brings the box to chest height. One-Handed Assist holds the lamp where it is released, leaving the same hand free for the camera.',
+        '房间在固定的桌面上转动。坐姿自动对焦把木盒调至胸前。单手辅助会把台灯锁在松手的位置，同一只手就能接着使用相机。')}</p></div>
+      <div><h3>{t('Progressive Soundscape', '渐次成形的配乐')}</h3><p>{t('Each room adds one synchronised layer of music box or nylon-string guitar. At the last door, all six layers resolve into a chord.',
+        '每间房加入一层同步的八音盒或尼龙弦吉他声。最后一道家门开启时，六层旋律合成一个和弦。')}</p></div>
+    </div>
+  </section>
+}
+
+function Engineering() {
+  const { t } = useSite()
+  return <section id="engineering" className="study-section" data-thread-chapter>
+    <h2>{t('Engineering', '技术实现')}</h2>
+    <div className="oh-notes oh-engineering">
+      <div><h3>{t('Stencil-Masked Portals', '模板遮罩视窗')}</h3><p>{t('Each box face writes its own URP stencil value (1–6). Single-pass instanced stereo preserves binocular depth through all six openings and avoids a separate render texture for each portal.',
+        '盒子的六个面分别写入 1–6 号 URP 模板值。单通道实例化立体渲染保留双眼深度，也省去了为每个视窗单独绘制渲染纹理的开销。')}</p></div>
+      <div><h3>{t('Analytic 2D Shadows', '解析式二维投影')}</h3><p>{t('Clipper2 and LibTessDotNet project convex shapes across walls while preserving openings. The same geometry draws the shadow, finds steps and carries the figure. Wall and floor shadows both transmit about 45% of the light.',
+        'Clipper2 与 LibTessDotNet 将凸形代理投到多面墙上，同时保留镂空。同一份几何用于绘制阴影、识别台阶和承载墙影。地面与墙面的阴影透光率均约为 45%。')}</p></div>
+      <div><h3>{t('Deterministic Core', '确定性几何核心')}</h3><p>{t('The engine-independent C# geometry core allocates 0 B on its hot path. The corner scene takes about 656 draw calls with two cameras. Across 360 simulated hand-jitter trials, 349 alignments held (96.9%).',
+        '独立于引擎的 C# 几何核心在高频运算中分配 0 B 内存。转角场景双机位绘制约需 656 次调用。360 次模拟手抖取景中，349 次仍能对齐，成功率为 96.9%。')}</p></div>
+    </div>
+  </section>
 }
 
 export default function OldHouseGame() {
-  const { t } = useSite()
-  const characters = stillUrl('puppet-and-shadow')
-  const charactersAlt = t(
-    'The shadow figure stands on a strip of shade beside the shoe rack, just above the wooden puppet.',
-    '木偶站在鞋架前，墙影停在它左上方的一道投影上。',
-  )
-  const keepsakes = stillUrl('keepsakes')
-  const keepsakesAlt = t('Six small keepsakes lie in front of the closed box and its brass plaque.', '木盒已经合拢，六件小物排在黄铜铭牌前。')
-  return <>
-    <section id="old-house" data-thread-chapter className="study-spread old-house-mechanics">
-      <div>
-        <h2>{t('Old House · Game mechanics', '《旧屋》游戏机制')}</h2>
-        <p>{t(
-          'I first built Perspective Freeze into Old House, a single-player VR puzzle game set on the last night before moving out. Moncage inspired the wooden box on the desk. Each of its six faces is a window into a different room of the same home.',
-          '我先把视角冻结做成了单人 VR 解谜游戏《旧屋》。故事发生在搬家前的最后一晚。我参考了《笼中窥梦》的立方体视窗，把老屋里的六间房分别藏进桌上木盒的六个面。',
-        )}</p>
-        <ul>
-          <li><strong>{t('Frame a connection.', '取景搭桥。')}</strong> {t(
-            'The player raises the camera in their right hand and leans until the broken plank lines up with a ledge. The viewfinder previews the shape. Pressing the trigger fixes it in place, so the puppet can cross and the new plank can cast a shadow.',
-            '玩家右手举起相机，探身让断板与对面的平台在取景框中接上。取景框会预览木板的形状。扣下扳机后，木板便固定下来，既能承住木偶，也能在墙上投影。',
-          )}</li>
-          <li><strong>{t('Guide the two figures.', '给两个角色指路。')}</strong> {t(
-            'With the camera lowered, pointing at furniture or a box directs the puppet. Pointing at a patch of shade directs its shadow along the upper edge. Moving the lamp with the left hand carries the shadow figure with that edge.',
-            '放下相机，右手点选家具表面或箱子，木偶就会走过去或推箱。点选墙上的暗处，墙影就沿投影上缘行走。左手移动台灯时，那条边也会载着墙影升降或横移。',
-          )}</li>
-          <li><strong>{t('Turn the box.', '转盒换房。')}</strong> {t(
-            'The puppet must reach the physical threshold and its shadow the mark on the wall. When both arrive, the player grips the base and turns it 90° towards the exit to open the next room.',
-            '木偶走到实体门槛，墙影抵达墙上的出口标记。两者到齐，玩家就能握住底座，朝出口方向转动 90°，打开下一间房。',
-          )}</li>
-        </ul>
-      </div>
-      <figure>
-        <ProjectZoomButton src={characters} caption={charactersAlt}>
-          <img src={characters} width="1280" height="720" alt={charactersAlt} loading="lazy" decoding="async" />
-        </ProjectZoomButton>
-        <figcaption>{t('In the entry hall, the puppet is ready to leave. Its shadow on the wallpaper is the part of it that still wants to stay.', '玄关里，木偶是准备出发的自己，留在墙纸上的影子是对旧家的牵挂。')}</figcaption>
-      </figure>
-    </section>
-    <section id="old-house-design" data-thread-chapter className="study-section">
-      <h2>{t('Game design', '游戏设计')}</h2>
-      <h3>{t('The study · Holding the door for each other', '书房 · 隔着一道屏风合作')}</h3>
-      <ProjectProcess layout="strip" label={t('The book box and the pressure plate', '书箱与窗台压板的配合')} steps={[
-        { sketch: 'find-light', title: t('Lift the shadow', '压低台灯'),
-          detail: t('The book box casts a higher shadow as the lamp moves down. The shadow figure rides it up to the left windowsill.', '台灯越低，书箱在墙上投出的影子越高。墙影乘着箱影，登上左侧窗台。') },
-        { sketch: 'pull-switch', title: t('Hold the switch', '踩住压板'),
-          detail: t('The figure’s weight on the sill switch lifts a screen. While it stays there, the puppet pushes the book box through.', '墙影踩住窗台压板，屏风升起。趁墙影留在原处，木偶把书箱推过门。') },
-        { sketch: 'move-viewpoint', title: t('Bring the shadow across', '用斜影接回同伴'),
-          detail: t('A low light from the far right stretches the box’s shadow back to the sill. Sweeping the lamp left carries the figure to the exit.', '把灯拉到最右侧的低处，门后的书箱就会投出一道斜影，伸回窗台。再向左移灯，把墙影送到出口。') },
-      ]} />
-      <h3>{t('The living room · One plank, two routes', '客厅 · 走过的路成为屏风')}</h3>
-      <p>{t(
-        'I gave the living room a single plank to photograph. Once the puppet has crossed, its shadow is still below the exit. The B button removes both the bridge and its cast shadow, freeing the plank for a second shot from a lower angle.',
-        '我在客厅只留了一块可以拍的木板。木偶过桥后，墙影还够不到高处的出口。按右手 B 键撤销，桥和它的投影会一起消失。此时玩家可以蹲低，仰拍刚刚走过的那块木板。',
-      )}</p>
-      <GameStills stills={[
-        { file: 'walkable-bridge', title: t('A ramp for the puppet', '青绿缓坡，让木偶过桥'),
-          detail: t('At 35° or less the preview turns turquoise. The puppet can push the box up this ramp to the far edge of the cabinet.',
-            '坡度不超过 35° 时，预览呈青绿色。木偶沿缓坡将箱子推上高柜，停在靠墙的边缘。'),
-          alt: t('A turquoise plank slopes from a table to the cabinet where the puppet stands.', '青绿木板从桌面斜搭到木偶所在的高柜。') },
-        { file: 'shadow-screen', title: t('A screen for the shadow figure', '琥珀陡板，为墙影挡光'),
-          detail: t('Above 35° the preview turns amber. The steep plank blocks the lamp. Turning the lamp arm joins the plank’s shadow to the box’s, completing the high route.',
-            '超过 35° 时，预览呈琥珀色。立起的陡板挡住灯光。转动弧形灯臂，让板影接上箱影，墙上就多出一条通往高处的路。'),
-          alt: t('In the same room, the amber plank now stands nearly upright on the table.', '同一间客厅里，琥珀色木板几乎直立在桌上。') },
-      ]} />
-      <p className="old-house-recovery">{t(
-        'Moving the light can also take the ground out from under the shadow figure. It has a quarter of a second to regain its footing before the game returns it to the last safe patch of shade.',
-        '移灯也可能抽走墙影脚下的路。如果投影在 0.25 秒内重新接上，墙影就能站稳。错过这段时间，它会回到上一次站稳的暗处。',
-      )}</p>
-    </section>
-    <section id="old-house-demo" data-thread-chapter className="study-section old-house-rooms">
-      <h2>{t('Demo screenshots', '试玩截图')}</h2>
-      <p>{t(
-        'Each room brings back a familiar action and changes one rule. The lamp starts out free to move, then follows a curved arm, a fixed-height rail and finally a track that turns a corner. These screenshots come from Unity Play Mode.',
-        '六个房间按游玩顺序排列。每间都会用到前面学过的动作，再加一条新规则。起初台灯能自由移动，后来换成弧形摇臂、固定高度的直轨，最后还要沿轨道拐弯。以下画面截自 Unity 运行中的游戏。',
-      )}</p>
-      <GameStills stills={[
-        { file: 'entry-hall', title: t('01 · Entry hall', '01 · 玄关'),
-          detail: t('Freeze a bridge for the puppet, then push the shoe box towards the back wall. A small adjustment to the lamp turns the box’s shadow into a step at the threshold.', '先把断板拍成木偶的桥，再把鞋箱推近后墙。微调台灯，箱影就能在门槛前搭出一级矮台阶。'),
-          alt: t('The puppet and a packing box beside the shoe rack.', '木偶和纸箱停在玄关鞋架旁。') },
-        { file: 'study', title: t('02 · Study', '02 · 书房'),
-          detail: t('The screen drops as soon as the shadow figure steps off the switch. The book box needs to be on the far side before its shadow can pick up the figure again.', '墙影一离开压板，屏风就会落下。木偶得先把书箱送到另一侧，才能借箱影把同伴从窗台接回来。'),
-          alt: t('A small desk, a tall bookcase and a raised window inside the study.', '木盒中的书房摆着长书桌、高书架和一扇高窗。') },
-        { file: 'living-room', title: t('03 · Living room', '03 · 客厅'),
-          detail: t('The curved lamp arm limits the angle of the light. The box at the edge of the cabinet casts the last stretch of the shadow figure’s path.', '弧形灯臂限制了光线能照来的方向。木偶留在高柜边缘的箱子正好投出一段影子，补上墙影到出口的最后几步。'),
-          alt: t('The shadow figure high on the living-room wall, level with a small bookshelf.', '墙影沿客厅墙面上升，到了与壁架齐平的位置。') },
-        { file: 'attic', title: t('04 · Attic', '04 · 阁楼'),
-          detail: t('Only one bridge can stay frozen. The suitcase’s shadow ferries the figure across a band of skylight into an alcove. The player can then dismantle the first span and build the next.', '一次只能保留一座桥。先让墙影乘皮箱的影子穿过天窗照亮的地带，停进壁龛。这样就能拆掉身后的桥，搭出通往下一座平台的路。'),
-          alt: t('Three separate platforms at different heights beneath the attic rafters.', '阁楼的斜梁下，三个高低错落的平台彼此分开。') },
-        { file: 'storeroom', title: t('05 · Storeroom', '05 · 储藏室'),
-          detail: t('Keep the wardrobe tall until its shadow reaches the high switch. Once the figure is safe on a ledge, photograph the wardrobe from above. Its flattened top becomes a step for the puppet.', '先借高衣柜的投影触到左墙开关。等墙影退到中层，再俯拍衣柜，让它变矮。原先挡路的柜顶，此时正好能让木偶垫脚。'),
-          alt: t('A tall wardrobe beside the puppet and a stack of luggage in the storeroom.', '储藏室里，高衣柜立在木偶和几摞行李之间。') },
-        { file: 'corner-hallway', title: t('06 · Corner hallway', '06 · 转角走廊'),
-          detail: t('The doorway looks aligned from the front. A quarter turn reveals the gap. Moving the lamp along its L-shaped rail carries the figure onto the side wall. A second bridge blocks the light coming through the lattice.', '从正面看，断板仿佛已接上门口。转盒 90° 才看清缺口。沿 L 形灯轨把箱影带过墙角，再从侧面拍出第二座桥，挡住木格透出的亮斑。'),
-          alt: t('The puppet faces the front door with its shadow at its feet and a pair of shoes on the mat.', '木偶站在家门前，影子落在脚边，门垫上摆着一双鞋。') },
-      ]} />
-      <div className="old-house-ending">
-        <div>
-          <h3>{t('Leaving the old house', '离开旧屋')}</h3>
-          <p>{t(
-            'I gave each room a short inscription on the brass plaque. The first reads “A crack can be bridged.” At the front door, the shadow finally settles at the puppet’s feet. The lamp dims, the box closes and the plaque reads “Old House · All six sides packed.”',
-            '我给每间房的黄铜铭牌留了一句话。玄关写着「裂痕可以接上」。直到家门口，墙影才回到木偶脚下。台灯渐暗，木盒合拢，铭牌上的字换成了「旧屋 · 六面皆已装箱」。',
-          )}</p>
-        </div>
-        <figure>
-          <ProjectZoomButton src={keepsakes} caption={keepsakesAlt}>
-            <img src={keepsakes} width="1280" height="720" alt={keepsakesAlt} loading="lazy" decoding="async" />
-          </ProjectZoomButton>
-        </figure>
-      </div>
-    </section>
-  </>
+  return <ProjectReader id="old-house"><article className="graphics-report old-house-page">
+    <Hero />
+    <div className="report-transcript">
+      <Story /><Mechanics /><RoomExplorer /><DiegeticUX /><Engineering />
+    </div>
+  </article></ProjectReader>
 }

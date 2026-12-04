@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import SiteLayout from './layouts/SiteLayout'
 import ProjectReader from './components/ProjectReader'
 import ProjectBrief from './pages/ProjectBrief'
@@ -16,16 +16,19 @@ import { isReportId } from './data/graphicsReports'
 import { SiteContext } from './lib/SiteContext'
 import { copy, galleryCategories, projectIndex, workCategories, type Language } from './data/content'
 
+const OldHouseGame = lazy(() => import('./pages/OldHouseGame'))
 const redirects = new Map([
   ['/about', '/'],
   ['/gallery/drawings', '/gallery/illustrations'],
   ['/gallery/photographs', '/gallery/illustrations'],
   ['/gallery/on-paper', '/gallery/illustrations'],
+  ['/projects/perspective-freeze#old-house-design', '/projects/old-house#mechanics'],
+  ['/projects/perspective-freeze#old-house-demo', '/projects/old-house#rooms'],
 ])
 const currentPath = () => window.location.hash.slice(1).split('#', 1)[0].replace(/\/$/, '') || '/'
+const currentRedirect = () => redirects.get(window.location.hash.slice(1)) ?? redirects.get(currentPath())
 const getRoute = () => {
-  const route = currentPath()
-  return redirects.get(route) ?? route
+  return currentRedirect()?.split('#', 1)[0] ?? currentPath()
 }
 function initialLanguage(): Language {
   const requested = new URLSearchParams(window.location.search).get('lang')
@@ -47,7 +50,7 @@ export default function App() {
   }, [portfolioUrl])
   useEffect(() => {
     const onHashChange = () => {
-      const redirect = redirects.get(currentPath())
+      const redirect = currentRedirect()
       if (redirect) window.history.replaceState(null, '', `#${redirect}`)
       setRoute(getRoute())
     }
@@ -78,6 +81,7 @@ export default function App() {
   }, [language])
   const workCategory = workCategories.find((item) => route === `/projects/category/${item.id}`)
   const detailProject = projectIndex.find(item => route === `/projects/${item.id}`)
+  const oldHouse = route === '/projects/old-house'
   const galleryCategory = galleryCategories.find((item) => route === `/gallery/${item.id}`)
   const bookPage = bookPageNumber(route)
   const pageNames: Record<string, string> = {
@@ -85,6 +89,7 @@ export default function App() {
     '/projects': language === 'en' ? 'Works' : '项目',
     '/research': language === 'en' ? 'Research' : '研究',
     '/gallery': language === 'en' ? 'Gallery' : '画廊',
+    '/projects/old-house': language === 'en' ? 'Old House' : '旧屋',
   }
   const pageTitle =
     detailProject?.title ??
@@ -112,6 +117,7 @@ export default function App() {
   else if (detailProject?.id === 'x-ray') page = <XrayPage />
   else if (detailProject?.id === 'between-sips') page = <BetweenSipsPage />
   else if (detailProject?.id === 'perspective-freeze') page = <ProjectBrief />
+  else if (oldHouse) page = <Suspense fallback={<p className="wrapper" role="status">{language === 'en' ? 'Loading Old House…' : '正在打开《旧屋》…'}</p>}><OldHouseGame /></Suspense>
   else if (detailProject && isReportId(detailProject.id))
     page = <GraphicsReportPage id={detailProject.id} title={detailProject.title} />
   else if (route === '/projects' || workCategory)
@@ -136,7 +142,9 @@ export default function App() {
     )
   return (
     <SiteContext.Provider value={{ language, setLanguage }}>
-      <SiteLayout route={route} projectCategory={detailProject?.category}>{detailProject ? <ProjectReader id={detailProject.id}>{page}</ProjectReader> : page}</SiteLayout>
+      <SiteLayout route={route} projectCategory={oldHouse ? 'research' : detailProject?.category}>
+        {detailProject ? <ProjectReader id={detailProject.id}>{page}</ProjectReader> : page}
+      </SiteLayout>
     </SiteContext.Provider>
   )
 }
