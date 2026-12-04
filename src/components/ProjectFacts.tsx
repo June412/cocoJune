@@ -7,7 +7,7 @@ const formats: Record<ProjectId, [string, string]> = {
   alice: ['Toy repair game · Unity', '玩具修补游戏 · Unity'],
   'textile-toolkit': ['Textile authoring tool · Unity', '布艺制作工具 · Unity'],
   'between-sips': ['Single-player narrative platformer · Unity 2D', '单人叙事平台游戏 · Unity 2D'],
-  'perspective-freeze': ['VR interaction prototype · Unity', 'VR 交互原型 · Unity'],
+  'perspective-freeze': ['Final-year VR research project · Tabletop puzzle game', '毕业设计 · VR 交互研究与桌面解谜游戏'],
   'x-ray': ['Volumetric renderer · Unity / HLSL', '体渲染工具 · Unity / HLSL'],
   holdlight: ['Accessible climbing guidance · Mobile prototype', '无障碍攀岩引导 · 移动端原型'],
   'opengl-2d-greeting-card': ['Interactive 2D greeting card · OpenGL', '二维互动贺卡 · OpenGL'],

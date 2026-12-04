@@ -4,7 +4,7 @@ export type ProjectVisual = {
   // Paths are relative to public/, e.g. 'illustrations/alice.png'.
   illustration?: string
   video?: string
-  demo?: { video: string; poster: string; aspect: string; captions?: { timing: string; text: Localized }[] }
+  demo?: { video: string; poster: string; aspect: string; sound?: boolean; captions?: { timing: string; text: Localized }[] }
   // Hover previews wait for the pointer before playing and stay non-interactive.
   hoverPlay?: boolean
   // Video scale knob. Change this number (1 = base size, 1.2 = 20% larger).
@@ -60,7 +60,7 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
   },
   'between-sips': {
     illustration: 'illustrations/between-sips-line-v3.webp',
-    demo: { video: 'projects/between-sips/overview.mp4', poster: 'projects/between-sips/overview.webp', aspect: '16 / 9' },
+    demo: { video: 'projects/between-sips/overview.mp4', poster: 'projects/between-sips/overview.webp', aspect: '16 / 9', sound: true },
     video: 'projects/between-sips-preview.mp4',
     cover: 'projects/between-sips-preview.webp',
     hoverPlay: true,
@@ -86,20 +86,20 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
   },
   'perspective-freeze': {
     illustration: 'illustrations/perspective-freeze-line-v1.webp',
-    cover: 'projects/perspective-freeze/overview.webp',
+    cover: 'projects/perspective-freeze/old-house/turning-box.webp',
     demo: {
-      video: 'projects/perspective-freeze/overview.mp4', poster: 'projects/perspective-freeze/overview.webp', aspect: '16 / 9',
+      video: 'projects/perspective-freeze/old-house/gameplay-10s.mp4',
+      poster: 'projects/perspective-freeze/old-house/turning-box.webp', aspect: '16 / 9', sound: true,
       captions: [
-        { timing: '00:00:00.000 --> 00:00:03.000', text: { en: 'Original board from the chosen viewpoint', zh: '从选定视点观察原板' } },
-        { timing: '00:00:03.000 --> 00:00:06.000', text: { en: 'Freeze here. The silhouette stays aligned.', zh: '在这里冻结，轮廓仍然对齐。' } },
-        { timing: '00:00:06.000 --> 00:00:09.000', text: { en: 'Move sideways to see the shift in depth.', zh: '平移视点，观察深度变化。' } },
-        { timing: '00:00:09.000 --> 00:00:12.000', text: { en: 'Side view of the original board', zh: '从侧面观察原板' } },
-        { timing: '00:00:12.000 --> 00:00:15.000', text: { en: 'Frozen board from the same side view', zh: '在同一侧面视点观察冻结后的板' } },
+        { timing: '00:00:00.000 --> 00:00:02.300', text: { en: 'The wooden puppet crosses the frozen plank.', zh: '木偶走过冻结的木板。' } },
+        { timing: '00:00:02.300 --> 00:00:05.433', text: { en: 'The puppet pushes a box towards the wall.', zh: '木偶把箱子推向墙边。' } },
+        { timing: '00:00:05.433 --> 00:00:08.233', text: { en: 'The paper figure walks along a strip of shadow on the wall.', zh: '纸影沿着墙面投影的上缘前进。' } },
+        { timing: '00:00:08.233 --> 00:00:10.000', text: { en: 'The wooden box turns to reveal another room.', zh: '木盒转动，露出另一间房。' } },
       ],
     },
     previewBorder: 'blue',
     illustrationAlt: { en: 'A small figure looking at a cube through a frame', zh: '透过取景框看方块的小人' },
-    coverAlt: { en: 'Perspective Freeze prototype still from the board experiment', zh: 'Perspective Freeze 板面冻结实验的原型静帧' },
+    coverAlt: { en: 'The tabletop box in Old House turns to reveal a miniature study.', zh: '《旧屋》的桌面木盒转动，露出一间微缩书房。' },
   },
   'x-ray': {
     illustration: 'illustrations/x-ray-line-v2.webp',

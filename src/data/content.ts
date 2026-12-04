@@ -199,14 +199,14 @@ export const projects: Project[] = [
     period: '09.2026 — Present',
     supervisors: ['Nan Xiang'],
     ongoing: true,
-    role: { en: 'Final-year project · Design & prototyping', zh: '毕业设计 / 交互设计与原型开发' },
+    role: { en: 'Interaction and game design · Unity development', zh: '交互设计、游戏设计与 Unity 开发' },
     description: {
       en: 'A shift in viewpoint reveals a shape the user can freeze in place.',
       zh: '用户改变观察位置，就能发现新的形状，再把它固定下来。',
     },
     overview: {
-      en: 'In this Quest 3 prototype, players reshape a virtual object by changing where they stand. A planned study will compare this technique with direct 3D manipulation and test how well players can predict the frozen shape.',
-      zh: '在这个 Quest 3 原型中，玩家通过改变站位给虚拟物体塑形。后续实验计划将这种方式与直接三维操控作比较，并研究玩家能否预判冻结后的形状。',
+      en: 'In Perspective Freeze, players reshape an object by changing their viewpoint. I built Old House, a Quest 3 puzzle game, around this interaction. A planned study will compare it with direct 3D manipulation and test how well players can predict the frozen shape.',
+      zh: '在 Perspective Freeze 中，玩家换一个角度观察，就能改变物体的形状。我把这个交互做成了 Quest 3 解谜游戏《旧屋》。后续实验将比较视角冻结与直接三维操控，并研究玩家能否预判冻结后的形状。',
     },
     contributions: [
       {
@@ -218,8 +218,8 @@ export const projects: Project[] = [
         zh: '计划与直接三维操控进行对比，关注任务效率、精度、形状可预测性，以及改变视角所需的身体负担。',
       },
       {
-        en: 'Exploring a full VR game concept centered on perspective-based interaction.',
-        zh: '正在探索以视角交互为核心的完整 VR 游戏概念。',
+        en: 'Designed and built Old House, a six-room tabletop VR puzzle game that uses frozen geometry and the shadows it casts.',
+        zh: '设计并开发了桌面 VR 解谜游戏《旧屋》。六个房间的谜题都围绕冻结后的物体及其投影展开。',
       },
     ],
     tools: ['Unity', 'C#', 'Quest 3'],

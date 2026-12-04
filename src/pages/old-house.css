@@ -1,0 +1,29 @@
+.old-house-mechanics > figure {
+  align-self: center;
+  margin: 0;
+}
+.old-house-mechanics img,
+.old-house-stills img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.old-house-stills {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4rem 1.2rem;
+  margin-top: 1rem;
+}
+.old-house-stills figure { min-width: 0; margin: 0; }
+.old-house-stills figcaption strong {
+  display: block;
+  margin-bottom: .2em;
+  font-size: 1.12em;
+  color: var(--ink);
+}
+@container project-content (min-width: 540px) {
+  .old-house-stills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container project-content (min-width: 820px) {
+  .old-house-rooms .old-house-stills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

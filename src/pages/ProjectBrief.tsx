@@ -3,6 +3,7 @@ import { copy, projects } from '../data/content'
 import ProjectOpening from '../components/ProjectOpening'
 import { useSite } from '../lib/SiteContext'
 import ProjectProcess from '../components/ProjectProcess'
+import OldHouseGame from './OldHouseGame'
 
 export default function ProjectBrief() {
   const { language, t } = useSite()
@@ -56,6 +57,7 @@ export default function ProjectBrief() {
         </ul>
         {project.note && <p>{copy(project.note, language)}</p>}
       </section>
+      <OldHouseGame />
     </div>
   </article>
 }

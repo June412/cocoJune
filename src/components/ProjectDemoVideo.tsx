@@ -77,5 +77,5 @@ export default function ProjectDemoVideo({ id, title }: { id: ProjectId; title: 
   return <StitchedVideo key={demo.video} src={assetUrl(demo.video)} poster={assetUrl(demo.poster)}
     aspect={demo.aspect} border={previewBorder} title={`${title} — ${t('project demo', '项目演示')}`}
     captionTrack={vtt ? { src: 'data:text/vtt;charset=utf-8,' + encodeURIComponent(vtt), language, label: t('English', '中文') } : undefined}
-    muted={id !== 'between-sips'} />
+    muted={!demo.sound} />
 }
