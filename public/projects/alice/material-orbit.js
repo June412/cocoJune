@@ -236,6 +236,10 @@
     const name = label || material.label;
     const wrap = element('div', 'swatch-orbit');
     const picture = element('div', 'swatch-orbit-picture');
+    picture.tabIndex = 0;
+    picture.setAttribute('role', 'group');
+    picture.setAttribute('aria-label', name + tr('，360° 材质球', ', 360° material sphere'));
+    picture.setAttribute('aria-busy', 'true');
     const poster = element('img', 'swatch-orbit-poster');
     poster.src = material.image.src;
     poster.alt = name;
@@ -314,14 +318,16 @@
         ArrowLeft: [yaw - step, pitch], ArrowRight: [yaw + step, pitch],
         ArrowUp: [yaw, pitch + step], ArrowDown: [yaw, pitch - step], Home: [0, 0]
       };
-      if (!renderer || !targets[e.key]) return;
+      if (!targets[e.key] || e.ctrlKey || e.metaKey || e.altKey || picture.dataset.renderer === 'poster') return;
       e.preventDefault();
       move(...targets[e.key], true);
     });
     function showPoster() {
       if (canvas) canvas.remove();
       controls.hidden = true;
-      picture.removeAttribute('tabindex');
+      picture.tabIndex = -1;
+      picture.removeAttribute('aria-busy');
+      picture.setAttribute('aria-label', name);
       picture.removeAttribute('aria-describedby');
       picture.classList.remove('is-interactive');
       picture.dataset.renderer = 'poster';
@@ -345,9 +351,7 @@
         if (!dead && canvas === event.target) start(true);
       });
       picture.append(canvas);
-      picture.tabIndex = 0;
-      picture.setAttribute('role', 'group');
-      picture.setAttribute('aria-label', name + tr('，360° 材质球', ', 360° material sphere'));
+      picture.removeAttribute('aria-busy');
       picture.setAttribute('aria-describedby', hint.id);
       picture.classList.add('is-interactive');
       picture.dataset.renderer = renderer.name;

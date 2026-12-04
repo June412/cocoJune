@@ -1,7 +1,7 @@
 @import '/styles/site-chrome.css';
 @import '/styles/project-annotations.css';
 @import '/styles/project-results.css';
-@import '/styles/image-arrows.css?v=0340016643';
+@import '/styles/image-arrows.css';
 
 @font-face {
   font-family: 'Cardenio Modern';

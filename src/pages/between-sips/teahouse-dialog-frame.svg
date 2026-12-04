@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" fill="none">
+  <title>Teahouse dialogue frame</title>
+  <!-- The two contours follow the rim of Painted/Panel-v1, the Unity DialogueView sprite. -->
+  <defs>
+    <g id="corner" stroke-linejoin="round">
+      <path stroke="#637f77" stroke-width="5.5" d="M120 4H81c-11 0-15 5-19 15-9 22-20 32-44 39C8 61 4 67 4 80v40"/>
+      <path stroke="#82988b" stroke-width="3.5" d="M120 23h-8c-11 0-16 5-20 14-10 22-23 33-48 41-16 5-20 12-20 27v15"/>
+    </g>
+  </defs>
+  <path stroke="#637f77" stroke-width="5.5" d="M119 4h242M119 316h242M4 119v82m472-82v82"/>
+  <path stroke="#82988b" stroke-width="3.5" d="M119 23h242M119 297h242M24 119v82m432-82v82"/>
+  <use href="#corner"/>
+  <use href="#corner" transform="translate(480) scale(-1 1)"/>
+  <use href="#corner" transform="translate(0 320) scale(1 -1)"/>
+  <use href="#corner" transform="translate(480 320) scale(-1)"/>
+</svg>

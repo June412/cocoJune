@@ -78,27 +78,26 @@ export default function PlayerJourney() {
             </tr>
           </tbody>
         </table>
-        <section className="sips-journey-energy" aria-labelledby="energy-sources-heading"
-          style={{ borderImageSource: `url("${plateUrl('energy-hud')}")` }}>
-          <h4 id="energy-sources-heading">{t('Energy sources and uses', '能量来源与用途')}</h4>
-          <div className="sips-journey-energy-grid">
-            <figure className="sips-energy-token"><img src={plateUrl('energy-crate')} width="340" height="290" alt="" loading="lazy" /><figcaption>{t('Energy crate', '能量箱')}</figcaption></figure>
-            <div><h5>{t('Short-term dopamine', '短效多巴胺')}<small>{t('2 charges', '2 格')}</small></h5><dl>
-              <dt>{t('Source', '来源')}</dt><dd>{t('A fixed blue crate gives one charge.', '固定蓝箱补充一格。')}</dd>
-              <dt>{t('Use', '用途')}</dt><dd>{t('Spend it to slow nearby machines.', '消耗一格，让附近的机器减速。')}</dd>
-              <dt>{t('In Evan’s life', 'Evan 的日常')}</dt><dd>{t('The quick lift of watching one more clip.', '再看一条短视频时的短暂满足。')}</dd>
-            </dl></div>
-            <figure className="sips-hud"><img src={plateUrl('energy-hud')} width="721" height="452" alt={t('Four green climb units and two orange tea-pet charges.', '四格绿色爬坡能量和两格橙色茶宠充能。')} loading="lazy" /><figcaption>{t('In-game energy HUD', '实机能量面板')}</figcaption></figure>
-            <figure className="sips-energy-token"><img src={plateUrl('core-memory')} width="271" height="254" alt="" loading="lazy" /><figcaption>{t('Core memory', '核心记忆')}</figcaption></figure>
-            <div><h5>{t('Long-term dopamine', '长效多巴胺')}<small>{t('4 units', '4 格')}</small></h5><dl>
-              <dt>{t('Source', '来源')}</dt><dd>{t('A memory or unlocked rest point refills all four.', '记忆或已解锁的休息点补满四格。')}</dd>
-              <dt>{t('Use', '用途')}</dt><dd>{t('Spend energy as Evan climbs against the belt.', 'Evan 逆着传送带上坡时消耗能量。')}</dd>
-              <dt>{t('In Evan’s life', 'Evan 的日常')}</dt><dd>{t('The drawing he kept putting off until tomorrow.', '那张总想留到明天再画的小画。')}</dd>
-            </dl></div>
-          </div>
-        </section>
       </div>
     </div>
+    <section className="sips-journey-energy" aria-labelledby="energy-sources-heading">
+      <h4 id="energy-sources-heading">{t('Energy sources and uses', '能量来源与用途')}</h4>
+      <div className="sips-journey-energy-grid">
+        <figure className="sips-energy-token"><img src={plateUrl('energy-crate')} width="340" height="290" alt="" loading="lazy" /><figcaption>{t('Energy crate', '能量箱')}</figcaption></figure>
+        <div><h5>{t('Short-term dopamine', '短效多巴胺')}<small>{t('2 charges', '2 格')}</small></h5><dl>
+          <dt>{t('Source', '来源')}</dt><dd>{t('A fixed blue crate gives one charge.', '固定蓝箱补充一格。')}</dd>
+          <dt>{t('Use', '用途')}</dt><dd>{t('Spend it to slow nearby machines.', '消耗一格，让附近的机器减速。')}</dd>
+          <dt>{t('In Evan’s life', 'Evan 的日常')}</dt><dd>{t('The quick lift of watching one more clip.', '再看一条短视频时的短暂满足。')}</dd>
+        </dl></div>
+        <figure className="sips-hud"><img src={plateUrl('energy-hud')} width="721" height="452" alt={t('Four green climb units and two orange tea-pet charges.', '四格绿色爬坡能量和两格橙色茶宠充能。')} loading="lazy" /><figcaption>{t('In-game energy HUD', '实机能量面板')}</figcaption></figure>
+        <figure className="sips-energy-token"><img src={plateUrl('core-memory')} width="271" height="254" alt="" loading="lazy" /><figcaption>{t('Core memory', '核心记忆')}</figcaption></figure>
+        <div><h5>{t('Long-term dopamine', '长效多巴胺')}<small>{t('4 units', '4 格')}</small></h5><dl>
+          <dt>{t('Source', '来源')}</dt><dd>{t('A memory or unlocked rest point refills all four.', '记忆或已解锁的休息点补满四格。')}</dd>
+          <dt>{t('Use', '用途')}</dt><dd>{t('Spend energy as Evan climbs against the belt.', 'Evan 逆着传送带上坡时消耗能量。')}</dd>
+          <dt>{t('In Evan’s life', 'Evan 的日常')}</dt><dd>{t('The drawing he kept putting off until tomorrow.', '那张总想留到明天再画的小画。')}</dd>
+        </dl></div>
+      </div>
+    </section>
   </section>
 }
 
