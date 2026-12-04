@@ -43,7 +43,7 @@
   ]
   const categories = [
     ['/projects', 'All works', '全部项目'], ['/projects/category/games', 'Games & XR', '游戏与 XR'],
-    ['/projects/category/tools', 'Graphics & tools', '图形与工具'], ['/projects/category/research', 'Interaction', '交互设计'],
+    ['/projects/category/research', 'Interaction', '交互设计'], ['/projects/category/tools', 'Graphics & tools', '图形与工具'],
   ]
 
   function drawChrome(next) {

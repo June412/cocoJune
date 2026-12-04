@@ -17,8 +17,8 @@ export function formatProjectPeriod(period: string, language: Language) {
 export type WorkCategory = 'games' | 'tools' | 'research'
 export const workCategories: { id: WorkCategory; label: Localized }[] = [
   { id: 'games', label: { en: 'Games & XR', zh: '游戏与 XR' } },
-  { id: 'tools', label: { en: 'Graphics & tools', zh: '图形与工具' } },
   { id: 'research', label: { en: 'Interaction', zh: '交互设计' } },
+  { id: 'tools', label: { en: 'Graphics & tools', zh: '图形与工具' } },
 ]
 export type GalleryCategory = 'all' | 'character-design' | 'illustrations'
 export const galleryCategories: { id: GalleryCategory; label: Localized }[] = [

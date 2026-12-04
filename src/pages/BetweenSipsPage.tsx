@@ -46,7 +46,7 @@ function GameOverview() {
         [t('Clear tea', '清茶'), t('Enter the deep world and gain one shallow-world clue.', '进入深层世界，并获得一条浅层世界的线索。'), t('Bring back the clue and the guest can say why they wanted the day to last.', '带回线索后，客人终于说得出，为什么舍不得让这一天结束。')],
         [t('Spirit tea', '灵茶'), t('Enter the deep world.', '进入深层世界。'), t('Returning with all three memories gives the guest a plan to draw again.', '从深层带回三段记忆后，客人决定重新摊开那张画。')],
       ]} />
-    <section className="sips-study">
+    <section className="sips-study sips-teahouse-frame">
       <h4>{t('Game References', '游戏参考')}</h4>
       <div className="sips-reference-pictures">
         <figure><Plate name="reference-coffee" alt={t('A café conversation in Coffee Talk.', '《Coffee Talk》中的咖啡馆对话。')} />
@@ -88,7 +88,7 @@ function CulturalReference() {
       [t('Pouring', '出汤'), t('The share of poured tea that actually reaches a cup.', '倒出的茶汤中，实际进入杯内的比例。')],
       [t('Distribution', '分杯'), t('Both the balance and the quantity in the two cups count.', '同时看两杯是否均匀，以及每杯是否足量。')],
     ].map(([label, detail]) => <div key={label}><dt>{label} <b>25%</b></dt><dd>{detail}</dd></div>)}</dl>
-    <section className="sips-study sips-tea-outcomes">
+    <section className="sips-study sips-tea-outcomes sips-teahouse-frame">
       <div>
         <h4>{t('Clear tea & spirit tea thresholds', '清茶和灵茶的判定门槛')}</h4>
         <ul>

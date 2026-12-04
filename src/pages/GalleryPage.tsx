@@ -11,21 +11,14 @@ import { useSite } from '../lib/SiteContext'
 import { CloseIcon } from '../components/Icons'
 import { assetUrl } from '../data/projectVisuals'
 
-// The sequence follows the six panels on the last page of the printed portfolio.
-const spreadIds = ['illustration-front-04', 'illustration-middle-03', 'illustration-front-01', 'illustration-front-08', 'illustration-front-07', 'character-design-01']
-const spread = spreadIds.map(id => galleryItems.find(item => item.id === id)!)
-const remaining = allGalleryItems.filter(item => !spreadIds.includes(item.id))
-const galleryOrder = [...spread, ...remaining]
-
 export default function GalleryPage({ category }: { category: GalleryCategory }) {
   const { language, t } = useSite()
   const [selected, setSelected] = useState<GalleryItem | null>(null)
-  const items = category === 'all' ? remaining : galleryItems.filter((item) => item.category === category)
-  const sequence = category === 'all' ? galleryOrder : items
-  const selectedIndex = selected ? sequence.indexOf(selected) : -1
+  const items = category === 'all' ? allGalleryItems : galleryItems.filter((item) => item.category === category)
+  const selectedIndex = selected ? items.indexOf(selected) : -1
   const step = (direction: number) => {
-    if (selectedIndex >= 0 && sequence.length > 1) {
-      setSelected(sequence[(selectedIndex + direction + sequence.length) % sequence.length])
+    if (selectedIndex >= 0 && items.length > 1) {
+      setSelected(items[(selectedIndex + direction + items.length) % items.length])
     }
   }
   const categoryName = copy(galleryCategories.find((item) => item.id === category)!.label, language)
@@ -76,19 +69,6 @@ export default function GalleryPage({ category }: { category: GalleryCategory })
       <h1 className="visually-hidden">
         {t('Gallery', '画廊')} / {categoryName}
       </h1>
-      {category === 'all' && <>
-        <section className="gallery-selection" aria-labelledby="drawings">
-          <header><h2 id="drawings">{t('Drawings', '绘画')}</h2>
-            <a href="#/portfolio/28">{t('Portfolio · page 28', '作品集 · 第 28 页')}</a></header>
-          <div className="drawing-spread">
-            {spread.map(item => <button type="button" key={item.id} onClick={() => setSelected(item)} aria-haspopup="dialog"
-              aria-label={t('Enlarge', '放大') + ' · ' + copy(item.title, language)}>
-              <img src={assetUrl(item.src)} alt={copy(item.alt, language)} width={item.width} height={item.height} />
-            </button>)}
-          </div>
-        </section>
-        <h2 className="gallery-more">{t('More drawings', '更多画作')}</h2>
-      </>}
       {items.length ? (
         <div ref={gallery} className={`gallery-grid gallery-grid--${category}`}>{renderItems(items)}</div>
       ) : (
@@ -121,14 +101,14 @@ export default function GalleryPage({ category }: { category: GalleryCategory })
         </button>
         {selected && (
           <figure>
-            <div className={sequence.length > 1 ? "browse-frame browse-side-rails" : "browse-frame"}>
+            <div className={items.length > 1 ? "browse-frame browse-side-rails" : "browse-frame"}>
               <img className="browse-slide" src={assetUrl(selected.src)} alt={copy(selected.alt, language)} />
-              {sequence.length > 1 && <>
+              {items.length > 1 && <>
                 <button type="button" className="browse-arrow browse-prev" aria-label={t('Previous image', '上一张图片')} onClick={() => step(-1)} />
                 <button type="button" className="browse-arrow browse-next" aria-label={t('Next image', '下一张图片')} onClick={() => step(1)} />
               </>}
             </div>
-            <figcaption aria-live="polite" aria-atomic="true">{copy(selected.title, language)} · {selectedIndex + 1} / {sequence.length}</figcaption>
+            <figcaption aria-live="polite" aria-atomic="true">{copy(selected.title, language)} · {selectedIndex + 1} / {items.length}</figcaption>
           </figure>
         )}
       </dialog>

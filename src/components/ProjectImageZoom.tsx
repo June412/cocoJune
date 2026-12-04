@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState, type PropsWithChildren, type ReactElement } from 'react'
+import { createContext, useContext, useId, useRef, useState, type PropsWithChildren, type ReactElement } from 'react'
 import { useSite } from '../lib/SiteContext'
 import './project-image-zoom.css'
 
@@ -8,6 +8,7 @@ const ZoomContext = createContext<((gallery: ZoomGallery) => void) | null>(null)
 
 export function ProjectImageZoomProvider({ children }: PropsWithChildren) {
   const { t } = useSite()
+  const captionId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   const [gallery, setGallery] = useState<ZoomGallery | null>(null)
   const image = gallery?.images[gallery.index]
@@ -28,7 +29,7 @@ export function ProjectImageZoomProvider({ children }: PropsWithChildren) {
   const visual = image && ('src' in image ? <img src={image.src} alt={image.caption} /> : image.graphic)
   return <ZoomContext.Provider value={openImages}>
     {children}
-    <dialog className="project-lightbox" ref={dialog} aria-labelledby="project-enlarged-caption"
+    <dialog className="project-lightbox" ref={dialog} aria-labelledby={captionId}
       onClose={() => setGallery(null)}
       onKeyDown={event => {
         if (!isGroup || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
@@ -46,7 +47,7 @@ export function ProjectImageZoomProvider({ children }: PropsWithChildren) {
           <div className="browse-slide">{visual}</div>
           <button className="browse-arrow browse-next" type="button" onClick={() => move(1)} aria-label={t('Next image', '下一张图片')} />
         </div> : visual}
-        <figcaption id="project-enlarged-caption" aria-live="polite">
+        <figcaption id={captionId} aria-live="polite">
           {isGroup && <span>{gallery.index + 1} / {gallery.images.length} · </span>}{image.caption}
         </figcaption>
       </figure>}

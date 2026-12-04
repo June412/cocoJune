@@ -80,7 +80,7 @@ export default function PlayerJourney() {
         </table>
       </div>
     </div>
-    <section className="sips-journey-energy" aria-labelledby="energy-sources-heading">
+    <section className="sips-teahouse-frame sips-journey-energy" aria-labelledby="energy-sources-heading">
       <h4 id="energy-sources-heading">{t('Energy sources and uses', '能量来源与用途')}</h4>
       <div className="sips-journey-energy-grid">
         <figure className="sips-energy-token"><img src={plateUrl('energy-crate')} width="340" height="290" alt="" loading="lazy" /><figcaption>{t('Energy crate', '能量箱')}</figcaption></figure>

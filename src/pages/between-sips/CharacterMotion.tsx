@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ProjectZoomButton } from '../../components/ProjectImageZoom'
+import { ProjectImageZoomProvider, ProjectZoomButton } from '../../components/ProjectImageZoom'
 import { copy, type Localized } from '../../data/content'
 import { assetUrl } from '../../data/projectVisuals'
 import { useSite } from '../../lib/SiteContext'
@@ -122,6 +122,7 @@ function ActionStudy({ action }: { action: Action }) {
 
 export default function CharacterMotion() {
   const { t } = useSite()
+  const [showStudies, setShowStudies] = useState(false)
   return <>
     <h3>{t('Animation', '角色动画')}</h3>
     <div className="sips-featured-actions">{featured.map(action => <ActionStudy key={action.plate} action={action} />)}</div>
@@ -131,22 +132,31 @@ export default function CharacterMotion() {
       <li><b>{t('Secondary Motion', '跟随动作')}</b>{t('Evan’s hair tips and loose tuft lag behind a turn. A damped spring brings them back into place.', '转头时，发梢和翘起的一缕头发稍晚跟上，再由阻尼弹簧拉回原位。')}</li>
     </ul>
     <section className="sips-study">
-      <h4>{t('Actions & drawing studies', '动作与原画')} · {studies.length}</h4>
-      <div className="sips-action-library">{studies.map(action => <ActionStudy key={action.plate} action={action} />)}</div>
+      <h4><button type="button" className="sips-action-disclosure" aria-expanded={showStudies}
+        aria-controls="sips-other-animations" onClick={() => setShowStudies(open => !open)}>
+        {t('Other animations', '其他的动画')}
+      </button></h4>
+      <div id="sips-other-animations" hidden={!showStudies}>
+        {showStudies && <ProjectImageZoomProvider>
+          <div className="sips-action-library">{studies.map(action => <ActionStudy key={action.plate} action={action} />)}</div>
+        </ProjectImageZoomProvider>}
+      </div>
     </section>
-    <h3 data-project-icon="dialogue">{t('Guest Expressions', 'Evan 的表情')}</h3>
-    <div className="sips-guest-faces">
-      {faces.map(([key, en, zh]) => {
-        const label = t(en, zh)
-        const src = assetUrl('projects/between-sips/motion/expressions/' + key + '.webp')
-        const alt = t('Evan · ' + en, 'Evan · ' + zh)
-        return <figure key={key}>
-          <ProjectZoomButton src={src} caption={alt}>
-            <img src={src} width={419} height={500} alt={alt} loading="lazy" decoding="async" />
-          </ProjectZoomButton>
-          <figcaption>{label}</figcaption>
-        </figure>
-      })}
-    </div>
+    <section className="sips-teahouse-frame">
+      <h3 data-project-icon="dialogue">{t('Guest Expressions', 'Evan 的表情')}</h3>
+      <div className="sips-guest-faces">
+        {faces.map(([key, en, zh]) => {
+          const label = t(en, zh)
+          const src = assetUrl('projects/between-sips/motion/expressions/' + key + '.webp')
+          const alt = t('Evan · ' + en, 'Evan · ' + zh)
+          return <figure key={key}>
+            <ProjectZoomButton src={src} caption={alt}>
+              <img src={src} width={419} height={500} alt={alt} loading="lazy" decoding="async" />
+            </ProjectZoomButton>
+            <figcaption>{label}</figcaption>
+          </figure>
+        })}
+      </div>
+    </section>
   </>
 }
