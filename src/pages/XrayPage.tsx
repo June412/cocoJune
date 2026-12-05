@@ -2,11 +2,12 @@ import ProjectFacts from '../components/ProjectFacts'
 import ProjectBackLink from '../components/ProjectBackLink'
 import { useState, type KeyboardEvent } from 'react'
 import ProjectOpening from '../components/ProjectOpening'
+import ProjectResources, { ResourceLink } from '../components/ProjectResources'
 import { useSite } from '../lib/SiteContext'
 import { SphereResults } from './ProjectFindings'
 import { XrayAnatomyViewer, XrayVolumeViewer } from './xray/XrayViewers'
 import { XrayFilm, XrayShowcase } from './xray/XrayShowcase'
-import { XrayFindings, XrayProcess } from './xray/XrayStory'
+import { bodyPartsUrl, XrayFindings, XrayProcess } from './xray/XrayStory'
 import './xray/xray-page.css'
 
 const projectHref = '#/projects/x-ray'
@@ -62,6 +63,10 @@ export default function XrayPage() {
         )}</p>
         <ProjectFacts id="x-ray" />
       </ProjectOpening>
+      <ProjectResources>
+        <ResourceLink sketch="frame-volume" href={projectHref + '#xray-models'}>{t('Interactive models', '交互模型')}</ResourceLink>
+        <ResourceLink sketch="volume-slices" href={bodyPartsUrl} target="_blank" rel="noreferrer">{t('BodyParts3D dataset', 'BodyParts3D 数据集')}</ResourceLink>
+      </ProjectResources>
       <div className="report-transcript coursework-prose xray-prose">
         <section className="xray-contributions" aria-labelledby="xray-role">
           <h2 id="xray-role" data-thread-chapter>{t('My role', '我的职责')}</h2>

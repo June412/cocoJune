@@ -50,7 +50,6 @@ const chapters: Chapter[] = [
 ]
 const entries = chapters.flatMap(chapter => chapter.pages.map(page => ({ chapter, page })))
 export const pageCount = entries.length
-const portfolioPDF = assetUrl('portfolio/Portfolio.pdf')
 
 export function bookPageNumber(route: string) {
   if (route === '/portfolio') return 1
@@ -92,8 +91,8 @@ export default function PortfolioBook({ number }: { number: number }) {
   }
   return <article className="portfolio-book">
     <header className="book-heading">
-      <div><p>{t('Portfolio', '作品集')} · {t(chapter.en, chapter.zh)}</p><h1>{title}</h1></div>
-      <a href={portfolioPDF} download="Junyan-He-Portfolio.pdf">{t('Download PDF', '下载作品集 PDF')} <small>· 49 MiB</small></a>
+      <p>{t('Portfolio', '作品集')} · {t(chapter.en, chapter.zh)}</p>
+      <h1>{title}</h1>
     </header>
     <nav className="book-controls" aria-label={t('Portfolio pages', '作品集页码')}>
       <select aria-label={t('Jump to a portfolio page', '跳至作品集页面')} value={number} onChange={event => goToPage(Number(event.target.value))}>

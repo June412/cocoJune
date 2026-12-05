@@ -82,3 +82,64 @@
 [data-project-icon="wave-paw"]        { --project-icon-art: url("../illustrations/project-sketches/wave-paw.png"); }
 [data-project-icon="wood-mallet"]     { --project-icon-art: url("../illustrations/project-sketches/wood-mallet.png"); }
 [data-project-icon="woven-swatch"]    { --project-icon-art: url("../illustrations/project-sketches/woven-swatch.png"); }
+[data-project-icon="alice-game"]     { --project-icon-art: url("../illustrations/alice-line-v7.webp"); }
+[data-project-icon="textile-studio"] { --project-icon-art: url("../illustrations/textile-toolkit-line-v3.webp"); }
+[data-project-icon="game-demo"]      { --project-icon-art: url("../illustrations/home-games-line-v1.webp"); }
+
+/* Project-level resources share the same lettering and ink across both the
+   standalone case studies and the routed portfolio. */
+.thread-copy :is(#main, .graphics-report) .project-resources > h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 700 1.25rem/1.4 var(--portfolio-heading);
+}
+.project-resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-block-start: 12px;
+}
+.thread-copy :is(#main, .graphics-report) .project-resource-link {
+  --project-icon-size: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--link);
+  font: 700 var(--label-size, 22px)/1.5 var(--portfolio-heading);
+  text-decoration: none;
+}
+.thread-copy :is(#main, .graphics-report) .project-resource-link:lang(zh) {
+  font: 400 var(--label-size, 15px)/1.5 var(--portfolio-prose);
+}
+.project-resource-link > :is(svg, img) {
+  width: var(--project-icon-size);
+  height: var(--project-icon-size);
+  flex: none;
+  object-fit: contain;
+  color: var(--ink);
+}
+.project-resource-link > span {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .16em;
+}
+.thread-copy :is(#main, .graphics-report) .project-resource-link:is(:hover, :focus-visible) { color: var(--link-hover); }
+.project-opening > .project-resources, .project-resource-pair { grid-column: 1 / -1; }
+.project-resource-pair { display: grid; align-items: start; gap: 1rem; }
+.thread-copy #main .project-resource-pair > p { margin: 0; }
+@container project-content (min-width: 710px) {
+  .project-resource-pair {
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.12fr);
+    column-gap: clamp(24px, 3.6cqi, 40px);
+  }
+}
+@container project-content (max-width: 44rem) {
+  .thread-copy :is(#main, .graphics-report) .project-resource-link { --project-icon-size: 32px; }
+}
+@media (max-width: 700px) {
+  .project-resource-link:lang(en) { --label-size: 21px; }
+  .project-resource-link:lang(zh) { --label-size: 14px; }
+}

@@ -1,10 +1,9 @@
 #main-content:has(.portfolio-book) { width: min(1180px, calc(100% - 40px)); }
 .portfolio-book { color: var(--ink); font: 400 17px/1.5 var(--font-body); }
-.book-heading, .portfolio-book figcaption, .book-zoom header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.book-heading { flex-wrap: wrap; margin-bottom: 20px; }
+.portfolio-book figcaption, .book-zoom header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.book-heading { margin-bottom: 20px; }
 .book-heading p, .portfolio-book figcaption { font-size: 16px; }
 .book-heading h1 { margin: 4px 0; font: 700 clamp(30px, 5vw, 54px)/1.12 var(--portfolio-heading); }
-.book-heading a { font-weight: 600; }
 .book-controls { margin: 0 0 12px; padding-block: 8px; border-block: 1px solid var(--line); }
 .book-controls select, .book-zoom button { min-height: 42px; font: inherit; }
 .book-zoom button { padding: 5px 10px; color: var(--link); }

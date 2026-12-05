@@ -17,14 +17,14 @@
     let selected=pieces.findIndex(p=>p.key===initialKey);
     if(selected<0)selected=0;
 
-    function overview(lang, studioUrl) {
+    function overview(lang) {
         const en=lang==='en';
         const labels=pieces.map(piece=>{
             const name=piece.name[en?1:0];
             return `<li><a href="#prop-detail-${piece.key}"><img src="${root}${piece.model}.webp" width="100" height="70" loading="lazy" decoding="async" alt=""><span>${name}</span></a></li>`;
         }).join('');
         return `<div class="workshop-origins"><p>${en?'I made these five workshop props in my Unity textile tool.':'我用自己开发的 Unity 布艺工具制作了这五件工坊道具。'}</p>
-            <ul role="list">${labels}</ul><a class="studio-project-link" href="${studioUrl}">${en?'Explore Textile Studio':'查看 Textile Studio 项目'} <span aria-hidden="true">→</span></a></div>`;
+            <ul role="list">${labels}</ul></div>`;
     }
 
     function render(page,lang) {

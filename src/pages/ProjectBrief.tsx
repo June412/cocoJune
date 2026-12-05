@@ -2,6 +2,7 @@ import ProjectFacts from '../components/ProjectFacts'
 import ProjectBackLink from '../components/ProjectBackLink'
 import { copy, projects } from '../data/content'
 import ProjectOpening from '../components/ProjectOpening'
+import ProjectResources, { ResourceLink } from '../components/ProjectResources'
 import { useSite } from '../lib/SiteContext'
 import ProjectProcess from '../components/ProjectProcess'
 import { assetUrl } from '../data/projectVisuals'
@@ -16,8 +17,11 @@ export default function ProjectBrief({ previewGame }: { previewGame: boolean }) 
     <ProjectOpening id="overview" project={project.id} title={project.title}>
       <p>{copy(project.overview, language)}</p>
       <ProjectFacts id={project.id} />
-      {previewGame && <a className="text-link" href="#/projects/old-house">{t('Explore Old House', '走进《旧屋》')} →</a>}
     </ProjectOpening>
+    <ProjectResources>
+      <ResourceLink sketch="research-paper" href="#/projects/perspective-freeze#production">{t('Research plan', '研究计划')}</ResourceLink>
+      {previewGame && <ResourceLink sketch="game-demo" href="#/projects/old-house">{t('Explore Old House', '走进《旧屋》')}</ResourceLink>}
+    </ProjectResources>
     <div className="report-transcript coursework-prose">
       <section id="mechanics" data-thread-chapter className="study-section">
         <h2>{t('System', '交互系统')}</h2>

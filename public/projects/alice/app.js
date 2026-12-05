@@ -29,6 +29,16 @@ function overviewFacts(format, period, role, tools) {
     <div><dt>${t('我的职责','My role')}</dt><dd>${role}</dd></div>
     <div><dt>${t('工具','Tools')}</dt><dd>${tools}</dd></div></dl>`;
 }
+
+function projectResources(relatedPage, icon, label) {
+    return `<nav class="project-resources" aria-labelledby="project-resources-title">
+        <h3 id="project-resources-title">${t('项目资料','Project resources')}</h3>
+        <div class="project-resource-links">
+            <a class="project-resource-link" data-project-icon="${icon}" href="${href(relatedPage)}"><span>${label}</span></a>
+        </div>
+    </nav>`;
+}
+
 function section(id,zh,en,subzh,suben,body) {
     return `<section id="${id}" data-thread-chapter class="section chapter-start" aria-labelledby="${id}-title"><header class="section-head">
         <h2 class="chapter-name" id="${id}-title">${t(zh,en)}</h2></header>
@@ -165,10 +175,12 @@ function toolkit(){return `
 <header id="overview" data-thread-chapter data-thread-start class="project-opening">${openingMedia('textile','Textile Studio','textile-toolkit-line-v3')}<div class="hero-intro opening-copy"><h2 class="project-overview-title">${t('项目概览','Overview')}</h2>
 <p class="lead">${t('我想让道具制作者能直接在 Unity 模型上缝纫。这个工作台把贴布、绣线和包边留在各自的图层，成品可以导出给游戏使用。','I wanted prop artists to be able to sew directly on a Unity model. This workbench keeps felt, embroidery and binding on editable layers and exports the finished piece.')}</p>
 ${overviewFacts(t('布艺制作工具 · Unity','Textile authoring tool · Unity'),t('2026 年 3 月 — 2026 年 7 月','Mar 2026 — Jul 2026'),t('技术美术、工具设计与图形程序开发','Technical art, tool design and graphics programming'),'Unity URP · HLSL · ShaderLab · C#')}
+</div><div class="project-resource-pair">
 <p class="project-connection">${t(
-    `我从自己的手缝玩偶 Alice 开始设计这套工具。我想试试，能否在 Unity 中保留布面手作的质感。我负责工具流程、织物材质与几何，并把<a href="#bridge">五件成品</a>放进了<a href="${href('game')}">《Alice 修补工坊》</a>。`,
-    `I started with Alice, the doll I sewed by hand. Could a Unity prop keep the feel of handmade cloth? I designed the workbench, textile materials and geometry, then furnished <a href="${href('game')}">Alice, Mending Workshop</a> with <a href="#bridge">five finished pieces</a>.`
+    `我从自己的手缝玩偶 Alice 开始设计这套工具。我想试试，能否在 Unity 中保留布面手作的质感。我负责工具流程、织物材质与几何，并把<a href="#bridge">五件成品</a>放进了《Alice 修补工坊》。`,
+    `I started with Alice, the doll I sewed by hand. Could a Unity prop keep the feel of handmade cloth? I designed the workbench, textile materials and geometry, then furnished Alice, Mending Workshop with <a href="#bridge">five finished pieces</a>.`
 )}</p>
+${projectResources('game','alice-game',t('查看《Alice 修补工坊》','Explore the Alice game'))}
 </div>
 
 </header>
@@ -294,8 +306,10 @@ return `
 <header id="overview" data-thread-chapter data-thread-start class="project-opening">${openingMedia('alice','Alice, Mending Workshop','alice-line-v7')}<div class="hero-intro opening-copy"><h2 class="project-overview-title">${t('项目概览','Overview')}</h2><p class="lead">${t('这是一个从手缝玩偶 Alice 开始的修补游戏。玩家在同一张工作台上完成两份委托。','A repair game inspired by Alice, the doll I sewed by hand. Two commissions share one work mat.')}</p>
 ${overviewFacts(t('玩具修补游戏 · Unity','Toy repair game · Unity'),t('2026 年 6 月 — 2026 年 9 月','Jun 2026 — Sep 2026'),t('游戏开发、修补玩法设计与声音交互','Game development, repair mechanics and audio interaction'),'Unity · C# · Blender · HLSL')}
 ${para('我负责游戏开发，并设计了修补玩法与声音交互。两份委托都从同一个问题开始：修心爱的旧玩具时，哪些地方应该留下？','I developed the game and designed its repair mechanics and audio interactions. Both commissions start with one question: which details of a much-loved toy should a repair preserve?')}
-${window.AliceWorkshopProps.overview(lang,href('toolkit'))}
-</div><div class="overview-exhibits">
+${window.AliceWorkshopProps.overview(lang)}
+</div>
+${projectResources('toolkit','textile-studio',t('查看 Textile Studio','Explore Textile Studio'))}
+<div class="overview-exhibits">
 ${story.overview(`<div class="craft-origins">${photo('alicePhysical',t('手缝原作','Hand-sewn Alice'))}${photo('aliceCurrent',t('游戏模型','Game model'))}</div>`)}
 ${window.AliceDollOrbit.gallery(lang)}
 ${story.props()}</div></header>

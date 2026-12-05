@@ -1,12 +1,11 @@
 import { ResultFigure, ResultsSection, ResultsTable } from '../components/ProjectResults'
-import { holdLightPaper } from '../data/content'
 import { useSite } from '../lib/SiteContext'
 
 export function HoldLightResults() {
   const { t } = useSite()
   return <ResultsSection title={t('Climbing study results', '攀岩研究结果')} context={t(
-    'Twelve climbers (six blind, six with low vision) climbed three routes with on-demand human guidance and three with HoldLight. We balanced the order and provided safety support on every route.',
-    '12 位攀岩者（6 位盲人、6 位低视力者）分别在按需人工引导和 HoldLight 引导下各攀爬 3 条路线。两种条件的顺序经过平衡，全程提供安全保护。',
+    'Twelve climbers (six blind, six with low vision) each tried three routes with a human guide and three with HoldLight. The guide gave a route summary and offered cues on request or when a climber got stuck. We counterbalanced the order and kept human safety support in both conditions.',
+    '12 位攀岩者（6 位盲人、6 位低视力者）每人各爬了 3 条人工引导路线和 3 条 HoldLight 路线。人工引导时，向导先概述路线，等攀岩者提问或遇到困难再给提示。两种条件的先后顺序做了平衡，现场始终有人负责安全保护。',
   )}>
     <div className="result-spread">
       <div className="result-images result-phones">
@@ -30,10 +29,17 @@ export function HoldLightResults() {
             [t('Time (m:ss)', '用时（分∶秒）'), '4:15', '4:30'],
           ]} />
         <p className="result-note">{t(
-          'Climbers understood the route better (p = .005) and asked fewer route questions (p = .003). The time difference was inconclusive (p = .420).',
-          '路线理解得分提高（p = .005），路线信息求助减少（p = .003）。用时差异未达到统计显著（p = .420）。',
-        )} <a href={holdLightPaper.url} target="_blank" rel="noreferrer">{t('ASSETS ’26, Table 4', 'ASSETS ’26 论文表 4')} ↗</a></p>
+          'With HoldLight, climbers scored higher on route understanding (p = .005) and asked the guide fewer questions about the route (p = .003). The difference in climbing time was inconclusive (p = .420).',
+          '使用 HoldLight 时，攀岩者的路线理解得分更高（p = .005），向向导询问路线的次数更少（p = .003）。两种条件的用时差异未达到统计显著（p = .420）。',
+        )} <a href="https://arxiv.org/html/2610.13445v1#S6.T4" target="_blank" rel="noreferrer">{t('ASSETS ’26, Table 4', 'ASSETS ’26 论文表 4')} ↗</a></p>
       </div>
+    </div>
+    <div className="holdlight-study-limit">
+      <h3>{t('Where a guide was still needed', '什么时候仍然需要向导')}</h3>
+      <p>{t(
+        'Glare on the wall contributed to manual corrections in 7 of 36 initial scans. In three trials the tracker selected a hold on a neighbouring route, and the climber paused to ask a guide. These short indoor sessions also kept a person responsible for safety on every climb.',
+        '36 次初始扫描中，有 7 次需要人工修正，常见原因是岩点反光。在 3 次试爬中，系统认成了相邻路线的岩点，攀岩者暂停并请向导帮忙。这些短时室内实验每次都由现场人员负责安全保护。',
+      )}</p>
     </div>
   </ResultsSection>
 }

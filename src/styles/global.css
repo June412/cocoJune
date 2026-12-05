@@ -125,7 +125,6 @@ img { height: auto; }
 .report-transcript h3, .report-transcript h4 { font: 700 20px/1.4 var(--font-body); margin: 24px 0 8px; }
 .report-transcript h4 { font-size: 18px; }
 .report-transcript p { line-height: inherit; margin: 0 0 12px; }
-.report-transcript .report-handoff { margin-top: 24px; color: var(--muted); }
 .project-demo { position: relative; width: 90%; margin: 24px auto 0; }
 .project-demo[data-border='red'] { --stitch-color: #de4d3a; }
 .project-demo[data-border='blue'] { --stitch-color: #2086f9; }
@@ -281,7 +280,7 @@ img { height: auto; }
 .portfolio-icon { display: block; flex: none; aspect-ratio: 1; object-fit: contain; color: var(--ink); }
 .about-link-list .portfolio-icon { width: 76px; height: auto; }
 .text-link > .portfolio-icon { width: 25px; height: 25px; }
-.project-illustration img, .holdlight-resource .project-sketch { filter: var(--line-art-filter); }
+.project-illustration img { filter: var(--line-art-filter); }
 .not-found h1 { margin-block: 20px; }
 @media (hover: hover) and (pointer: fine) {
   a:hover { color: var(--link-hover); }
@@ -348,6 +347,19 @@ img { height: auto; }
   .graphics-report > .eyebrow { display: block; width: fit-content; margin-bottom: 9px; }
   .graphics-report .project-opening { margin: 0 0 24px; gap: clamp(10px, 2.5cqi, 26px); }
   .project-opening > *, .study-spread > * { min-width: 0; }
+  .thread-copy .brief-project .project-title-row { flex-wrap: wrap; }
+  .thread-copy .brief-project .project-title-row > h1 { white-space: nowrap; }
+  @container project-content (min-width: 710px) {
+    .thread-copy :is(#main, .graphics-report).brief-project .project-opening {
+      grid-template-areas: "title title" "intro film";
+    }
+  }
+  @container project-content (max-width: 25rem) {
+    .thread-copy :is(#main, .graphics-report).brief-project .project-title-row > h1 {
+      font-size: clamp(1.6rem, 10cqi, 2.375rem);
+    }
+    .thread-copy .brief-project .project-title-row img { width: clamp(2.25rem, 13cqi, 3.25rem); }
+  }
   .graphics-report .project-opening p {
     margin: 0 0 .75em; color: var(--prose-ink); font: 400 18px/1.6 var(--font-body);
   }

@@ -15,8 +15,9 @@ const imageSizes = {
   'calibration-phantom': [630, 469],
 } as const
 
+export const bodyPartsUrl = 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html'
+
 const links = {
-  bodyParts: 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html',
   zAnatomy: 'https://github.com/Z-Anatomy/Models-of-human-anatomy',
   humanAtlas: 'https://humanatlas.io/3d-reference-library',
   chest: 'https://www.ncbi.nlm.nih.gov/books/NBK558976/figure/article-37405.image.f1/',
@@ -189,7 +190,7 @@ export function XrayFindings() {
 
     <section aria-labelledby="xray-sources">
       <h2 id="xray-sources" data-thread-chapter>{t('References', '参考资料')}</h2>
-      <p>{t('Human geometry from BodyParts3D, © The Database Center for Life Science. I selected and simplified the meshes, voxelised them and assigned materials. The browser projection uses 8-bit quantisation. The raw Unity output uses 32-bit floating point.', '人体几何来自 BodyParts3D，© The Database Center for Life Science。我对网格进行了筛选、简化、体素化和材料赋值。网页投影采用 8 位量化，Unity 原始输出为 32 位浮点。')} <a href={links.bodyParts}>BodyParts3D</a> · <a href={links.license}>CC BY 4.0</a></p>
+      <p>{t('Human geometry from BodyParts3D, © The Database Center for Life Science. I selected and simplified the meshes, voxelised them and assigned materials. The browser projection uses 8-bit quantisation. The raw Unity output uses 32-bit floating point.', '人体几何来自 BodyParts3D，© The Database Center for Life Science。我对网格进行了筛选、简化、体素化和材料赋值。网页投影采用 8 位量化，Unity 原始输出为 32 位浮点。')} <a href={bodyPartsUrl}>BodyParts3D</a> · <a href={links.license}>CC BY 4.0</a></p>
       <ul className="xray-references">
         <li>{t('Anatomy libraries considered', '调研过的解剖图库')} · <a href={links.zAnatomy}>Z-Anatomy</a> · <a href={links.humanAtlas}>Human Reference Atlas</a></li>
         <li>{t('Radiograph references', '影像参考')} · <a href={links.chest}>{t('Chest films', '胸片')}</a> · <a href={links.wrist}>{t('Wrist anatomy', '腕部解剖片')}</a></li>

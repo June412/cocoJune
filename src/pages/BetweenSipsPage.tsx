@@ -1,6 +1,7 @@
 import ProjectFacts from '../components/ProjectFacts'
 import ProjectBackLink from '../components/ProjectBackLink'
 import ProjectOpening from '../components/ProjectOpening'
+import ProjectResources, { ResourceLink } from '../components/ProjectResources'
 import { StitchedVideo } from '../components/ProjectDemoVideo'
 import { GameplayFrames } from './between-sips/PlayerJourney'
 import { copy, projects } from '../data/content'
@@ -172,8 +173,10 @@ export default function BetweenSipsPage() {
         film={<GameplayFilm />}>
         <p>{copy(project.overview, language)}</p>
         <ProjectFacts id="between-sips" />
-        <a className="sips-slides" data-project-icon="poster-sheet" href={slides} target="_blank" rel="noreferrer">{t('Read the project slides (PDF)', '阅读项目演示稿（PDF）')}</a>
       </ProjectOpening>
+      <ProjectResources>
+        <ResourceLink sketch="poster-sheet" href={slides} target="_blank" rel="noreferrer">{t('Project slides (PDF)', '项目演示稿（PDF）')}</ResourceLink>
+      </ProjectResources>
       <div className="report-transcript sips-prose">
         <GameOverview />
         <CulturalReference />
@@ -184,7 +187,7 @@ export default function BetweenSipsPage() {
         <Mechanisms />
         <GameplayFrames />
         <nav className="sips-end-links" aria-label={t('Continue reading', '继续阅读')}>
-          <a href={slides} target="_blank" rel="noreferrer">{t('Project slides (PDF)', '项目演示稿（PDF）')}</a>
+          <ResourceLink sketch="poster-sheet" href={slides} target="_blank" rel="noreferrer">{t('Project slides (PDF)', '项目演示稿（PDF）')}</ResourceLink>
           <a href="#/projects/category/games">{t('Back to Games & XR', '返回游戏与 XR')}</a>
         </nav>
       </div>

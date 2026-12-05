@@ -1,38 +1,74 @@
-.holdlight-resource-block > h3 { margin: 0; font: 700 1.25rem/1.4 var(--portfolio-heading); }
-.holdlight-resources { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
-.holdlight-resource { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--label-size); }
-.holdlight-resource :is(img, svg) { width: 46px; height: 46px; flex: none; object-fit: contain; color: var(--ink); }
 .holdlight-page #holdlight-abstract > p { max-width: 96ch; }
-.holdlight-paper-figure { width: min(100%, 46rem); margin: 1rem 0 1.25rem; }
-.holdlight-paper-figure img { display: block; width: 100%; height: auto; }
-.holdlight-paper-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .91rem; line-height: 1.45; }
-.holdlight-route-steps { max-width: 72ch; margin: 0; padding-inline-start: 1.5em; }
-.holdlight-route-steps > li { margin-block: .4em; padding-inline-start: .2em; }
-.holdlight-route-steps > li::marker { color: var(--link); font-weight: bold; }
 .holdlight-role .holdlight-conference-photo { width: min(100%, 22rem); margin: 1rem 0 0; }
 .holdlight-conference-photo img { display: block; width: 100%; height: auto; }
-.holdlight-questions { display: grid; gap: .55em; max-width: 84ch; margin: 0; }
-.holdlight-questions > div { display: grid; grid-template-columns: 3.1em minmax(0, 1fr); column-gap: .65em; align-items: baseline; }
-.holdlight-questions dt { font-weight: 700; }
+.holdlight-questions { margin: 0; max-width: 82ch; }
+.holdlight-questions > div {
+  display: grid; grid-template-columns: 3.2em minmax(0, 1fr);
+  column-gap: .75em; align-items: baseline; padding-block: .45em;
+}
+.holdlight-questions > div + div { border-top: 1px dotted var(--line); }
+.holdlight-questions dt { color: var(--ink); font-weight: 700; }
 .holdlight-questions dd { margin: 0; }
-@container project-content (min-width: 54rem) {
-  :is(.holdlight-guidance, .holdlight-design) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: clamp(1.5rem, 3cqi, 2.5rem);
-    align-items: start;
+.holdlight-methods, .holdlight-design-pair { display: grid; gap: 1rem; align-items: start; }
+.holdlight-page :is(.holdlight-methods, .holdlight-design-pair) h3 { margin: .25em 0 .4em; }
+.holdlight-page :is(.holdlight-methods, .holdlight-design-pair) p { margin: 0 0 .65em; }
+.holdlight-on-wall { margin-top: clamp(20px, 4cqi, 44px); }
+.holdlight-on-wall blockquote {
+  width: fit-content; margin: .9em 0 0; padding: .4em .9em;
+  border-inline-start: 3px solid var(--link); background: #f1e2bc70;
+  font-size: 1.15em; font-style: italic; color: var(--ink);
+}
+.holdlight-preview {
+  width: 100%; min-width: 0; margin: 0; padding: clamp(12px, 2cqi, 20px);
+  box-sizing: border-box; border: 1px solid var(--line); border-radius: 4px 9px 5px 6px;
+  background: #fff9eaa8;
+}
+.holdlight-preview fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.holdlight-preview legend { font: 700 1.05rem/1.3 var(--portfolio-prose); padding: 0; }
+.holdlight-levels { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.holdlight-levels label { position: relative; display: inline-flex; cursor: pointer; }
+.holdlight-levels input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.holdlight-levels span {
+  display: inline-flex; min-height: 44px; padding: 0 3px; align-items: center;
+  color: var(--link); font: 600 1rem/1.25 var(--portfolio-prose);
+}
+.holdlight-levels input:checked + span {
+  color: var(--ink); text-decoration: underline 3px var(--link); text-underline-offset: 6px;
+}
+.holdlight-levels label:hover span { text-decoration: underline; text-underline-offset: 6px; }
+.holdlight-levels input:focus-visible + span { outline: 2px solid var(--link); outline-offset: 1px; }
+.holdlight-route-map {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 14.5rem;
+  margin-block: .35rem .65rem; border-radius: 3px; background-color: #f4ead360;
+  background-image: radial-gradient(#8e765433 .8px, transparent 1px); background-size: 20px 20px;
+}
+.holdlight-route-map .wall-context { fill: #d8cbb0; stroke: #a39073; stroke-width: .7; }
+.holdlight-route-map .wall-route { fill: none; stroke: var(--link); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.holdlight-route-map .wall-grip { fill: #37879a; stroke: #234c55; stroke-width: 1; }
+.holdlight-route-map .wall-lip { fill: none; stroke: #a9d5d5; stroke-width: .8; stroke-linecap: round; }
+.holdlight-route-map .wall-bolt { fill: #25444b; }
+.holdlight-route-map .wall-labels, .holdlight-route-map .wall-clock text {
+  fill: var(--ink); font: 700 10px var(--portfolio-prose);
+}
+.holdlight-route-map .wall-foot { font-size: 6px; }
+.holdlight-route-map .wall-foot .wall-grip { fill: #d6ad53; stroke: #795a32; }
+.holdlight-route-map .wall-leader { fill: none; stroke: var(--ink); stroke-width: .6; }
+.holdlight-route-map .wall-clock :is(circle, path) { fill: none; stroke: var(--ink); stroke-width: .8; }
+.holdlight-route-map .wall-clock text { font-size: 7px; }
+.holdlight-page .holdlight-preview figcaption { margin: 0; text-align: start; }
+.holdlight-page .holdlight-preview figcaption p { color: var(--ink); font-size: 1rem; }
+.holdlight-page .holdlight-preview figcaption a { font-size: .86rem; }
+.holdlight-page .holdlight-study-limit { margin-block-start: 1.4em; max-width: 82ch; }
+.holdlight-study-limit h3 { margin-bottom: .3em; }
+.holdlight-study-limit p { margin-top: 0; }
+@container project-content (min-width: 43rem) {
+  .holdlight-methods, .holdlight-design-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 3.5cqi, 3rem);
   }
-  :is(.holdlight-guidance, .holdlight-design) > h2 { grid-column: 1 / -1; }
-  :is(.holdlight-guidance, .holdlight-design) .holdlight-paper-figure, .holdlight-design > ul { margin-block: .4em 0; }
   .holdlight-role {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 32%);
-    gap: 0 clamp(1.5rem, 3cqi, 2.5rem);
-    align-items: start;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 32%);
+    gap: 0 clamp(1.5rem, 3cqi, 2.5rem); align-items: start;
   }
   .holdlight-role > h2 { grid-column: 1 / -1; }
   .holdlight-role > ul, .holdlight-role .holdlight-conference-photo { margin-block: 0; }
-}
-@container project-content (max-width: 44rem) {
-  .holdlight-resource :is(img, svg) { width: 32px; height: 32px; }
 }

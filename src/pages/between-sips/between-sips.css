@@ -15,7 +15,6 @@
 .sips-page .project-zoom-button img { width: 100%; height: auto; }
 .sips-score dt { font-weight: 700; }
 .sips-score dd { margin: 0; }
-.sips-slides { display: inline-block; font: 600 1rem/1.5 var(--portfolio-prose); }
 .sips-page .sips-film { margin: 0; }
 .sips-film .alice-video-cues { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1rem; margin-top: 1.05rem; }
 .sips-film .alice-video-cues button { padding: .3rem 0; color: var(--link); font: 600 .97rem/1.25 var(--portfolio-prose); text-align: start; }
@@ -138,7 +137,7 @@
 .sips-clock-grid i { position: absolute; inset-block: 18%; background: #337884; }
 .sips-clock-track:last-child .sips-clock-grid i { background: #a46825; }
 .sips-prose .sips-result { margin: .65rem 0 0; }
-.sips-end-links { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; }
+.sips-end-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.5rem; }
 
 @container project-content (max-width: 46rem) {
   .sips-scenes, .sips-inline-flow, .sips-score { grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-flow: row; }

@@ -37,7 +37,7 @@
 
     function download(lang) {
         const en = lang === 'en';
-        return `<div class="admission-game-download"><a href="${gameBuild}" download>${en ? 'Download the Mac demo' : '下载 Mac 试玩版'} <span aria-hidden="true">↓</span></a><span>${en ? '456 MiB · macOS 12+ · Intel / Apple silicon · 5 Nov 2026, unnotarized build' : '456 MiB · macOS 12 或更高版本 · Intel / Apple 芯片 · 2026 年 11 月 5 日构建，未经 Apple 公证'}</span></div>`;
+        return `<div class="admission-game-download"><a class="project-resource-link" data-project-icon="game-demo" href="${gameBuild}" download><span>${en ? 'Download the Mac demo' : '下载 Mac 试玩版'}</span></a><span>${en ? '456 MiB · macOS 12+ · Intel / Apple silicon · 5 Nov 2026, unnotarized build' : '456 MiB · macOS 12 或更高版本 · Intel / Apple 芯片 · 2026 年 11 月 5 日构建，未经 Apple 公证'}</span></div>`;
     }
 
     function addCaptions(video, lang, start = 0, end = Infinity) {

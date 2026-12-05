@@ -5,6 +5,7 @@ import { copy } from '../data/content'
 import PortfolioIcon from '../components/PortfolioIcon'
 import { projectVisuals } from '../data/projectVisuals'
 import ProjectOpening from '../components/ProjectOpening'
+import ProjectResources, { ResourceLink } from '../components/ProjectResources'
 import { useSite } from '../lib/SiteContext'
 import GreetingCardReport from './reports/GreetingCardReport'
 import CyberTravelReport from './reports/CyberTravelReport'
@@ -21,10 +22,11 @@ export default function GraphicsReportPage({ id, title }: { id: ReportId; title:
       <p>{copy(introduction, language)}</p>
       <ProjectFacts id={id} />
       <p>{copy(designNotes, language)}</p>
-      {visual.link && <a className="text-link" href={visual.link.href} target="_blank" rel="noreferrer"><PortfolioIcon id="github" /> GitHub ↗</a>}
     </ProjectOpening>
+    {visual.link && <ProjectResources>
+      <ResourceLink icon={<PortfolioIcon id="github" />} href={visual.link.href} target="_blank" rel="noreferrer">GitHub</ResourceLink>
+    </ProjectResources>}
     <div className="report-transcript coursework-prose">
-      <p className="report-handoff">{t('Below is my original project report, with the figures from the submission.', '以下是我的项目报告，配图沿用提交时的版本。')}</p>
       <div className="report-body" lang={language === 'zh' ? 'zh-CN' : 'en'}>{isCard ? <GreetingCardReport /> : <CyberTravelReport />}</div>
       {isCard ? <GreetingCardResults /> : <CyberTravelResults />}
     </div>
