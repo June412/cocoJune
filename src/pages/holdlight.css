@@ -11,15 +11,19 @@
 .holdlight-route-steps > li::marker { color: var(--link); font-weight: bold; }
 .holdlight-role .holdlight-conference-photo { width: min(100%, 22rem); margin: 1rem 0 0; }
 .holdlight-conference-photo img { display: block; width: 100%; height: auto; }
+.holdlight-questions { display: grid; gap: .55em; max-width: 84ch; margin: 0; }
+.holdlight-questions > div { display: grid; grid-template-columns: 3.1em minmax(0, 1fr); column-gap: .65em; align-items: baseline; }
+.holdlight-questions dt { font-weight: 700; }
+.holdlight-questions dd { margin: 0; }
 @container project-content (min-width: 54rem) {
-  .holdlight-guidance {
+  :is(.holdlight-guidance, .holdlight-design) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: clamp(1.5rem, 3cqi, 2.5rem);
     align-items: start;
   }
-  .holdlight-guidance > h2 { grid-column: 1 / -1; }
-  .holdlight-guidance .holdlight-paper-figure { margin-block: .4em 0; }
+  :is(.holdlight-guidance, .holdlight-design) > h2 { grid-column: 1 / -1; }
+  :is(.holdlight-guidance, .holdlight-design) .holdlight-paper-figure, .holdlight-design > ul { margin-block: .4em 0; }
   .holdlight-role {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 32%);

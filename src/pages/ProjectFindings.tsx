@@ -24,7 +24,9 @@ export function HoldLightResults() {
           columns={[t('Measure', '指标'), t('Guide', '人工'), 'HoldLight']}
           rows={[
             [t('Route score (0–4)', '路线理解（0–4 分）'), '2.0', '3.5'],
+            [t('Breakdowns while locating the next hold', '寻找下一岩点时受阻（次）'), '4.0', '2.0'],
             [t('Requests for route help', '路线信息求助次数'), '3.5', '1.0'],
+            [t('Perceived autonomy (1–5)', '自主感自评（1–5 分）'), '3.0', '5.0'],
             [t('Time (m:ss)', '用时（分∶秒）'), '4:15', '4:30'],
           ]} />
         <p className="result-note">{t(
