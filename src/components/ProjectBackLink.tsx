@@ -3,7 +3,8 @@ import { useSite } from '../lib/SiteContext'
 
 export default function ProjectBackLink({ category }: { category: WorkCategory }) {
   const { entryHash, language, t } = useSite()
-  const href = entryHash?.startsWith('#/') ? entryHash : '#/projects/category/' + category
+  const href = entryHash?.startsWith('#/') && !/^#\/portfolio(?:[\/#?]|$)/.test(entryHash)
+    ? entryHash : '#/projects/category/' + category
   const path = href.slice(1).split('#', 1)[0]
   const group = workCategories.find(item => path === '/projects/category/' + item.id)
   const project = projectIndex.find(item => path === '/projects/' + item.id)

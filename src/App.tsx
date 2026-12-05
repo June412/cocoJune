@@ -10,7 +10,6 @@ import GalleryPage from './pages/GalleryPage'
 import GraphicsReportPage from './pages/GraphicsReportPage'
 import HoldLightPage from './pages/HoldLightPage'
 import XrayPage from './pages/XrayPage'
-import PortfolioBook, { bookPageNumber } from './pages/PortfolioBook'
 import { portfolioDocumentUrl } from './data/projectRoutes'
 import { isReportId } from './data/graphicsReports'
 import { SiteContext } from './lib/SiteContext'
@@ -103,7 +102,6 @@ export default function App() {
   const detailProject = projectIndex.find(item => route === `/projects/${item.id}`)
   const oldHouse = route === '/projects/old-house'
   const galleryCategory = galleryCategories.find((item) => route === `/gallery/${item.id}`)
-  const bookPage = bookPageNumber(route)
   const pageNames: Record<string, string> = {
     '/': 'Junyan He',
     '/projects': language === 'en' ? 'Works' : '项目',
@@ -115,7 +113,6 @@ export default function App() {
     detailProject?.title ??
     (workCategory ? copy(workCategory.label, language) : undefined) ??
     (galleryCategory ? copy(galleryCategory.label, language) : undefined) ??
-    (bookPage ? (language === 'en' ? 'Portfolio' : '作品集') + ' · ' + bookPage : undefined) ??
     pageNames[route] ??
     (language === 'en' ? 'Page not found' : '页面不存在')
   useEffect(() => {
@@ -123,16 +120,13 @@ export default function App() {
   }, [pageTitle])
   useLayoutEffect(() => {
     if (previousRoute.current === route) return
-    const turningPage = bookPageNumber(previousRoute.current) && bookPageNumber(route)
     previousRoute.current = route
-    if (turningPage) return
     window.scrollTo({ top: 0, behavior: 'instant' })
     document.getElementById('main-content')?.focus({ preventScroll: true })
   }, [route])
   if (portfolioUrl) return <a href={portfolioUrl}>{detailProject?.title ?? (route.startsWith('/projects/tinyroomies/') ? 'TinyRoomies' : 'Alice · Mending Workshop')}</a>
   let page
   if (route === '/') page = <HomePage />
-  else if (bookPage) page = <PortfolioBook number={bookPage} />
   else if (detailProject?.id === 'holdlight') page = <HoldLightPage />
   else if (detailProject?.id === 'x-ray') page = <XrayPage />
   else if (detailProject?.id === 'between-sips') page = <BetweenSipsPage />

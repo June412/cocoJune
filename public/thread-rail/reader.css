@@ -66,11 +66,3 @@
 @media print { .thread-host { display: none; } .thread-layout, .thread-copy { display: block; width: 100%; } }
 .thread-nav a.thread-with-subtitle { display: block; }
 .thread-nav a.thread-with-subtitle small { display: block; font: inherit; font-size: .82em; line-height: 1.1; margin-top: .12em; }
-@media screen {
-  .thread-print-link { position: fixed; bottom: 5px; z-index: 4; display: inline-flex; align-items: center; min-height: 32px; color: var(--link, #007697); font: 500 15px/1.25 var(--portfolio-prose, serif); }
-}
-@media screen and (max-width:720px) {
-  .thread-host:has(.thread-print-link) { display: flex; align-items: stretch; background: var(--paper, #fff8e8); border-block: 1px solid #b0997560; }
-  .thread-host:has(.thread-print-link) .thread-picker { min-width: 0; flex: 1; border-block: 0; }
-  .thread-print-link { position: static; flex: none; padding-inline: 8px; }
-}

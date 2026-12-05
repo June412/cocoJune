@@ -35,12 +35,6 @@
     'reality-link-cyber-travel': '06'
   };
   const clamp = (value, lo, hi) => Math.min(hi, Math.max(lo, value));
-  const printedPages = {
-    'between-sips': {overview:1,'game-overview':2,mechanics:3,production:4,'tea-preparation':4,'shallow-world':5,'deep-world':6,'player-journey':7,'factory-mechanisms':8,demo:9},
-    'textile-toolkit': {overview:10,workflow:11,cushion:12,cases:13,works:14,trial:14,bridge:15,results:15,'project-results':15},
-    alice: {overview:15,arrival:16,play:16,doll:17,mechanics:18,accessibility:18,demo:18,'project-results':18},
-    tinyroomies: {overview:19,'game-design':20,research:20,workshop:21,assembly:21,'drawing-design':22,household:22,space:23,residents:24,'shared-life':25,iteration:25,accessibility:26,results:27,'quest-demo':27,'project-results':26}
-  };
 
   function mount(host, article, language, route = '') {
     const entries = [...article.querySelectorAll('[data-thread-chapter][id]')].map(node => {
@@ -99,14 +93,6 @@
     picker.addEventListener('change', () => links[picker.selectedIndex].click());
     pickerLabel.append(picker);
     host.replaceChildren(nav, pickerLabel);
-    const pageNumbers = printedPages[host.dataset.project];
-    const printLink = pageNumbers ? document.createElement('a') : null;
-    const inCheckout = location.protocol === 'file:' || base.pathname.includes('/public/thread-rail/');
-    const bookRoot = new URL(inCheckout ? '../../Junyan-He.html' : '../', base);
-    if (printLink) {
-      printLink.className = 'thread-print-link';
-      host.append(printLink);
-    }
     let active = -1, frame = 0, measureNeeded = true, stops = [], positions = [], end = 0;
     let destination, lastAim = 0, settleTimer = 0, selectedChapter = 0;
     function release() {
@@ -144,12 +130,11 @@
       const edge = Math.min(box.left, clamp((innerWidth - 1200) * .045, 4, 38));
       nav.style.left = edge + 'px';
       nav.style.width = Math.min(box.right - edge, Math.max(box.width, innerWidth > 960 ? 195 : box.width)) + 'px';
-      if (printLink) printLink.style.left = (edge + 8) + 'px';
       // Allow a blank chapter interval at the head, and a loose end beyond the last name.
       const total = entries.length;
       const rowHeight = links.reduce((sum, link) => sum + link.offsetHeight, 0);
       const preferred = availableHeight * (.59 + .20 * clamp((total - 3) / 10, 0, 1));
-      const height = Math.min(availableHeight - (printLink ? 42 : 4), Math.max(preferred, rowHeight + (total + 1) * 4 + 15));
+      const height = Math.min(availableHeight - 4, Math.max(preferred, rowHeight + (total + 1) * 4 + 15));
       const tail = Math.min(36, height * .045);
       const interval = (height - tail) / (total + .5);
       const lead = clamp(interval, 14, Math.max(14, height - tail - rowHeight - (total - 1) * 2));
@@ -185,15 +170,6 @@
         if (active >= 0) links[active].removeAttribute('aria-current');
         links[i].setAttribute('aria-current', 'location');
         picker.selectedIndex = i;
-        if (printLink) {
-          const page = pageNumbers[entries[i].id] || pageNumbers.overview;
-          const next = new URL(bookRoot);
-          next.searchParams.set('lang', language);
-          next.hash = '/portfolio/' + page;
-          printLink.href = next.href;
-          printLink.textContent = zh ? '原页 ' + page : 'Plate ' + page;
-          printLink.setAttribute('aria-label', (zh ? '翻阅作品集第 ' : 'Open portfolio page ') + page + (zh ? ' 页' : ''));
-        }
         active = i;
         if (list.scrollHeight > list.clientHeight) {
           const rect = links[i].getBoundingClientRect();
@@ -284,7 +260,6 @@
       reveal.disconnect();
       nav.remove();
       pickerLabel.remove();
-      printLink?.remove();
     };
   }
   window.ProjectThread = { mount };
