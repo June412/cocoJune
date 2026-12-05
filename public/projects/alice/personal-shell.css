@@ -20,7 +20,7 @@
 @media (max-width: 700px) { :host(:lang(zh-CN)) { --small-size: 12px; } }
 @media print { :host { display: none; } }
 
-/* Use the same two navigation rows and header spacing as the React detail pages. */
+/* Match the space below the personal site's main navigation. */
 @media screen {
   :is(body.personal-alice, body.personal-roomies) {
     --case-reading: 720px;

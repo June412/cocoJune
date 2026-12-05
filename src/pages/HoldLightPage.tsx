@@ -48,7 +48,7 @@ export default function HoldLightPage() {
   )
   return (
     <article className="graphics-report holdlight-page">
-      <ProjectBackLink category="research" />
+      <ProjectBackLink />
       <ProjectOpening id="holdlight-demo" project="holdlight" title="HoldLight">
         <p>{t(
           'HoldLight began as a group project in my third-year Human-Centric Computing course at XJTLU. Working with Dr Yue Li, we designed a mobile system that lets blind and low-vision climbers preview a route by ear and hear short directions to the next hold.',

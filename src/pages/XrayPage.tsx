@@ -55,7 +55,7 @@ export default function XrayPage() {
   const { t } = useSite()
   return (
     <article className="graphics-report xray-page">
-      <ProjectBackLink category="tools" />
+      <ProjectBackLink />
       <ProjectOpening id="xray-overview" project="x-ray" title="Volumetric X-ray" film={<XrayFilm />}>
         <p className="xray-intro">{t(
           'A Unity renderer turns CT slices or an anatomical mesh into an X-ray projection. Rotate the body to see the ribs overlap, or change the exposure to compare the grain.',
@@ -86,7 +86,7 @@ export default function XrayPage() {
             onClick={() => { if (window.location.hash === projectHref + '#xray-overview') focusChapter('xray-overview') }}>
             {t('Back to project overview', '返回项目开头')}
           </a>
-          <a href="#/projects/category/tools">{t('All graphics & tools', '查看图形与工具项目')}</a>
+          <a href="#/projects">{t('Back to all works', '返回全部项目')}</a>
         </nav>
       </div>
     </article>

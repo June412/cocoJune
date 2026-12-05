@@ -13,7 +13,7 @@ export default function ProjectBrief({ previewGame }: { previewGame: boolean }) 
   const prototypeStill = <img src={assetUrl('projects/perspective-freeze/old-house/reel-poster.webp')} width="1920" height="1080" loading="lazy"
     alt={t('Old House · a photograph forms a bridge beside the puppet', '《旧屋》中，一张相纸在木偶身旁展开成桥')} />
   return <article className="graphics-report brief-project">
-    <ProjectBackLink category={project.category} />
+    <ProjectBackLink />
     <ProjectOpening id="overview" project={project.id} title={project.title}>
       <p>{copy(project.overview, language)}</p>
       <ProjectFacts id={project.id} />

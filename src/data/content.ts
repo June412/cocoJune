@@ -1,5 +1,3 @@
-import { galleryItems } from './drawingGallery'
-
 export type Language = 'en' | 'zh'
 export type Localized = { en: string; zh: string }
 export const copy = (value: Localized, language: Language) => value[language]
@@ -19,12 +17,6 @@ export const workCategories: { id: WorkCategory; label: Localized }[] = [
   { id: 'games', label: { en: 'Games & XR', zh: '游戏与 XR' } },
   { id: 'research', label: { en: 'Interaction', zh: '交互设计' } },
   { id: 'tools', label: { en: 'Graphics & tools', zh: '图形与工具' } },
-]
-export type GalleryCategory = 'all' | 'character-design' | 'illustrations'
-export const galleryCategories: { id: GalleryCategory; label: Localized }[] = [
-  { id: 'all', label: { en: 'All', zh: '全部' } },
-  { id: 'character-design', label: { en: 'Character design', zh: '角色设计' } },
-  { id: 'illustrations', label: { en: 'Illustrations', zh: '插画' } },
 ]
 
 export type ProjectId =
@@ -434,10 +426,9 @@ export type GalleryItem = {
   height: number
   title: Localized
   alt: Localized
-  category: GalleryCategory
-  layout: 'compact' | 'regular' | 'large' | 'featured'
+  category: 'character-design' | 'illustrations'
+  layout: 'compact' | 'regular' | 'large' | 'featured' | 'wide'
 }
-export { galleryItems }
 export const email = 'Junyan.He23@student.xjtlu.edu.cn'
 export const github = 'https://github.com/June412'
 export const cvUrl = `${import.meta.env.BASE_URL}Junyan_He_CV.pdf?v=eb4df08524`

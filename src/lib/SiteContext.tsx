@@ -4,8 +4,7 @@ import type { Language } from '../data/content'
 export const SiteContext = createContext<{
   language: Language
   setLanguage: (value: Language) => void
-  entryHash: string | null
-}>({ language: 'en', setLanguage: () => {}, entryHash: null })
+}>({ language: 'en', setLanguage: () => {} })
 
 export function useSite() {
   const context = useContext(SiteContext)

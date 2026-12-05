@@ -13,7 +13,7 @@ import XrayPage from './pages/XrayPage'
 import { portfolioDocumentUrl } from './data/projectRoutes'
 import { isReportId } from './data/graphicsReports'
 import { SiteContext } from './lib/SiteContext'
-import { copy, galleryCategories, projectIndex, workCategories, type Language } from './data/content'
+import { projectIndex, type Language } from './data/content'
 
 const [loadOldHouseDraft] = import.meta.env.DEV || import.meta.env.MODE === 'local-preview'
   ? Object.values(import.meta.glob<{ default: ComponentType }>('../local-drafts/old-house/OldHouseGame.tsx'))
@@ -23,9 +23,15 @@ const previewOldHouse = OldHouseGame !== null
 const prototypeSection = '/projects/perspective-freeze#old-house'
 const redirects = new Map([
   ['/about', '/'],
-  ['/gallery/drawings', '/gallery/illustrations'],
-  ['/gallery/photographs', '/gallery/illustrations'],
-  ['/gallery/on-paper', '/gallery/illustrations'],
+  ['/projects/category/games', '/projects'],
+  ['/projects/category/research', '/projects'],
+  ['/projects/category/tools', '/projects'],
+  ['/gallery/all', '/gallery'],
+  ['/gallery/character-design', '/gallery'],
+  ['/gallery/illustrations', '/gallery'],
+  ['/gallery/drawings', '/gallery'],
+  ['/gallery/photographs', '/gallery'],
+  ['/gallery/on-paper', '/gallery'],
   ['/projects/perspective-freeze#old-house-design', previewOldHouse ? '/projects/old-house#mechanics' : prototypeSection],
   ['/projects/perspective-freeze#old-house-demo', previewOldHouse ? '/projects/old-house#rooms' : prototypeSection],
 ])
@@ -47,7 +53,6 @@ function initialLanguage(): Language {
 
 export default function App() {
   const [route, setRoute] = useState(getRoute)
-  const [entryHash, setEntryHash] = useState<string | null>(() => history.state?.entryHash ?? null)
   const [language, setLanguage] = useState<Language>(initialLanguage)
   const previousRoute = useRef(route)
   const portfolioUrl = portfolioDocumentUrl(route, language)
@@ -55,23 +60,11 @@ export default function App() {
     if (portfolioUrl) window.location.replace(portfolioUrl)
   }, [portfolioUrl])
   useEffect(() => {
-    let lastPath = getRoute()
-    let source: string | null = history.state?.entryHash ?? null
-    const onHashChange = (event?: HashChangeEvent) => {
+    const onHashChange = () => {
       const redirect = currentRedirect()
       // Fragment navigation lets the chapter rail follow the new address too.
       if (redirect) window.location.replace(`#${redirect}`)
-      const path = getRoute()
-      if (history.state && 'entryHash' in history.state) {
-        source = history.state.entryHash
-      } else {
-        // Chapter links keep the original page of entry. Browser Back restores it.
-        if (event && path !== lastPath) source = new URL(event.oldURL).hash || '#/'
-        try { history.replaceState({ ...history.state, entryHash: source }, '') } catch { /* Also works in memory for restricted file readers. */ }
-      }
-      lastPath = path
-      setEntryHash(source)
-      setRoute(path)
+      setRoute(getRoute())
     }
     onHashChange()
     window.addEventListener('hashchange', onHashChange)
@@ -98,10 +91,8 @@ export default function App() {
       /* Browsing works when storage is unavailable. */
     }
   }, [language])
-  const workCategory = workCategories.find((item) => route === `/projects/category/${item.id}`)
   const detailProject = projectIndex.find(item => route === `/projects/${item.id}`)
   const oldHouse = route === '/projects/old-house'
-  const galleryCategory = galleryCategories.find((item) => route === `/gallery/${item.id}`)
   const pageNames: Record<string, string> = {
     '/': 'Junyan He',
     '/projects': language === 'en' ? 'Works' : '项目',
@@ -111,8 +102,6 @@ export default function App() {
   }
   const pageTitle =
     detailProject?.title ??
-    (workCategory ? copy(workCategory.label, language) : undefined) ??
-    (galleryCategory ? copy(galleryCategory.label, language) : undefined) ??
     pageNames[route] ??
     (language === 'en' ? 'Page not found' : '页面不存在')
   useEffect(() => {
@@ -134,16 +123,9 @@ export default function App() {
   else if (oldHouse && OldHouseGame) page = <Suspense fallback={<p className="wrapper" role="status">{language === 'en' ? 'Loading Old House…' : '正在打开《旧屋》…'}</p>}><OldHouseGame /></Suspense>
   else if (detailProject && isReportId(detailProject.id))
     page = <GraphicsReportPage id={detailProject.id} title={detailProject.title} />
-  else if (route === '/projects' || workCategory)
-    page = <ProjectsPage category={workCategory?.id} />
+  else if (route === '/projects') page = <ProjectsPage />
   else if (route === '/research') page = <ResearchPage />
-  else if (route === '/gallery' || galleryCategory)
-    page = (
-      <GalleryPage
-        key={galleryCategory?.id ?? 'all'}
-        category={galleryCategory?.id ?? 'all'}
-      />
-    )
+  else if (route === '/gallery') page = <GalleryPage />
   else
     page = (
       <div className="wrapper page-content not-found">
@@ -155,8 +137,8 @@ export default function App() {
       </div>
     )
   return (
-    <SiteContext.Provider value={{ language, setLanguage, entryHash }}>
-      <SiteLayout route={route} projectCategory={oldHouse ? 'research' : detailProject?.category}>
+    <SiteContext.Provider value={{ language, setLanguage }}>
+      <SiteLayout route={route}>
         {detailProject ? <ProjectReader id={detailProject.id}>{page}</ProjectReader> : page}
       </SiteLayout>
     </SiteContext.Provider>

@@ -1,9 +1,8 @@
 import { useState, type PropsWithChildren } from 'react'
-import { copy, galleryCategories, workCategories, type WorkCategory } from '../data/content'
 import { assetUrl } from '../data/projectVisuals'
 import { useSite } from '../lib/SiteContext'
 
-export default function SiteLayout({ children, route, projectCategory }: PropsWithChildren<{ route: string; projectCategory?: WorkCategory }>) {
+export default function SiteLayout({ children, route }: PropsWithChildren<{ route: string }>) {
   const { language, setLanguage, t } = useSite()
   const [namePressed, setNamePressed] = useState(false)
   const links = [
@@ -11,24 +10,6 @@ export default function SiteLayout({ children, route, projectCategory }: PropsWi
     ['/gallery', t('Gallery', '画廊')],
     ['/research', t('Research', '研究')],
   ]
-  const secondaryLinks = route.startsWith('/projects')
-    ? [
-        { href: '/projects', label: t('All works', '全部项目'), active: route === '/projects' },
-        ...workCategories.map((category) => ({
-          href: `/projects/category/${category.id}`,
-          label: copy(category.label, language),
-          active: route === `/projects/category/${category.id}` || projectCategory === category.id,
-        })),
-      ]
-    : route.startsWith('/gallery')
-      ? galleryCategories.map((category) => ({
-          href: `/gallery/${category.id}`,
-          label: copy(category.label, language),
-          active:
-            route === `/gallery/${category.id}` ||
-            (route === '/gallery' && category.id === 'all'),
-        }))
-      : []
   return (
     <div className={`site-shell${route === '/' ? ' is-home' : ''}${route.startsWith('/projects') ? ' is-work' : ''}`}>
       <a
@@ -54,38 +35,13 @@ export default function SiteLayout({ children, route, projectCategory }: PropsWi
         >
           <span className="wordmark" aria-hidden="true" lang="en">JUNYAN HE</span>
         </a>
-        <div className="header-navigation">
-          <nav className="main-nav" aria-label={t('Main navigation', '主导航')}>
-            {links.map(([href, label]) => (
-              <a
-                key={href}
-                href={`#${href}`}
-                aria-current={route.startsWith(href) ? 'page' : undefined}
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-          <div className="category-nav-slot" hidden={route === '/research'}>
-            {secondaryLinks.length > 0 && (
-              <nav
-                key={route.startsWith('/projects') ? 'projects' : 'gallery'}
-                className={`secondary-nav${route.startsWith('/projects') ? ' secondary-nav--works' : ''}`}
-                aria-label={t('Categories', '分类')}
-              >
-                {secondaryLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={`#${link.href}`}
-                    aria-current={link.active ? (projectCategory ? 'location' : 'page') : undefined}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-            )}
-          </div>
-        </div>
+        <nav className="main-nav" aria-label={t('Main navigation', '主导航')}>
+          {links.map(([href, label]) => (
+            <a key={href} href={`#${href}`} aria-current={route.startsWith(href) ? 'page' : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
         <div className="language-switch" role="group" aria-label={t('Language', '语言')}>
           <button
             type="button"
@@ -111,7 +67,7 @@ export default function SiteLayout({ children, route, projectCategory }: PropsWi
       <main id="main-content" className={route.startsWith('/gallery') ? 'gallery-main' : undefined} tabIndex={-1}>
         <div key={route} className="page-transition">
           {children}
-          {(route === '/projects' || route === '/gallery' || route === '/gallery/all' || route === '/research') && (
+          {(route === '/projects' || route === '/gallery' || route === '/research') && (
             <p className="collection-ending" lang="en">
               <img src={assetUrl('illustrations/to-be-continued.svg')} width="856" height="230" alt="To Be Continued" />
             </p>

@@ -15,8 +15,8 @@ const item = (
   layout,
 })
 
-export const galleryItems: GalleryItem[] = [
-  item('character-design-01', 'drawings/character-design/01.webp', 2400, 1754, 'Character studies with wings', '带翼角色设定', 'Costume variations, heads and full-body views of a character with wings', '同一位带翼角色的服装变化、头像与全身设定', 'character-design', 'featured'),
+const galleryItems: GalleryItem[] = [
+  item('character-design-01', 'drawings/character-design/01.webp', 2400, 1754, 'Character studies with wings', '带翼角色设定', 'Costume variations, heads and full-body views of a character with wings', '同一位带翼角色的服装变化、头像与全身设定', 'character-design', 'wide'),
   item('character-design-02', 'drawings/character-design/02.webp', 2400, 1941, 'Character design 02', '角色设计 02', 'Character design drawing 2', '角色设计作品 2', 'character-design', 'large'),
   item('character-design-03', 'drawings/character-design/03.webp', 1506, 2156, 'Character design 03', '角色设计 03', 'Character design drawing 3', '角色设计作品 3', 'character-design', 'regular'),
   item('character-design-04', 'drawings/character-design/04.webp', 1353, 2400, 'Character design 04', '角色设计 04', 'Character design drawing 4', '角色设计作品 4', 'character-design', 'regular'),
@@ -65,7 +65,7 @@ export const galleryItems: GalleryItem[] = [
   item('on-paper-03', 'drawings/on-paper/03.webp', 2400, 2400, 'Illustration 42', '插画 42', 'Hand-drawn work 3', '手绘作品 3', 'illustrations', 'regular'),
 ]
 
-// Reading order for All, independent of the category pages.
+// The wall, keyboard navigation and artwork viewer share this reading order.
 const allGalleryOrder = [
   'illustration-front-03', 'on-paper-03', 'illustration-front-04',
   'illustration-front-02', 'illustration-front-06', 'illustration-middle-11',

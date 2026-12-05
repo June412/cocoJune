@@ -168,7 +168,7 @@ export default function BetweenSipsPage() {
   const { language, t } = useSite()
   return (
     <article className="graphics-report sips-page">
-      <ProjectBackLink category="games" />
+      <ProjectBackLink />
       <ProjectOpening id="overview" project="between-sips" title={project.title}
         film={<GameplayFilm />}>
         <p>{copy(project.overview, language)}</p>
@@ -188,7 +188,7 @@ export default function BetweenSipsPage() {
         <GameplayFrames />
         <nav className="sips-end-links" aria-label={t('Continue reading', '继续阅读')}>
           <ResourceLink sketch="poster-sheet" href={slides} target="_blank" rel="noreferrer">{t('Project slides (PDF)', '项目演示稿（PDF）')}</ResourceLink>
-          <a href="#/projects/category/games">{t('Back to Games & XR', '返回游戏与 XR')}</a>
+          <a href="#/projects">{t('Back to all works', '返回全部项目')}</a>
         </nav>
       </div>
     </article>

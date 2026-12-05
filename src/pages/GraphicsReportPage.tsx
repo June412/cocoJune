@@ -17,7 +17,7 @@ export default function GraphicsReportPage({ id, title }: { id: ReportId; title:
   const isCard = id === 'opengl-2d-greeting-card'
   const [introduction, designNotes] = reportIntroductions[id]
   return <article className="graphics-report coursework-report">
-    <ProjectBackLink category="tools" />
+    <ProjectBackLink />
     <ProjectOpening id="project-film" project={id} title={title}>
       <p>{copy(introduction, language)}</p>
       <ProjectFacts id={id} />
@@ -30,6 +30,6 @@ export default function GraphicsReportPage({ id, title }: { id: ReportId; title:
       <div className="report-body" lang={language === 'zh' ? 'zh-CN' : 'en'}>{isCard ? <GreetingCardReport /> : <CyberTravelReport />}</div>
       {isCard ? <GreetingCardResults /> : <CyberTravelResults />}
     </div>
-    <a className="text-link" href="#/projects/category/tools">← {t('Back to graphics & tools', '返回图形与工具')}</a>
+    <a className="text-link" href="#/projects">← {t('Back to all works', '返回全部项目')}</a>
   </article>
 }
