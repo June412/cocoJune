@@ -155,25 +155,18 @@ img { height: auto; }
 .report-table td, .report-table th { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; text-align: left; }
 .report-table th { color: var(--ink); }
 .project-entry h3 { font-family: var(--font-hand); font-weight: 700; font-size: 30px; line-height: 1.5; overflow-wrap: break-word; }
+.project-title-end { white-space: nowrap; }
+.project-title-end svg { display: inline-block; width: .95em; height: .78em; margin-inline-start: .22em; vertical-align: -.02em; }
 .project-keywords {
+  display: grid;
+  gap: .08em;
   margin: 4px 0 0;
   padding: 0;
   list-style: none;
   color: var(--muted);
-  font: 400 clamp(1.125rem, 1.55vw, 1.25rem)/1.4 var(--rail-handwriting);
-  text-wrap: balance;
+  font: 400 clamp(1.375rem, 1.25rem + .4vw, 1.625rem)/1.25 var(--rail-handwriting);
 }
-#main-content .project-keywords > li { display: inline-block; font: inherit; }
-.project-keywords li + li::before {
-  content: '';
-  display: inline-block;
-  width: .14em;
-  height: .14em;
-  margin-inline: .4em;
-  border-radius: 50%;
-  vertical-align: .2em;
-  background: currentColor;
-}
+#main-content .project-keywords > li { font: inherit; }
 .project-preview { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
 .project-preview-media { width: 100%; height: 100%; overflow: hidden; }
 .project-preview video, .project-preview img { width: 100%; height: 100%; object-fit: contain; }
@@ -317,10 +310,6 @@ img { height: auto; }
   /* The widest stitch frame extends about 7% past each side of its cover. */
   .project-preview--scaled { max-width: calc(min(100%, 86vw) / var(--preview-scale, 1)); margin-inline: auto; transform-origin: center; }
   .project-caption { padding-inline: 0; text-align: left; }
-  /* Clip the dot before the first keyword on each wrapped row. */
-  .project-keywords { display: flex; flex-wrap: wrap; column-gap: .94em; overflow: clip; }
-  .project-keywords li { position: relative; }
-  .project-keywords li + li::before { position: absolute; inset-inline-start: -.54em; top: .65em; margin: 0; }
   .project-caption:last-child { grid-column: 1 / -1; }
   .project-entry h3 { font-size: 29px; }
   .project-illustration { --illustration-size: 80px; justify-self: end; }
