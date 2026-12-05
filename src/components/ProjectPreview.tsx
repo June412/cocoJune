@@ -29,9 +29,8 @@ export default function ProjectPreview({ id, title }: { id: ProjectId; title: st
     visual.previewScale ? 'project-preview--scaled' : '',
   ].filter(Boolean).join(' ')
   const crop = visual.previewVideoCrop
-  const previewStyle = visual.previewAspect || visual.previewScale || visual.previewBorderScale || crop || visual.previewVideoZoom
+  const previewStyle = visual.previewScale || visual.previewBorderScale || crop || visual.previewVideoZoom || visual.previewVideoFit
     ? ({
-        aspectRatio: visual.previewAspect,
         '--preview-scale': visual.previewScale,
         '--preview-border-scale': visual.previewBorderScale,
         '--preview-video-zoom': visual.previewVideoZoom,
@@ -72,10 +71,10 @@ export default function ProjectPreview({ id, title }: { id: ProjectId; title: st
             aria-hidden={visual.hoverPlay ? true : undefined}
             preload={visual.hoverPlay && visual.cover ? 'none' : 'metadata'}
             width="960"
-            height="600"
+            height="540"
           />
         ) : visual.cover ? (
-          <img src={assetUrl(visual.cover)} alt={copy(visual.coverAlt, language)} loading="lazy" width="960" height="600" />
+          <img src={assetUrl(visual.cover)} alt={copy(visual.coverAlt, language)} loading="lazy" width="960" height="540" />
         ) : (
           <div className="project-preview-placeholder" role="img" aria-label={`${title} — ${t('recording to be added', '录屏待补充')}`}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">

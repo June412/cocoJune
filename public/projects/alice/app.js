@@ -292,8 +292,8 @@ const workshop = workshopAtmosphere();
 const points=(...items)=>`<ul class="mending-points">${items.map(([zh,en])=>`<li>${t(zh,en)}</li>`).join('')}</ul>`;
 return `
 <header id="overview" data-thread-chapter data-thread-start class="project-opening">${openingMedia('alice','Alice, Mending Workshop','alice-line-v7')}<div class="hero-intro opening-copy"><h2 class="project-overview-title">${t('项目概览','Overview')}</h2><p class="lead">${t('这是一个从手缝玩偶 Alice 开始的修补游戏。玩家在同一张工作台上完成两份委托。','A repair game inspired by Alice, the doll I sewed by hand. Two commissions share one work mat.')}</p>
-${para('我负责游戏开发，并设计了修补玩法与声音交互。两份委托都从同一个问题开始：修心爱的旧玩具时，哪些地方应该留下？','I developed the game and designed its repair mechanics and audio interactions. Both commissions start with one question: which details of a much-loved toy should a repair preserve?')}
 ${overviewFacts(t('玩具修补游戏 · Unity','Toy repair game · Unity'),t('2026 年 6 月 — 2026 年 9 月','Jun 2026 — Sep 2026'),t('游戏开发、修补玩法设计与声音交互','Game development, repair mechanics and audio interaction'),'Unity · C# · Blender · HLSL')}
+${para('我负责游戏开发，并设计了修补玩法与声音交互。两份委托都从同一个问题开始：修心爱的旧玩具时，哪些地方应该留下？','I developed the game and designed its repair mechanics and audio interactions. Both commissions start with one question: which details of a much-loved toy should a repair preserve?')}
 ${window.AliceWorkshopProps.overview(lang,href('toolkit'))}
 </div><div class="overview-exhibits">
 ${story.overview(`<div class="craft-origins">${photo('alicePhysical',t('手缝原作','Hand-sewn Alice'))}${photo('aliceCurrent',t('游戏模型','Game model'))}</div>`)}
@@ -331,9 +331,9 @@ ${story.preparation(repairMethod(mechanics[2],2))}
 ${story.finishing(repairMethod(mechanics[4],4))}
 `)}
 
-${section('doll','技术设计','Technical Design','','',story.technical(cheekComparison(),workshop.comparison))}
+${section('doll','技术设计','Technical design','','',story.technical(cheekComparison(),workshop.comparison))}
 ${section('mechanics','反馈','Feedback','','',story.feedback(workshop.recording))}
-${section('accessibility','无障碍','Accessibility','','',story.accessibility(
+${section('accessibility','无障碍设计','Accessibility','','',story.accessibility(
     captureWipe(
         img(M.clothEntry,t('等待确认入针','Entry pending')),img(M.clothExit,t('出针后记入针数','Exit confirms the stitch')),
         t('等待确认入针','Entry pending'),t('出针后记入针数','Exit confirms the stitch'),M.clothEntry.width+'/'+M.clothEntry.height),

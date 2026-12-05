@@ -284,7 +284,7 @@
 .capture-wipe input::-webkit-slider-thumb { appearance: none; width: 1px; height: 48px; }
 .capture-wipe input::-moz-range-thumb { width: 1px; height: 48px; border: 0; }
 .capture-wipe:focus-within { outline: 3px solid var(--link,#007697); outline-offset: 3px; }
-.personal-alice #main .capture-comparison figcaption { display: flex; justify-content: space-between; gap: .8rem; margin: .35rem 0 .4rem; line-height: 1.25; }
+.personal-alice #main .capture-comparison figcaption { display: flex; justify-content: space-between; gap: .8rem; margin: .35rem 0 .4rem; }
 .capture-comparison figcaption span:last-child { text-align: end; }
 .personal-alice #main .cue-studies { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; }
 .cue-studies .cue-panel {

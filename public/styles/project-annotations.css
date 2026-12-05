@@ -21,7 +21,13 @@
 .thread-copy .project-title-row {
   display: flex; align-items: center; justify-content: flex-start; gap: clamp(12px, 2.5cqi, 36px);
 }
-.thread-copy .project-title-row h1 { min-width: 0; margin: 0; overflow-wrap: break-word; }
+.thread-copy :is(#main, .graphics-report) .project-title-row > h1 {
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(2.375rem, 5.4cqi, 3.75rem);
+  line-height: 1.05;
+  overflow-wrap: break-word;
+}
 .thread-copy .project-title-row img {
   flex: none; width: clamp(78px, 15cqi, 158px); height: auto; aspect-ratio: 1; object-fit: contain;
   filter: var(--line-art-filter);
@@ -29,7 +35,26 @@
 .thread-copy .opening-media { width: min(100%, 1100px); min-width: 0; margin: 0 auto; }
 .thread-copy .opening-copy { width: 100%; min-width: 0; }
 .thread-copy .opening-copy p { max-width: 74ch; }
+.thread-copy :is(#main, .graphics-report) .opening-copy > p:first-of-type {
+  margin: 0 0 .75em;
+  font: 400 1.125rem/1.6 var(--portfolio-prose);
+}
+/* Figure descriptions share a reading size. Labels embedded in diagrams
+   and controls have their own scale. */
+.thread-copy :is(#main, .graphics-report) figure > figcaption:where(:not(.sips-journey-energy-grid *)) {
+  font-size: .875rem;
+  line-height: 1.5;
+}
 @media screen {
+  .thread-copy .opening-media {
+    --opening-film-width: 90%;
+    --opening-film-margin: 14px;
+  }
+  .thread-copy #main .opening-media.personal-video-host > :is(video, .personal-video-tools),
+  .thread-copy .opening-media .project-demo {
+    width: var(--opening-film-width);
+    margin: var(--opening-film-margin) auto;
+  }
   @container project-content (min-width: 710px) {
     .thread-copy :is(#main,.graphics-report) :is(.project-opening,.hero-layout) {
       display: grid;
@@ -40,10 +65,15 @@
     }
     .thread-copy .project-title-row { grid-area: title; align-self: end; gap: clamp(10px, 1.5cqi, 20px); margin: 0; }
     .thread-copy .project-title-row img { width: clamp(76px, 9.5cqi, 104px); }
-    .thread-copy .project-title-row h1 { font-size: clamp(40px, 5.4cqi, 60px); line-height: 1.05; }
     .thread-copy .opening-copy { grid-area: intro; align-self: start; }
-    .thread-copy .opening-media { grid-area: film; align-self: center; width: 100%; margin: 0; }
-    .thread-copy .opening-media .project-demo { width: 100%; margin: 0; }
+    .thread-copy .opening-media {
+      --opening-film-width: 100%;
+      --opening-film-margin: 0;
+      grid-area: film;
+      align-self: start;
+      width: 100%;
+      margin: 0;
+    }
     .thread-copy .xray-film .alice-video-cues { margin-top: 12px; gap: 8px; font-size: 14px; }
   }
 }

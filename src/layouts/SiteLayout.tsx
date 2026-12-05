@@ -111,7 +111,7 @@ export default function SiteLayout({ children, route, projectCategory }: PropsWi
       <main id="main-content" className={route.startsWith('/gallery') ? 'gallery-main' : undefined} tabIndex={-1}>
         <div key={route.startsWith('/portfolio') ? '/portfolio' : route} className="page-transition">
           {children}
-          {(route === '/projects' || route === '/gallery' || route === '/gallery/all') && (
+          {(route === '/projects' || route === '/gallery' || route === '/gallery/all' || route === '/research') && (
             <p className="collection-ending" lang="en">
               <img src={assetUrl('illustrations/to-be-continued.svg')} width="856" height="230" alt="To Be Continued" />
             </p>

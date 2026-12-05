@@ -171,7 +171,7 @@ window.TinyRoomiesChinese = {
   "10 furniture models": "10 件家具模型",
   "In the room": "房间里",
   "Explore their daily lives": "看看居民的日常",
-  "Game design": "游戏设计",
+  "Gameplay": "游戏玩法",
   "A reason to build together": "为什么要一起动手",
   "At the workbench, the player rebuilds the furniture the residents packed. As their Room Host, the player chooses where each piece goes and how to use it together.": "玩家在工作台上帮居民装回打包的家具，也负责安排这些家具在房间里的位置，和居民一起使用。",
   "The old woodshop": "旧木工坊",

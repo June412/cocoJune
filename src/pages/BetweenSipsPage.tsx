@@ -33,7 +33,7 @@ function GameplayFilm() {
 
 function GameOverview() {
   const { t } = useSite()
-  return <Chapter id="game-overview" title={t('Gameplay', '玩法')}>
+  return <Chapter id="game-overview" title={t('Gameplay', '游戏玩法')}>
     <p>{t('Between Sips is a playable story demo. This chapter follows Evan, who stays up watching short videos because those late hours feel like the only time he has to himself. At the tea table, the player talks with the keeper, chooses a tea, steeps the leaves and pours into two cups. Where the water lands, the steeping time, the pour and the balance between the cups determine the tea’s quality and which inner world opens. The player guides Evan across the factory platforms to explore his memories. Back at the same table, the clues and memories he brings back change his response to the keeper.', '《心绪茶寮》是一个可玩的故事 Demo。这一章的客人是 Evan。他深夜还想再刷一条短视频，因为那好像是一天里唯一属于自己的时间。玩家在茶桌前与主理人交谈，选茶、候茶，再把一壶茶分进两只杯子。注水落点、候茶时间、出汤和分杯均衡共同决定茶汤品质，也决定能进入哪一层内心世界。玩家带着 Evan 穿过工厂里的平台与机关，探索他的记忆。回到同一张茶桌，带回的线索和记忆会改变 Evan 对主理人的回应。')}</p>
     <SceneSequence label={t('Chapter progression', '章节流程')} scenes={[
       { image: 'reception', title: t('Reception & Taste', '接待与问味'), detail: t('Talk across the table. Choose a light or roasted Tieguanyin.', '隔桌聊一会儿，从清香和浓香铁观音中选一款。'), alt: t('The pink-haired keeper sits opposite Evan as dialogue choices appear.', '粉发主理人与 Evan 隔桌对坐，画面中出现对话选项。') },
@@ -66,7 +66,7 @@ function GameOverview() {
 
 function CulturalReference() {
   const { t } = useSite()
-  return <Chapter id="mechanics" title={t('Cultural Reference & Design', '文化参考与设计')}>
+  return <Chapter id="mechanics" title={t('Cultural reference & design', '文化参考与设计')}>
     <div className="sips-culture">
       <figure><Plate name="washing" alt={t('Hands rinse a small clay pot over a slatted tray during Chaozhou gongfu tea preparation.', '潮州工夫茶席上，双手在茶盘上方用水淋洗小壶。')} />
         <figcaption>{t('Rinsing the pot at a gongfu tea table.', '工夫茶席上的淋壶动作。')} <a href="https://commons.wikimedia.org/wiki/File:Teochew_Kanghu_tea_preparation.jpg" target="_blank" rel="noreferrer">James Creegan</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a></figcaption>
@@ -114,7 +114,7 @@ function CulturalReference() {
 
 function Characters() {
   const { t } = useSite()
-  return <Chapter id="production" title={t('Character Design & Animation', '角色设计与动画')}>
+  return <Chapter id="production" title={t('Character design & animation', '角色设计与动画')}>
     <div className="sips-character-sheet">
       <figure className="sips-portrait"><Plate name="guest" alt={t('Evan, with dark teal hair and a red hooded jacket.', 'Evan 立绘，青色头发，红色连帽外套。')} />
         <figcaption>{t('Evan', 'Evan')}</figcaption></figure>
@@ -133,7 +133,7 @@ function Characters() {
 
 function TeaPreparation() {
   const { t } = useSite()
-  return <Chapter id="tea-preparation" title={t('Tea Preparation', '泡茶的画面反馈')}>
+  return <Chapter id="tea-preparation" title={t('Tea preparation', '泡茶的画面反馈')}>
     <div className="sips-materials">
       <figure><Plate name="stream" alt={t('A thin highlighted ribbon of tea arcs from the painted spout into the left cup.', '带有细亮边的茶流从壶嘴弯落，进入左侧杯口。')} />
         <figcaption><b>{t('Stream & Cup Ripples', '水流与杯面涟漪')}</b><span>{t('The stream traces a gravity arc. Its landing point starts a ripple clipped to the tea surface inside the cup.', '水流沿重力弧线落下。落点触发一圈涟漪，只在杯口内的茶面上扩散。')}</span></figcaption></figure>

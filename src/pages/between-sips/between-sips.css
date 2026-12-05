@@ -1,11 +1,4 @@
 .sips-page .sips-prose { margin-top: 0; }
-.thread-host[data-project='between-sips'] .thread-nav:lang(en) a { overflow-wrap: normal; }
-@media (min-width: 1121px) {
-  .thread-host[data-project='between-sips'] .thread-nav:lang(en) a { font-size: clamp(1.2rem, 1.45vw, 1.42rem); }
-}
-@media (max-width: 720px) {
-  .thread-host[data-project='between-sips'] .thread-nav:lang(en) a { font-size: .88rem; }
-}
 .sips-page .sips-chapter { padding-block-start: 1.3rem; }
 .sips-page .sips-chapter > h2 { margin: 0 0 .7rem; padding: 0; border: 0; }
 .sips-prose h3, .sips-table caption {
@@ -210,7 +203,7 @@
 }
 .sips-journey { max-width: 100%; min-width: 0; margin-block: 2rem; color: var(--ink); }
 .sips-journey-heading { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; justify-content: space-between; margin-bottom: .45rem; border-bottom: 1px solid var(--table-rule); }
-.sips-page .sips-journey-heading h3 { display: flex; align-items: baseline; flex-wrap: wrap; margin: 0; font-size: 1.55rem; }
+.sips-page .sips-journey-heading h3 { display: flex; align-items: baseline; flex-wrap: wrap; margin: 0; }
 .sips-journey-heading h3 span { border-right: 1px solid var(--table-rule); color: var(--link); padding-right: .55em; margin-right: .55em; }
 .sips-journey-heading p { margin: 0 0 .4rem; font-size: .98rem; }
 .sips-journey-scroll { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; }

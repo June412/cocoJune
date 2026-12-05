@@ -14,11 +14,13 @@ export default function GraphicsReportPage({ id, title }: { id: ReportId; title:
   const { t, language } = useSite()
   const visual = projectVisuals[id]
   const isCard = id === 'opengl-2d-greeting-card'
+  const [introduction, designNotes] = reportIntroductions[id]
   return <article className="graphics-report coursework-report">
     <ProjectBackLink category="tools" />
-    <ProjectOpening id="project-film" project={id} title={title} indexed={false}>
-      {reportIntroductions[id].map(paragraph => <p key={paragraph.en}>{copy(paragraph, language)}</p>)}
+    <ProjectOpening id="project-film" project={id} title={title}>
+      <p>{copy(introduction, language)}</p>
       <ProjectFacts id={id} />
+      <p>{copy(designNotes, language)}</p>
       {visual.link && <a className="text-link" href={visual.link.href} target="_blank" rel="noreferrer"><PortfolioIcon id="github" /> GitHub ↗</a>}
     </ProjectOpening>
     <div className="report-transcript coursework-prose">

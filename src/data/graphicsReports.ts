@@ -22,7 +22,7 @@ export const reportFacts: Record<ReportId, { period: string; role: Localized; to
   },
 }
 
-export const reportIntroductions: Record<ReportId, Localized[]> = {
+export const reportIntroductions: Record<ReportId, [Localized, Localized]> = {
   'opengl-2d-greeting-card': [
     {
       en: 'For the first individual project in my university computer graphics course, the brief was to make a 2D piece using techniques from class and submit the source code with a short report. I chose to make a playable card for my university’s 20th anniversary.',

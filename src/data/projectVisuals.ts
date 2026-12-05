@@ -17,8 +17,6 @@ export type ProjectVisual = {
   previewVideoFit?: 'contain' | 'cover'
   // Border scale knob. This is independent from the video scale.
   previewBorderScale?: number
-  // Match the source video's frame so the sewn border hugs the actual video edge.
-  previewAspect?: string
   // Hand-stitched preview frame; assign a different colour per video.
   previewBorder?: 'red' | 'blue' | 'yellow'
   // A still image can also serve as the video's poster.
@@ -37,7 +35,6 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
     video: 'projects/tinyroomies/media/tea-table-card.mp4',
     cover: 'projects/tinyroomies/media/tea-table-card.webp',
     hoverPlay: true,
-    previewAspect: '16 / 9',
     previewScale: 1.2,
     previewBorderScale: 1.03,
     previewBorder: 'red',
@@ -51,7 +48,6 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
     hoverPlay: true,
     previewScale: 1.2, // 外框尺寸与 HoldLight 一致
     previewBorderScale: 1.03, // 外框尺寸与 HoldLight 一致
-    previewAspect: '16 / 9',
     previewVideoCrop: { top: 1.5, right: 0, bottom: 1.5, left: 0 },
     previewVideoZoom: 1.3, // 只放大 Alice 视频内容，保持比例并在框内裁边
     previewBorder: 'blue',
@@ -66,7 +62,6 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
     hoverPlay: true,
     previewScale: 1.2,
     previewBorderScale: 1.03,
-    previewAspect: '16 / 9',
     previewBorder: 'yellow',
     illustrationAlt: { en: 'A simple cup of hot tea with two curls of steam', zh: '一杯冒着两缕热气的茶' },
     coverAlt: { en: 'The hand-painted world of Between Sips', zh: 'Between Sips 的手绘世界' },
@@ -78,7 +73,6 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
     hoverPlay: true,
     previewScale: 1.2,
     previewBorderScale: 1.03,
-    previewAspect: '16 / 9',
     previewVideoFit: 'cover',
     previewBorder: 'red',
     illustrationAlt: { en: 'A little hedgehog pincushion with five round-headed sewing pins on its back', zh: '圆背上插着五根球头缝纫针的小刺猬针插' },
@@ -89,7 +83,6 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
     cover: 'projects/perspective-freeze/old-house/turning-box.webp',
     video: 'projects/perspective-freeze/old-house/gameplay-10s.mp4',
     hoverPlay: true,
-    previewAspect: '16 / 9',
     previewScale: 1.2,
     previewBorderScale: 1.03,
     demo: {
@@ -107,7 +100,6 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
     hoverPlay: true,
     previewScale: 1.2,
     previewBorderScale: 1.03,
-    previewAspect: '16 / 9',
     previewBorder: 'blue',
     illustrationAlt: { en: 'A little cube balancing on one foot and holding up its wobbling cross-section slices', zh: '单脚踮起、举手扶住头顶摇晃切片的小方块' },
     coverAlt: { en: 'Volumetric X-ray rendering', zh: '体数据 X 射线渲染' },
@@ -120,7 +112,7 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
     hoverPlay: true,
     previewScale: 1.2,
     previewBorderScale: 1.03,
-    previewAspect: '960 / 530',
+    previewVideoFit: 'cover',
     previewBorder: 'yellow',
     demo: { video: 'projects/reports/card/demo.mp4', poster: 'projects/reports/card/demo.jpg', aspect: '1440 / 798' },
     link: { href: 'https://github.com/June412/opengl-2d-greeting-card', label: { en: 'View on GitHub', zh: '在 GitHub 查看' } },
@@ -134,7 +126,7 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
     hoverPlay: true,
     previewScale: 1.2,
     previewBorderScale: 1.03,
-    previewAspect: '800 / 398',
+    previewVideoFit: 'cover',
     previewBorder: 'blue',
     demo: { video: 'projects/reports/travel/demo.mp4', poster: 'projects/reports/travel/demo.jpg', aspect: '1280 / 636' },
     link: { href: 'https://github.com/June412/reality-link-cyber-travel', label: { en: 'View on GitHub', zh: '在 GitHub 查看' } },
@@ -149,7 +141,6 @@ export const projectVisuals: Record<ProjectId, ProjectVisual> = {
     previewScale: 1.2, // 调视频尺寸：改这里，例如 1.1 / 1.25
     previewBorderScale: 1.03, // 调缝线框尺寸：改这里
     previewVideoCrop: { top: 1.5, right: 0, bottom: 1.5, left: 0 }, // 按边裁剪百分比，不会拉伸
-    previewAspect: '16 / 9',
     previewBorder: 'red',
     illustrationAlt: { en: 'A little climber gripping four holds beside a vertical wall line', zh: '沿着竖直墙线攀爬、手脚抓踩四个岩点的小攀岩者' },
     coverAlt: { en: 'HoldLight climbing route guidance', zh: 'HoldLight 攀岩路线引导' },

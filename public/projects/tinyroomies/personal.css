@@ -406,7 +406,7 @@
 .roomies-case #main .roomies-frames figure { min-width: 0; margin: 0; }
 .roomies-case #main .roomies-frames img { display: block; width: 100%; height: auto; }
 .roomies-case #main .roomies-frames a { display: block; cursor: zoom-in; }
-.roomies-case #main .roomies-frames figcaption { margin: .35rem 0 0; font-size: .92em; }
+.roomies-case #main .roomies-frames figcaption { margin: .35rem 0 0; }
 .roomies-case #main .roomies-encounters {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

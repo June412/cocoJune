@@ -107,7 +107,6 @@ body.personal-alice {
   .personal-alice #main h1 { font: 700 clamp(38px, 7vw, 64px)/1.1 var(--font-hand); }
   .personal-alice #main h2 { font: 700 32px/1.2 var(--font-hand); }
 
-  .personal-alice #main h2:lang(zh-CN) { font: 650 24px/1.4 var(--font-body); }
   .personal-alice #main .section-head .topic-name { font: 700 20px/1.4 var(--font-prose); }
   .personal-alice #main :is(h3, h4) { font-family: var(--font-prose); font-weight: 700; line-height: 1.4; }
   .personal-alice #main h3 { font-size: 20px; }

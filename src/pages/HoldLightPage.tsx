@@ -52,7 +52,7 @@ export default function HoldLightPage() {
             <ProjectSketch name="poster-sheet" />
             <span>{t('Poster (PDF)', '海报（PDF）')}</span>
           </a>
-          <a className="holdlight-resource holdlight-paper-link" href={holdLightPaper.url} target="_blank" rel="noreferrer">
+          <a className="holdlight-resource" href={holdLightPaper.url} target="_blank" rel="noreferrer">
             <ProjectSketch name="research-paper" />
             <span>{t('View paper', '查看论文')}</span>
           </a>

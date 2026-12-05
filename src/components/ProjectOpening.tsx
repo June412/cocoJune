@@ -8,15 +8,14 @@ type Props = {
   project: ProjectId
   title: string
   id: string
-  indexed?: boolean
   film?: ReactNode
   children: ReactNode
 }
 
-export default function ProjectOpening({ project, title, id, indexed = true, film, children }: Props) {
+export default function ProjectOpening({ project, title, id, film, children }: Props) {
   const { t } = useSite()
   const illustration = projectVisuals[project].illustration
-  return <header id={id} className="project-opening" data-thread-chapter={indexed || undefined} data-thread-start={indexed || undefined}>
+  return <header id={id} className="project-opening" data-thread-chapter data-thread-start>
     <div className="project-title-row">
       <h1 lang="en">{title}</h1>
       {illustration && <img src={assetUrl(illustration)} width="152" height="152" alt="" />}
