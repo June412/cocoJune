@@ -41,6 +41,7 @@ export type ProjectEntry = {
   id: ProjectId
   title: string
   category: WorkCategory
+  keywords: Localized[]
 }
 export type Project = ProjectEntry & {
   number: string
@@ -62,6 +63,11 @@ export const projects: Project[] = [
     number: '01',
     title: 'TinyRoomies',
     category: 'games',
+    keywords: [
+      { en: 'mixed reality', zh: '混合现实' },
+      { en: 'joinery', zh: '榫卯' },
+      { en: 'furniture making', zh: '家具制作' },
+    ],
     discipline: { en: 'Mixed reality · Game design', zh: '混合现实 · 游戏设计' },
     period: '07.2026 — 11.2026',
     ongoing: false,
@@ -96,6 +102,11 @@ export const projects: Project[] = [
     number: '02',
     title: 'Textile Studio',
     category: 'tools',
+    keywords: [
+      { en: 'fabric shaders', zh: '织物着色器' },
+      { en: 'embroidery', zh: '刺绣' },
+      { en: 'editor tools', zh: '编辑器工具' },
+    ],
     discipline: { en: 'Technical art · Tools', zh: '技术美术 · 工具' },
     period: '03.2026 — 07.2026',
     ongoing: false,
@@ -129,6 +140,11 @@ export const projects: Project[] = [
     number: '03',
     title: 'Alice',
     category: 'games',
+    keywords: [
+      { en: 'doll repair', zh: '玩偶修补' },
+      { en: 'stitching', zh: '针线交互' },
+      { en: 'sound design', zh: '声音设计' },
+    ],
     discipline: { en: 'Game design · Textile interactions', zh: '游戏设计 · 织物交互' },
     period: '06.2026 — 09.2026',
     ongoing: false,
@@ -162,6 +178,11 @@ export const projects: Project[] = [
     number: '04',
     title: 'Between Sips',
     category: 'games',
+    keywords: [
+      { en: 'tea pouring', zh: '双杯分茶' },
+      { en: 'platforming', zh: '平台跳跃' },
+      { en: 'branching dialogue', zh: '分支对话' },
+    ],
     discipline: { en: '2D game · Hand-painted worlds', zh: '2D 游戏 · 手绘场景' },
     period: '01.2026 — 05.2026',
     ongoing: false,
@@ -195,6 +216,11 @@ export const projects: Project[] = [
     number: '07',
     title: 'HoldLight',
     category: 'research',
+    keywords: [
+      { en: 'accessible climbing', zh: '无障碍攀岩' },
+      { en: 'route preview', zh: '路线预览' },
+      { en: 'audio cues', zh: '语音引导' },
+    ],
     discipline: { en: 'Accessibility · Human–computer interaction', zh: '无障碍 · 人机交互' },
     supervisors: ['Yue Li'],
     period: '02.2026 — 03.2026',
@@ -236,6 +262,11 @@ export const projects: Project[] = [
     number: '05',
     title: 'Perspective Freeze',
     category: 'research',
+    keywords: [
+      { en: 'forced perspective', zh: '强制透视' },
+      { en: 'mesh deformation', zh: '网格形变' },
+      { en: 'tabletop puzzles', zh: '桌面解谜' },
+    ],
     discipline: { en: 'VR · Interaction research', zh: '虚拟现实 · 交互研究' },
     period: '09.2026 — Present',
     supervisors: ['Nan Xiang'],
@@ -274,6 +305,11 @@ export const projects: Project[] = [
     number: '06',
     title: 'Volumetric X-ray',
     category: 'tools',
+    keywords: [
+      { en: 'volume rendering', zh: '体渲染' },
+      { en: 'ray marching', zh: '光线步进' },
+      { en: 'attenuation', zh: '射线衰减' },
+    ],
     discipline: { en: 'Graphics · Compute shaders', zh: '图形 · 计算着色器' },
     period: '08.2026 — 10.2026',
     ongoing: false,
@@ -307,8 +343,26 @@ export const projects: Project[] = [
 
 export const projectIndex: ProjectEntry[] = [
   ...projects,
-  { id: 'reality-link-cyber-travel', title: 'Reality Link: Cyber Travel', category: 'tools' },
-  { id: 'opengl-2d-greeting-card', title: 'Pixel Light Greeting Card', category: 'tools' },
+  {
+    id: 'reality-link-cyber-travel',
+    title: 'Reality Link: Cyber Travel',
+    category: 'tools',
+    keywords: [
+      { en: 'neon city', zh: '霓虹城市' },
+      { en: 'looping streets', zh: '循环街区' },
+      { en: 'cloud rides', zh: '乘云漫游' },
+    ],
+  },
+  {
+    id: 'opengl-2d-greeting-card',
+    title: 'Pixel Light Greeting Card',
+    category: 'tools',
+    keywords: [
+      { en: 'pixel art', zh: '像素画' },
+      { en: 'flashlight search', zh: '手电寻猫' },
+      { en: 'fireworks', zh: '烟花' },
+    ],
+  },
 ]
 
 export type Publication = {

@@ -1,5 +1,6 @@
 @font-face { font-family: 'Rail handwriting'; src: url('../fonts/PatrickHand-Regular.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Rail brush'; src: url('../fonts/MaShanZheng-navigation.ttf?v=8da0e1be2a') format('truetype'); font-display: swap; }
+:root { --rail-handwriting: 'Rail handwriting', 'Rail brush', 'Portfolio brush', 'Kaiti SC', cursive; }
 @media screen {
   html:has(.thread-layout) { scrollbar-gutter: auto; }
   .is-work #main-content:has(.thread-layout) { width: 100%; }
@@ -26,7 +27,7 @@
   .thread-nav a, .personal-roomies .thread-nav a {
     color: var(--link, #007697); text-decoration: none; background: none; border: 0; padding: 4px 0; margin: 0;
     display: inline-flex; align-items: center; min-width: 0; max-width: 100%; min-height: 30px; box-sizing: border-box; pointer-events: auto; overflow-wrap: anywhere;
-    font: 400 clamp(18px, 1.85vw, 25px)/1.12 'Rail handwriting', 'Rail brush', 'Portfolio brush', 'Kaiti SC', cursive;
+    font: 400 clamp(18px, 1.85vw, 25px)/1.12 var(--rail-handwriting);
     transition: color .28s, transform .35s cubic-bezier(.2,.7,.2,1); text-align: left;
   }
   .thread-nav a:hover, .thread-nav a:focus-visible { text-decoration: underline; text-underline-offset: .18em; }

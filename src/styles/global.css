@@ -113,7 +113,7 @@ img { height: auto; }
 }
 .category-heading { margin-bottom: 30px; }
 .project-entry { display: grid; grid-template-columns: 260px minmax(0, 1fr) 104px; gap: 30px; align-items: center; width: 100%; }
-.project-caption { min-width: 0; text-align: center; }
+.project-caption { min-width: 0; padding-inline: 26px 8px; text-align: center; }
 .report-cover-link { display: block; }
 .graphics-report { max-width: 720px; margin: auto; }
 .graphics-report header { margin-bottom: 22px; }
@@ -155,9 +155,25 @@ img { height: auto; }
 .report-table td, .report-table th { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; text-align: left; }
 .report-table th { color: var(--ink); }
 .project-entry h3 { font-family: var(--font-hand); font-weight: 700; font-size: 30px; line-height: 1.5; overflow-wrap: break-word; }
-.project-action { display: block; width: fit-content; max-width: 100%; margin: 5px auto 0; font-size: var(--body-size); line-height: 1.5; }
-.project-action .project-action-arrow { display: inline-block; width: .95em; height: .78em; vertical-align: -.02em; }
-.project-action-pending { color: var(--link); text-decoration: underline dotted; text-underline-offset: 0.16em; cursor: default; }
+.project-keywords {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font: 400 clamp(1.125rem, 1.55vw, 1.25rem)/1.4 var(--rail-handwriting);
+  text-wrap: balance;
+}
+#main-content .project-keywords > li { display: inline-block; font: inherit; }
+.project-keywords li + li::before {
+  content: '';
+  display: inline-block;
+  width: .14em;
+  height: .14em;
+  margin-inline: .4em;
+  border-radius: 50%;
+  vertical-align: .2em;
+  background: currentColor;
+}
 .project-preview { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
 .project-preview-media { width: 100%; height: 100%; overflow: hidden; }
 .project-preview video, .project-preview img { width: 100%; height: 100%; object-fit: contain; }
@@ -286,6 +302,7 @@ img { height: auto; }
 @keyframes viewer-enter { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 850px) and (min-width: 701px) {
   .project-entry { grid-template-columns: 240px minmax(0, 1fr) 96px; gap: 26px; }
+  .project-caption { padding-inline-start: 54px; }
   .project-illustration { --illustration-size: 96px; }
   .project-preview--scaled { transform-origin: left center; }
 }
@@ -295,14 +312,17 @@ img { height: auto; }
   #main-content, .is-home #main-content, .is-work #main-content { width: min(480px, calc(100% - 48px)); padding: 42px 0 80px; }
   .work-group + .work-group { margin-top: 68px; }
   .project-index { gap: 58px; }
-  .project-entry { grid-template-columns: minmax(0, 1fr) 80px; gap: 20px 22px; }
+  .project-entry { grid-template-columns: minmax(0, 1fr) 80px; gap: clamp(38px, 12vw, 58px) 22px; }
   .project-preview, .report-cover-link { grid-column: 1 / -1; }
   /* The widest stitch frame extends about 7% past each side of its cover. */
   .project-preview--scaled { max-width: calc(min(100%, 86vw) / var(--preview-scale, 1)); margin-inline: auto; transform-origin: center; }
-  .project-caption { text-align: left; }
+  .project-caption { padding-inline: 0; text-align: left; }
+  /* Clip the dot before the first keyword on each wrapped row. */
+  .project-keywords { display: flex; flex-wrap: wrap; column-gap: .94em; overflow: clip; }
+  .project-keywords li { position: relative; }
+  .project-keywords li + li::before { position: absolute; inset-inline-start: -.54em; top: .65em; margin: 0; }
   .project-caption:last-child { grid-column: 1 / -1; }
   .project-entry h3 { font-size: 29px; }
-  .project-action { margin-left: 0; }
   .project-illustration { --illustration-size: 80px; justify-self: end; }
   .project-illustration--large { justify-self: center; }
   .gallery-main { width: min(640px, calc(100% - 48px)) !important; padding-top: 42px !important; }
@@ -321,7 +341,7 @@ img { height: auto; }
   .about-link-list .portfolio-icon { width: 54px; }
 }
 @media (max-width: 360px) {
-  .project-entry { grid-template-columns: minmax(0, 1fr) 64px; gap: 18px 16px; }
+  .project-entry { grid-template-columns: minmax(0, 1fr) 64px; column-gap: 16px; }
   .project-illustration { --illustration-size: 64px; }
   .gallery-grid--all { grid-template-columns: minmax(0, 1fr); }
 }
