@@ -1,4 +1,5 @@
 import ProjectFacts from '../components/ProjectFacts'
+import ProjectBackLink from '../components/ProjectBackLink'
 import { copy, projects } from '../data/content'
 import ProjectOpening from '../components/ProjectOpening'
 import { useSite } from '../lib/SiteContext'
@@ -11,25 +12,27 @@ export default function ProjectBrief({ previewGame }: { previewGame: boolean }) 
   const prototypeStill = <img src={assetUrl('projects/perspective-freeze/old-house/reel-poster.webp')} width="1920" height="1080" loading="lazy"
     alt={t('Old House · a photograph forms a bridge beside the puppet', '《旧屋》中，一张相纸在木偶身旁展开成桥')} />
   return <article className="graphics-report brief-project">
-    <a className="eyebrow" href={'#/projects/category/' + project.category}>← {t('Interaction', '交互设计')}</a>
+    <ProjectBackLink category={project.category} />
     <ProjectOpening id="overview" project={project.id} title={project.title}>
       <p>{copy(project.overview, language)}</p>
       <ProjectFacts id={project.id} />
       {previewGame && <a className="text-link" href="#/projects/old-house">{t('Explore Old House', '走进《旧屋》')} →</a>}
     </ProjectOpening>
     <div className="report-transcript coursework-prose">
-      <section id="mechanics" data-thread-chapter className="study-spread">
-        <div>
-          <h2>{t('System', '交互系统')}</h2>
-          <p>{t(
-            'A plank is too short to reach the opposite platform. The player selects it and steps sideways until its tip appears to meet the platform edge. Freezing that view reshapes the plank and updates its collider. The plank holds its new shape as the player walks across.',
-            '一块短板够不到对面的平台。玩家选中木板，侧移到板端看起来刚好接上平台的位置，再按下「冻结」。系统随之改变木板的形状并更新碰撞体。即使换个角度，木板也保持新形状，玩家可以沿着它走到对面。',
-          )}</p>
-        </div>
-        <ProjectProcess layout="strip" label={t('Viewpoint interaction', '视角交互步骤')} steps={[
-          { sketch: 'move-viewpoint', title: t('Select and sidestep', '选木板，找角度') },
-          { sketch: 'align-shape', title: t('Line up the tip', '对齐板端与平台') },
-          { sketch: 'freeze-mesh', title: t('Freeze and cross', '冻结木板，过桥') },
+      <section id="mechanics" data-thread-chapter className="study-section">
+        <h2>{t('System', '交互系统')}</h2>
+        <p>{t('The player first selects an object, such as a plank that falls short of a platform.', '玩家先选中一个物体，比如一块还够不到对面平台的木板。')}</p>
+        <ProjectProcess label={t('How Perspective Freeze works', '视角冻结的五个步骤')} steps={[
+          { sketch: 'move-viewpoint', title: t('Move to a new viewpoint', '移动身体，换个视点'),
+            detail: t('The player steps sideways or crouches to see the plank from a different angle.', '玩家向旁边迈一步或蹲下，从新的位置观察木板。') },
+          { sketch: 'align-shape', title: t('Check the alignment', '观察透视关系'),
+            detail: t('From this angle, does the tip of the plank appear to touch the edge of the platform?', '从这个角度看，木板的末端和对面平台的边缘对齐了吗？') },
+          { sketch: 'freeze-mesh', title: t('Press Freeze', '按下「冻结」'),
+            detail: t('When the two edges look aligned, the player presses Freeze.', '当板端看起来刚好接上平台时，玩家按下 Freeze。') },
+          { sketch: 'project-ray', title: t('Calculate the new 3D shape', '计算三维形变'),
+            detail: t('The system reshapes the plank using the viewpoint at that instant, preserving its outline as seen from there.', '系统根据冻结瞬间的视点计算木板的新形状，使它从这里看仍保持刚才的轮廓。') },
+          { sketch: 'clone-mesh', title: t('Create a solid object', '生成网格和碰撞体'),
+            detail: t('The system creates a permanent 3D mesh and a matching collider. The player can leave that viewpoint and walk across the plank.', '系统生成并保留新的三维网格（Mesh）和匹配的碰撞体（Collider）。玩家离开原视点，仍能沿木板走到对面。') },
         ]} />
       </section>
       <section id="production" data-thread-chapter className="study-section">

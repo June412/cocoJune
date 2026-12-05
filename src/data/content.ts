@@ -191,6 +191,47 @@ export const projects: Project[] = [
     tools: ['Unity', 'Photoshop', 'Procreate', 'Spine', 'After Effects'],
   },
   {
+    id: 'holdlight',
+    number: '07',
+    title: 'HoldLight',
+    category: 'research',
+    discipline: { en: 'Accessibility · Human–computer interaction', zh: '无障碍 · 人机交互' },
+    supervisors: ['Yue Li'],
+    period: '02.2026 — 03.2026',
+    ongoing: false,
+    role: {
+      en: 'UI design lead and front-end developer, with contributions to user studies and hold-colour recognition',
+      zh: '主导 UI 设计，开发前端，参与用户实验与岩点颜色识别',
+    },
+    description: {
+      en: 'Making climbing routes easier to understand for blind and low-vision climbers.',
+      zh: '让盲人和低视力攀岩者更容易理解攀岩路线。',
+    },
+    overview: {
+      en: 'Twelve blind and low-vision climbers tested a mobile system that previews a route by audio before the climb and gives short directions to the next hold on the wall.',
+      zh: '12 位盲人和低视力攀岩者测试了这套手机引导系统。他们在上墙前分层收听路线预览，攀爬时根据简短的语音提示寻找下一处岩点。',
+    },
+    contributions: [
+      {
+        en: 'Led UI design and developed the React/TypeScript front end for scanning, preview, and guidance.',
+        zh: '主导 UI 设计，使用 React / TypeScript 开发扫描、路线预览与引导的前端界面。',
+      },
+      {
+        en: 'Contributed to hold-color classification using segmented color features, HSV rules, and a lightweight classifier.',
+        zh: '参与岩点颜色分类，结合分割区域的颜色特征、HSV 规则与轻量分类器。',
+      },
+      {
+        en: 'Contributed to user testing and a survey of 11 blind and low-vision climbers. Produced the course portfolio and poster.',
+        zh: '参与用户测试及面向 11 位盲人和低视力攀岩者的问卷调查，制作课程作品集与海报。',
+      },
+    ],
+    tools: ['React', 'MediaPipe Pose', 'OpenCV'],
+    note: {
+      en: 'Supervised by Yue Li, XJTLU. Published at ASSETS ’26.',
+      zh: '指导老师：西交利物浦大学 Yue Li。相关论文发表于 ASSETS ’26。',
+    },
+  },
+  {
     id: 'perspective-freeze',
     number: '05',
     title: 'Perspective Freeze',
@@ -261,47 +302,6 @@ export const projects: Project[] = [
     ],
     tools: ['Unity', 'HLSL', 'Compute shaders', 'DICOM'],
     note: { en: 'Supervised by Nan Xiang, XJTLU.', zh: '指导老师：西交利物浦大学 Nan Xiang。' },
-  },
-  {
-    id: 'holdlight',
-    number: '07',
-    title: 'HoldLight',
-    category: 'research',
-    discipline: { en: 'Accessibility · Human–computer interaction', zh: '无障碍 · 人机交互' },
-    supervisors: ['Yue Li'],
-    period: '02.2026 — 03.2026',
-    ongoing: false,
-    role: {
-      en: 'UI design lead and front-end developer, with contributions to user studies and hold-colour recognition',
-      zh: '主导 UI 设计，开发前端，参与用户实验与岩点颜色识别',
-    },
-    description: {
-      en: 'Making climbing routes easier to understand for blind and low-vision climbers.',
-      zh: '让盲人和低视力攀岩者更容易理解攀岩路线。',
-    },
-    overview: {
-      en: 'Twelve blind and low-vision climbers tested a mobile system that previews a route by audio before the climb and gives short directions to the next hold on the wall.',
-      zh: '12 位盲人和低视力攀岩者测试了这套手机引导系统。他们在上墙前分层收听路线预览，攀爬时根据简短的语音提示寻找下一处岩点。',
-    },
-    contributions: [
-      {
-        en: 'Led UI design and developed the React/TypeScript front end for scanning, preview, and guidance.',
-        zh: '主导 UI 设计，使用 React / TypeScript 开发扫描、路线预览与引导的前端界面。',
-      },
-      {
-        en: 'Contributed to hold-color classification using segmented color features, HSV rules, and a lightweight classifier.',
-        zh: '参与岩点颜色分类，结合分割区域的颜色特征、HSV 规则与轻量分类器。',
-      },
-      {
-        en: 'Contributed to user testing and a survey of 11 blind and low-vision climbers. Produced the course portfolio and poster.',
-        zh: '参与用户测试及面向 11 位盲人和低视力攀岩者的问卷调查，制作课程作品集与海报。',
-      },
-    ],
-    tools: ['React', 'TypeScript', 'MediaPipe Pose', 'Web Speech API', 'Node.js / Express', 'MongoDB', 'Python / OpenCV', 'PyTorch / Detectron2'],
-    note: {
-      en: 'Supervised by Yue Li, XJTLU. Published at ASSETS ’26.',
-      zh: '指导老师：西交利物浦大学 Yue Li。相关论文发表于 ASSETS ’26。',
-    },
   },
 ]
 

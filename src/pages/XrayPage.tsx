@@ -1,4 +1,5 @@
 import ProjectFacts from '../components/ProjectFacts'
+import ProjectBackLink from '../components/ProjectBackLink'
 import { useState, type KeyboardEvent } from 'react'
 import ProjectOpening from '../components/ProjectOpening'
 import { useSite } from '../lib/SiteContext'
@@ -53,7 +54,7 @@ export default function XrayPage() {
   const { t } = useSite()
   return (
     <article className="graphics-report xray-page">
-      <a className="eyebrow" href="#/projects/category/tools">← {t('Graphics & tools', '图形与工具')}</a>
+      <ProjectBackLink category="tools" />
       <ProjectOpening id="xray-overview" project="x-ray" title="Volumetric X-ray" film={<XrayFilm />}>
         <p className="xray-intro">{t(
           'A Unity renderer turns CT slices or an anatomical mesh into an X-ray projection. Rotate the body to see the ribs overlap, or change the exposure to compare the grain.',

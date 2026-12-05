@@ -1,4 +1,5 @@
 import ProjectFacts from '../components/ProjectFacts'
+import ProjectBackLink from '../components/ProjectBackLink'
 import ProjectOpening from '../components/ProjectOpening'
 import { StitchedVideo } from '../components/ProjectDemoVideo'
 import { GameplayFrames } from './between-sips/PlayerJourney'
@@ -166,7 +167,7 @@ export default function BetweenSipsPage() {
   const { language, t } = useSite()
   return (
     <article className="graphics-report sips-page">
-      <a className="eyebrow" href="#/projects/category/games">← {t('Games & XR', '游戏与 XR')}</a>
+      <ProjectBackLink category="games" />
       <ProjectOpening id="overview" project="between-sips" title={project.title}
         film={<GameplayFilm />}>
         <p>{copy(project.overview, language)}</p>

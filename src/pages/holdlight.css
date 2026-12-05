@@ -1,3 +1,4 @@
+.holdlight-resource-block > h3 { margin: 0; font: 700 23px/1.25 var(--font-hand); }
 .holdlight-paper-figure { width: min(100%, 46rem); margin: 1rem 0 1.25rem; }
 .holdlight-paper-figure img { display: block; width: 100%; height: auto; }
 .holdlight-paper-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .91rem; line-height: 1.45; }
@@ -7,6 +8,7 @@
 .holdlight-role .holdlight-conference-photo { width: min(100%, 22rem); margin: 1rem 0 0; }
 .holdlight-conference-photo img { display: block; width: 100%; height: auto; }
 @container project-content (min-width: 54rem) {
+  .holdlight-resources .holdlight-paper-link { margin-inline-start: auto; }
   .holdlight-guidance {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

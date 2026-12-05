@@ -1,4 +1,5 @@
 import ProjectFacts from '../components/ProjectFacts'
+import ProjectBackLink from '../components/ProjectBackLink'
 import { holdLightPaper } from '../data/content'
 import { assetUrl } from '../data/projectVisuals'
 import PortfolioIcon from '../components/PortfolioIcon'
@@ -28,15 +29,17 @@ export default function HoldLightPage() {
   )
   return (
     <article className="graphics-report holdlight-page">
-      <a className="eyebrow" href="#/projects/category/research">← {t('Interaction', '交互设计')}</a>
+      <ProjectBackLink category="research" />
       <ProjectOpening id="holdlight-demo" project="holdlight" title="HoldLight">
         <p>{t(
           'HoldLight began as a group project in my third-year Human-Centric Computing course at XJTLU. Working with Dr Yue Li, we designed a mobile system that lets blind and low-vision climbers preview a route by ear and hear short directions to the next hold.',
           '大三下学期，我和同学在西交利物浦大学的人机交互课程（Human-Centric Computing）中开始了 HoldLight 项目。在李月老师的指导下，我们为盲人和低视力攀岩者设计了一套手机引导系统，让他们在上墙前听懂路线，攀爬时听取下一处岩点的方位。',
         )}</p>
         <ProjectFacts id="holdlight" />
-        <h3>{t('Project resources', '项目资料')}</h3>
-        <nav className="holdlight-resources" aria-label={t('Project resources', '项目资料')}>
+      </ProjectOpening>
+      <div className="holdlight-resource-block">
+        <h3 id="holdlight-resources-title">{t('Project resources', '项目资料')}</h3>
+        <nav className="holdlight-resources" aria-labelledby="holdlight-resources-title">
           <a className="holdlight-resource" href="https://github.com/Yuuu-05/HoldLight" target="_blank" rel="noreferrer">
             <PortfolioIcon id="github" />
             <span>GitHub</span>
@@ -49,7 +52,7 @@ export default function HoldLightPage() {
             <ProjectSketch name="poster-sheet" />
             <span>{t('Poster (PDF)', '海报（PDF）')}</span>
           </a>
-          <a className="holdlight-resource" href={holdLightPaper.url} target="_blank" rel="noreferrer">
+          <a className="holdlight-resource holdlight-paper-link" href={holdLightPaper.url} target="_blank" rel="noreferrer">
             <ProjectSketch name="research-paper" />
             <span>{t('View paper', '查看论文')}</span>
           </a>
@@ -58,8 +61,19 @@ export default function HoldLightPage() {
             <span>{t('XJTLU News', '西浦新闻报道')}</span>
           </a>
         </nav>
-      </ProjectOpening>
+      </div>
       <div className="report-transcript">
+        <section id="holdlight-abstract" data-thread-chapter aria-labelledby="holdlight-abstract-title" className="study-section">
+          <h2 id="holdlight-abstract-title" data-project-icon="research-paper">{t('Paper abstract', '论文摘要')}</h2>
+          <p>{t(
+            'Indoor climbing creates access barriers for blind and low-vision (BLV) climbers because route understanding and in-climb next-hold localization are typically visually mediated and socially dependent. We present HoldLight, a workflow-centered accessibility system combining layered pre-climb route preview, concise real-time next-hold cueing, and explicit fallback under uncertainty.',
+            '在室内攀岩中，理解路线和寻找下一处岩点通常依赖视觉，盲人和低视力攀岩者因而常需他人协助。我们提出了 HoldLight，一套围绕攀岩流程设计的无障碍系统。它在上墙前提供分层路线预览，在攀爬时实时给出简短的下一岩点提示，并在引导信息不确定时提供明确的后备方案。',
+          )}</p>
+          <p>{t(
+            'We grounded the design through formative inquiry with BLV climbers, refined the interaction via pilot testing, and conducted a controlled within-subjects evaluation comparing HoldLight with a controlled on-demand human-support condition derived from current support practices. Findings provide initial evidence that structured support can improve pre-climb route understanding, support recovery from next-hold uncertainty, and reduce immediate human re-entry for routine route-information clarification under controlled conditions. HoldLight contributes a bounded accessibility workflow, demonstrating where structured route-information is helpful, where explicit fallback is necessary, and how technical assistance can integrate with retained human safety oversight.',
+            '设计以对盲人和低视力攀岩者的前期调研为基础，并通过预试改进交互。在受控实验中，同一批参与者分别使用 HoldLight 和参考现有做法设置的按需人工引导。初步结果表明，结构化引导有助于攀岩者在上墙前理解路线，在找不到下一岩点时重新定位，并减少为确认常规路线信息而立即求助的次数。HoldLight 界定了这套辅助流程的适用范围，说明哪些环节适合提供结构化路线信息、何时需要启动后备方案，以及如何在保留人工安全监督的同时使用技术辅助。',
+          )}</p>
+        </section>
         <section aria-labelledby="holdlight-overview" className="study-section holdlight-guidance">
           <h2 id="holdlight-overview" data-thread-chapter>{t('Route guidance', '路线引导')}</h2>
           <figure className="holdlight-paper-figure">

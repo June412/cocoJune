@@ -237,7 +237,7 @@
       if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (location.href !== link.href) {
-        try { history.pushState(null, '', link.href); } catch { location.hash = link.hash; }
+        try { history.pushState(history.state, '', link.href); } catch { location.hash = link.hash; }
       }
       follow(link, true);
     });

@@ -1,4 +1,5 @@
 import ProjectFacts from '../components/ProjectFacts'
+import ProjectBackLink from '../components/ProjectBackLink'
 import { reportIntroductions, type ReportId } from '../data/graphicsReports'
 import { copy } from '../data/content'
 import PortfolioIcon from '../components/PortfolioIcon'
@@ -14,7 +15,7 @@ export default function GraphicsReportPage({ id, title }: { id: ReportId; title:
   const visual = projectVisuals[id]
   const isCard = id === 'opengl-2d-greeting-card'
   return <article className="graphics-report coursework-report">
-    <a className="eyebrow" href="#/projects/category/tools">← {t('Graphics & tools', '图形与工具')}</a>
+    <ProjectBackLink category="tools" />
     <ProjectOpening id="project-film" project={id} title={title} indexed={false}>
       {reportIntroductions[id].map(paragraph => <p key={paragraph.en}>{copy(paragraph, language)}</p>)}
       <ProjectFacts id={id} />

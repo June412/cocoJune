@@ -48,6 +48,7 @@ function initialLanguage(): Language {
 
 export default function App() {
   const [route, setRoute] = useState(getRoute)
+  const [entryHash, setEntryHash] = useState<string | null>(() => history.state?.entryHash ?? null)
   const [language, setLanguage] = useState<Language>(initialLanguage)
   const previousRoute = useRef(route)
   const portfolioUrl = portfolioDocumentUrl(route, language)
@@ -55,11 +56,23 @@ export default function App() {
     if (portfolioUrl) window.location.replace(portfolioUrl)
   }, [portfolioUrl])
   useEffect(() => {
-    const onHashChange = () => {
+    let lastPath = getRoute()
+    let source: string | null = history.state?.entryHash ?? null
+    const onHashChange = (event?: HashChangeEvent) => {
       const redirect = currentRedirect()
       // Fragment navigation lets the chapter rail follow the new address too.
       if (redirect) window.location.replace(`#${redirect}`)
-      setRoute(getRoute())
+      const path = getRoute()
+      if (history.state && 'entryHash' in history.state) {
+        source = history.state.entryHash
+      } else {
+        // Chapter links keep the original page of entry. Browser Back restores it.
+        if (event && path !== lastPath) source = new URL(event.oldURL).hash || '#/'
+        try { history.replaceState({ ...history.state, entryHash: source }, '') } catch { /* Also works in memory for restricted file readers. */ }
+      }
+      lastPath = path
+      setEntryHash(source)
+      setRoute(path)
     }
     onHashChange()
     window.addEventListener('hashchange', onHashChange)
@@ -148,7 +161,7 @@ export default function App() {
       </div>
     )
   return (
-    <SiteContext.Provider value={{ language, setLanguage }}>
+    <SiteContext.Provider value={{ language, setLanguage, entryHash }}>
       <SiteLayout route={route} projectCategory={oldHouse ? 'research' : detailProject?.category}>
         {detailProject ? <ProjectReader id={detailProject.id}>{page}</ProjectReader> : page}
       </SiteLayout>
