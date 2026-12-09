@@ -70,7 +70,6 @@
     text-decoration: underline;
   }
   .personal-project-bar nav a:is([aria-current], :hover) { color: var(--ink); text-decoration-color: currentColor; }
-  .personal-project-bar:lang(zh-CN) a { font: 500 14px/1.5 var(--body); }
   .personal-project-bar small { font: 500 10px/1 var(--body); color: var(--muted); }
   .personal-site-bottom { margin-block-start: 24px; }
   .roomies-case .masthead {
@@ -343,7 +342,6 @@
   .roomies-case .trn-triptych, .roomies-case .making-example-grid { row-gap: 14px; }
   .personal-project-bar nav { gap: 0 12px; }
   .personal-project-bar nav a { font-size: 17px; }
-  .personal-project-bar:lang(zh-CN) nav a { font-size: 13px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .roomies-case :is(.plate-controls, .trn-switch, .pp-switches) button { transition: color .15s, border-color .15s, transform .15s; }

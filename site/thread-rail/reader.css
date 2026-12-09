@@ -1,6 +1,5 @@
 @font-face { font-family: 'Rail handwriting'; src: url('../fonts/PatrickHand-Regular.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Rail brush'; src: url('../fonts/MaShanZheng-navigation.ttf?v=8da0e1be2a') format('truetype'); font-display: swap; }
-:root { --rail-handwriting: 'Rail handwriting', 'Rail brush', 'Portfolio brush', 'Kaiti SC', cursive; }
+:root { --rail-handwriting: 'Rail handwriting', cursive; }
 @media screen {
   .is-work #main-content:has(.thread-layout) { width: 100%; }
   .thread-layout {

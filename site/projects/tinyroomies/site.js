@@ -1,9 +1,5 @@
 "use strict";
 
-const translatePage = window.bindProjectTranslation(document.body, window.TinyRoomiesChinese);
-const inChinese = () => document.documentElement.lang.startsWith("zh");
-const localText = text => inChinese() ? (window.TinyRoomiesChinese[text] ?? text) : text;
-
 const detailDialog = document.getElementById("art-detail");
 if (detailDialog) {
   const detailImage = detailDialog.querySelector("img");
@@ -20,7 +16,7 @@ if (detailDialog) {
   function fitImage() {
     viewport.classList.remove("magnified", "panning");
     detailImage.style.removeProperty("width");
-    zoom.textContent = localText("Magnify 2×");
+    zoom.textContent = "Magnify 2×";
     zoom.setAttribute("aria-pressed", "false");
     viewport.scrollTo(0, 0);
     dragging = null;
@@ -61,7 +57,7 @@ if (detailDialog) {
     if (!Number.isFinite(width) || !width) return;
     detailImage.style.width = width * 2 + "px";
     viewport.classList.add("magnified");
-    zoom.textContent = localText("Fit image");
+    zoom.textContent = "Fit image";
     zoom.setAttribute("aria-pressed", "true");
     viewport.scrollTo((viewport.scrollWidth - viewport.clientWidth) / 2, (viewport.scrollHeight - viewport.clientHeight) / 2);
     viewport.focus({ preventScroll: true });
@@ -149,20 +145,20 @@ document.addEventListener("play", event => {
 const drawingGuide = document.querySelector(".drawing-guide");
 const referenceStill = document.querySelector("[data-manual-still]");
 const referencePages = {
-  "01_PageCabinet": ["display-cabinet", "Display cabinet · in-game manual", "收藏柜 · 游戏内图纸"],
-  "02_KeeperFoldDesk": ["folding-worktable", "Folding worktable · in-game manual", "折叠工作桌 · 游戏内图纸"],
-  "02_KeeperBench": ["knock-down-bench", "Knock-down bench · in-game manual", "可拆长凳 · 游戏内图纸"]
+  "01_PageCabinet": ["display-cabinet", "Display cabinet · in-game manual"],
+  "02_KeeperFoldDesk": ["folding-worktable", "Folding worktable · in-game manual"],
+  "02_KeeperBench": ["knock-down-bench", "Knock-down bench · in-game manual"]
 };
 let openDrawing = "04_LeafShelf";
 function updateManualStill() {
   const study = referencePages[openDrawing];
   const image = referenceStill.querySelector("img");
-  const caption = study ? study[inChinese() ? 2 : 1] : localText("Reading shelf · in-game manual");
-  const src = study ? "drawings/pieces/" + study[0] + (inChinese() ? "-zh.webp" : "-en.webp") : "narrative/manual-main.webp";
+  const caption = study ? study[1] : "Reading shelf · in-game manual";
+  const src = study ? "drawings/pieces/" + study[0] + "-en.webp" : "narrative/manual-main.webp";
   if (image.getAttribute("src") !== src) image.src = src;
-  image.alt = study ? caption : localText("The assembled shelf on the left page and the current insertion step on the right");
+  image.alt = study ? caption : "The assembled shelf on the left page and the current insertion step on the right";
   referenceStill.querySelector("figcaption").textContent = caption;
-  referenceStill.querySelector("button")?.setAttribute("aria-label", (inChinese() ? "放大图片：" : "Enlarge image: ") + image.alt);
+  referenceStill.querySelector("button")?.setAttribute("aria-label", "Enlarge image: " + image.alt);
 }
 window.addEventListener("message", event => {
   if (!drawingGuide || event.source !== drawingGuide.contentWindow) return;
@@ -217,27 +213,11 @@ new IntersectionObserver(([entry], observer) => {
 function tellManual(message) {
   drawingGuide.contentWindow?.postMessage(message, location.protocol === "file:" ? "*" : location.origin);
 }
-function notifyManualLanguage() {
-  tellManual({ type: "tinyroomies-language", language: inChinese() ? "zh" : "en" });
-}
 let lastGuideWidth;
 new ResizeObserver(([entry]) => {
   if (entry.contentRect.width === lastGuideWidth) return;
   lastGuideWidth = entry.contentRect.width;
   tellManual({ type: "tinyroomies-guide-measure" });
 }).observe(drawingGuide);
-drawingGuide.addEventListener("load", notifyManualLanguage);
-document.addEventListener("tinyroomies-language-change", event => {
-  translatePage(event.detail);
-  document.title = localText("TinyRoomies — Game design portfolio") + " — Junyan He";
-  for (const button of document.querySelectorAll(".enlarge-art")) {
-    button.setAttribute("aria-label", (inChinese() ? "放大图片：" : "Enlarge image: ") + button.querySelector("img").alt);
-  }
-  for (const stage of document.querySelectorAll(".model-stage[aria-keyshortcuts]")) {
-    stage.setAttribute("aria-label", stage.querySelector("img").alt + (inChinese()
-      ? "。拖动或用方向键旋转，按 Home 复位。"
-      : ". Drag to rotate, or use the arrow keys. Home resets the view."));
-  }
-  notifyManualLanguage();
-  updateManualStill();
-});
+drawingGuide.addEventListener("load", () => tellManual({ type: "tinyroomies-guide-measure" }));
+updateManualStill();

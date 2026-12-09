@@ -79,8 +79,6 @@
 .casebook .case-notes .table-wrap { overflow-x: auto; }
 .casebook .case-notes table { width: 100%; }
 .casebook .case-notes summary { font-weight: 700; cursor: pointer; }
-.casebook .case-notes [lang="zh-CN"] { font: 16px/1.7 var(--body); }
-.casebook .case-notes [lang="zh-CN"] :is(h2,h3,summary) { font-family: var(--body); }
 @media screen and (max-width: 720px) {
   .roomies-case #main :is(.hero-layout,.story-intro) { grid-template-columns: minmax(0,1fr); gap: 8px; }
   .casebook .residents { grid-template-columns: repeat(2,minmax(0,1fr)); }

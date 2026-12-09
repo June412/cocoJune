@@ -50,17 +50,16 @@
         Math.floor(value / 60) + ':' + String(Math.floor(value % 60)).padStart(2,'0');
       let pendingSeek = null;
       const update = () => {
-        const zh = document.documentElement.lang.startsWith('zh');
-        const label = zh ? this.dataset.zh : this.dataset.en;
+        const label = this.dataset.label || audio.getAttribute('aria-label') || 'Audio recording';
         const active = !audio.paused && !audio.ended;
         title.textContent = label;
-        toggle.setAttribute('aria-label', (active ? (zh ? '暂停' : 'Pause') : (zh ? '播放' : 'Play')) + ' · ' + label);
+        toggle.setAttribute('aria-label', (active ? 'Pause' : 'Play') + ' · ' + label);
         toggle.dataset.playing = String(active);
         const seconds = pendingSeek === null ? audio.currentTime : pendingSeek * duration();
         const fraction = Math.max(0, Math.min(1, seconds / duration()));
         controls.style.setProperty('--played', (fraction * 100) + '%');
         slider.value = String(Math.round(fraction * 1000));
-        slider.setAttribute('aria-label', (zh ? '调整播放位置' : 'Seek') + ' · ' + label);
+        slider.setAttribute('aria-label', 'Seek' + ' · ' + label);
         slider.setAttribute('aria-valuetext', clock(seconds) + ' / ' + clock(duration()));
         time.textContent = clock(seconds > 0 && !audio.ended ? seconds : duration());
         time.title = clock(seconds) + ' / ' + clock(duration());
@@ -90,14 +89,11 @@
         controls.hidden = true;
         audio.controls = true;
       });
-      this.language = new MutationObserver(update);
-      this.language.observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
       update();
     }
 
     disconnectedCallback() {
       this.events?.abort();
-      this.language?.disconnect();
       if (this.audio) { this.audio.pause(); this.audio.controls = true; }
       this.controls?.remove();
       this.controls = null;

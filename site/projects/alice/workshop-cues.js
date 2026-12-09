@@ -23,7 +23,6 @@
 })();
 
 (() => {
-    // The same fixed-camera captures are available in both languages.
     let selectedIndex=1, split=50;
     class WeatherComparison extends HTMLElement {
         connectedCallback(){
@@ -57,12 +56,12 @@
             this.zoom.dataset.workshopSrc=src;
             this.zoom.dataset.caption=label;
             this.zoom.querySelector('span').textContent=label;
-            this.zoom.setAttribute('aria-label',(this.dataset.climateLang==='en'?'Enlarge':'放大')+' · '+label);
+            this.zoom.setAttribute('aria-label',('Enlarge')+' · '+label);
         }
         showSplit(value){
             split=value;
             this.range.value=String(value);
-            this.range.setAttribute('aria-valuetext',this.dataset.climateLang==='en'?value+'% clear afternoon':'左侧晴天 '+value+'%');
+            this.range.setAttribute('aria-valuetext',value+'% clear afternoon');
             this.plate.style.setProperty('--weather-split',value+'%');
         }
     }

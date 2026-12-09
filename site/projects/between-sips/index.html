@@ -8,12 +8,13 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../favicon.svg?v=64c4738997">
   </head>
   <body>
-    <a href="../../#/projects/between-sips">Between Sips · 心绪茶寮</a>
+    <a href="../../#/projects/between-sips">Between Sips</a>
     <script>
       // The same project entry opens from a published site or the offline portfolio folder.
       const here = new URL(location.href)
       const inCheckout = here.protocol === 'file:' || here.pathname.includes('/public/projects/between-sips/')
       const target = new URL(inCheckout ? '../../../Junyan-He.html' : '../../', here)
+      here.searchParams.delete('lang')
       target.search = here.search
       target.hash = '/projects/between-sips' + here.hash
       document.querySelector('a').href = target.href

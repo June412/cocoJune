@@ -5,11 +5,6 @@
   src: url('../../fonts/PatrickHand-Regular.woff2') format('woff2');
   font-display: swap;
 }
-@font-face {
-  font-family: 'Ma Shan Zheng';
-  src: url('../../fonts/MaShanZheng-navigation.ttf') format('truetype');
-  font-display: swap;
-}
 
 /* These documents also open from disk. Keep the same font and linen paths relative to public/. */
 @font-face {
@@ -56,7 +51,6 @@ body.personal-alice {
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
-.personal-alice:lang(zh-CN) { --font-prose: var(--font-body); }
 .personal-alice ::selection { background: #e6d599; color: var(--ink); }
 .personal-alice :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .personal-alice :is(button, a, select, input[type="range"]) { -webkit-tap-highlight-color: transparent; }
@@ -120,7 +114,6 @@ body.personal-alice {
     font: 400 20px/1.5 var(--font-prose);
     color: var(--prose-ink);
   }
-  .personal-alice #main .lead:lang(zh-CN) { font-size: 18px; line-height: 1.7; }
   .personal-alice #main :is(figcaption, .caption, .view-count, .filter, .work-info p, .small, .gallery-count) {
     color: var(--muted);
     font-family: var(--font-prose);
@@ -175,7 +168,6 @@ body.personal-alice {
     background: var(--paper);
     font: 700 20px/1.3 var(--font-hand);
   }
-  .personal-alice .admission-film-launch:lang(zh-CN) { font: 600 16px/1.5 var(--font-body); }
   .personal-alice .admission-film-launch:hover { color: var(--link); background: var(--paper); }
   .personal-alice .admission-film-dialog, .personal-alice .lightbox {
     background: var(--paper) url('../../textures/wrinkled-linen-v1.webp') repeat center top / 840px;
@@ -187,9 +179,6 @@ body.personal-alice {
     font: 700 28px/1.25 var(--font-hand);
     letter-spacing: 0;
     color: var(--ink);
-  }
-  .personal-alice .dialog-info h2:lang(zh-CN), .personal-alice .admission-film-mast h2:lang(zh-CN) {
-    font: 650 20px/1.45 var(--font-body);
   }
   .personal-alice .dialog-info :is(p, .text-link), .personal-alice .dialog-bar { font-size: 14px; }
 
@@ -264,7 +253,6 @@ body.personal-alice {
   .reader-column .gallery-pager { flex-wrap: wrap; }
   .personal-alice #main { padding-bottom: 22px; }
   .personal-alice .chapter-links a { font-size: 17px; padding-block: 6px; }
-  .personal-alice .chapter-links a:lang(zh-CN) { font-size: 14px; }
   .personal-alice #main .story-figures { gap: 8px; }
   .alice-technical-doc #main :is(.grid.two, .sample-layout, .access-layout, .fabric-study-layout) { grid-template-columns: minmax(0,1fr); }
 }

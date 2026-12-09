@@ -9,7 +9,6 @@
   font: 700 30px/1.5 var(--font-hand);
   color: var(--ink);
 }
-:host(:lang(zh-CN)) { --nav-size: 16px; --small-size: 13px; font: 400 18px/1.5 var(--font-body); }
 :host *, :host *::before, :host *::after { box-sizing: border-box; }
 :host button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 :host :where(a) { color: var(--link); text-underline-offset: .16em; text-decoration-thickness: 1.5px; }
@@ -17,7 +16,6 @@
 :host :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 :host .chrome-skip { position: absolute; z-index: 30; top: -120px; left: 16px; padding: 8px 12px; background: #fff8e8; }
 :host .chrome-skip:focus { top: 12px; }
-@media (max-width: 700px) { :host(:lang(zh-CN)) { --small-size: 12px; } }
 @media print { :host { display: none; } }
 
 /* Match the space below the personal site's main navigation. */
@@ -37,16 +35,12 @@
     text-underline-offset: .16em;
     font: 700 18px/1.5 var(--font-hand, var(--hand));
   }
-  :is(.personal-alice, .personal-roomies) #main > .case-return:lang(zh-CN) {
-    font: 400 13px/1.5 var(--portfolio-prose);
-  }
   :is(.personal-alice, .personal-roomies) #main > .case-return:is(:hover, :focus-visible) { color: var(--link); }
   .roomies-case #main > .case-return {
     width: min(var(--case-reading), calc(100% - 2 * var(--case-gutter)));
   }
 }
 @media screen and (max-width: 700px) {
-  :is(.personal-alice, .personal-roomies) #main > .case-return:lang(zh-CN) { font-size: 12px; }
   :is(body.personal-alice, body.personal-roomies) { --case-reading: 480px; --case-gutter: 24px; }
   body > .personal-site-chrome:first-child { margin-block-end: 42px; }
 }

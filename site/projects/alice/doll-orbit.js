@@ -131,7 +131,6 @@
             this.poster=this.querySelector('.doll-poster');
             this.canvas=this.querySelector('canvas');
             this.status=this.querySelector('[role=status]');
-            this.english=this.closest('[lang]')?.lang?.startsWith('en');
             const on=(el,type,fn)=>el.addEventListener(type,fn,{signal});
             on(this.surface,'pointerdown',e=>{
                 if(e.button!==0)return;
@@ -175,7 +174,7 @@
             this.life?.abort();this.sizeObserver?.disconnect();
             cancelAnimationFrame(this.frameId);
             this.renderer?.dispose();this.renderer=null;
-            // Release both contexts on a language change instead of relying on the
+            // Release both contexts when the viewer unmounts instead of relying on the
             // browser's context limit while the new pair is being created.
             this.context?.getExtension('WEBGL_lose_context')?.loseContext();
         }
@@ -206,7 +205,7 @@
                 if(options[type])this.change(...options[type]);
             }
             this.schedule();
-            this.status.textContent=this.english?`Rotation ${Math.round(this.state.yaw)} degrees, zoom ${Math.round(this.state.zoom*100)} percent.`:`旋转 ${Math.round(this.state.yaw)} 度，缩放 ${Math.round(this.state.zoom*100)}%。`;
+            this.status.textContent=`Rotation ${Math.round(this.state.yaw)} degrees, zoom ${Math.round(this.state.zoom*100)} percent.`;
         }
         schedule(){
             if(!this.frameId)this.frameId=requestAnimationFrame(()=>{this.frameId=0;this.draw();});
@@ -223,23 +222,22 @@
             this.poster.style.transform=`scale(${zoom})`;
         }
     }
-    function gallery(language){
-        const english=language==='en';
-        const tr=(zh,en)=>english?en:zh;
-        const hint=tr('拖动可旋转，双指可缩放。','Drag to rotate. Pinch to zoom.');
+    function gallery(){
+
+        const hint='Drag to rotate. Pinch to zoom.';
         const actions=[
-            ['left','←','向左旋转','Rotate left'], ['right','→','向右旋转','Rotate right'],
-            ['out','−','缩小','Zoom out'], ['in','+','放大','Zoom in'],
-            ['reset',tr('复位','Reset'),'恢复正面视角','Reset front view']
+            ['left', '←', 'Rotate left'], ['right', '→', 'Rotate right'],
+            ['out', '−', 'Zoom out'], ['in', '+', 'Zoom in'],
+            ['reset', 'Reset', 'Reset front view']
         ];
         const viewers=['alice','panda'].map(id=>{
-            const label=id==='alice'?tr('Alice 布偶','Alice'):tr('小国王熊猫','Little King Panda');
-            const controls=actions.map(([action,symbol,zh,en])=>
-                `<button type="button" data-orbit-action="${action}" title="${tr(zh,en)}" aria-label="${tr(zh,en)}">${symbol}</button>`
+            const label=id==='alice'?'Alice':'Little King Panda';
+            const controls=actions.map(([action,symbol,en])=>
+                `<button type="button" data-orbit-action="${action}" title="${en}" aria-label="${en}">${symbol}</button>`
             ).join('');
             return `<alice-doll-viewer data-doll="${id}">
                 <figure class="doll-figure">
-                    <div class="doll-stage" tabindex="0" role="group" aria-label="${label} · ${tr('可旋转模型','interactive model')}" aria-describedby="doll-gesture doll-keys">
+                    <div class="doll-stage" tabindex="0" role="group" aria-label="${label} · interactive model" aria-describedby="doll-gesture doll-keys">
                         <img class="doll-poster" src="assets/turntable-${id}/000.webp" width="800" height="800" alt="${label}" draggable="false" loading="lazy">
                         <canvas aria-hidden="true"></canvas>
                     </div>
@@ -249,7 +247,7 @@
             </alice-doll-viewer>`;
         }).join('');
         return `<div id="model-view-panel" class="doll-models"><div class="doll-pair">${viewers}</div>
-            <p class="doll-hint" id="doll-gesture">${hint}</p><span class="orbit-sr" id="doll-keys">${tr('方向键旋转，加减号缩放，Home 键复位。','Use the arrow keys to rotate, plus or minus to zoom, and Home to reset.')}</span></div>`;
+            <p class="doll-hint" id="doll-gesture">${hint}</p><span class="orbit-sr" id="doll-keys">Use the arrow keys to rotate, plus or minus to zoom, and Home to reset.</span></div>`;
     }
     window.AliceDollOrbit={gallery};
     customElements.define('alice-doll-viewer',DollOrbit);

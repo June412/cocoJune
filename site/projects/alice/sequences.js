@@ -19,7 +19,7 @@
         return group;
     }
 
-    function groupSteps(section, isEn) {
+    function groupSteps(section) {
         const body = section.querySelector('.section-body');
         const rows = [...body.querySelectorAll(':scope > .process-row')];
         const isCushion = section.id === 'cushion';
@@ -31,19 +31,19 @@
                 const [controls, result] = craft.querySelectorAll('figure');
                 if (controls && result) {
                     row.append(result);
-                    const detail = detailView(isEn ? 'Workbench settings' : '工作台参数', controls);
+                    const detail = detailView('Workbench settings', controls);
                     if (isCushion) detail.classList.add('cushion-settings');
                     panel.append(detail);
                     craft.remove();
                 }
             }
             if (next?.matches('figure, .figure-pair')) {
-                let label = isEn ? 'Additional view' : '更多视图';
-                if (next.matches('.figure-pair')) label = isEn ? 'Leaf and edge details' : '叶片与锁边细节';
+                let label = 'Additional view';
+                if (next.matches('.figure-pair')) label = 'Leaf and edge details';
                 if (isCushion) label = next.matches('.figure-pair')
-                    ? (isEn ? 'Blanket stitches and binding' : '毛毡锁边与抱枕包边')
-                    : (isEn ? 'Satin thread up close' : '叶片绣线细节');
-                if (next.querySelector('[data-image="aliceSend"]')) label = isEn ? 'Return parcel' : '寄回包裹';
+                    ? ('Blanket stitches and binding')
+                    : ('Satin thread up close');
+                if (next.querySelector('[data-image="aliceSend"]')) label = 'Return parcel';
                 panel.append(detailView(label, next));
             }
             panel.prepend(row);
@@ -73,7 +73,7 @@
         }, { passive: false });
     }
 
-    function install(section, isEn) {
+    function install(section) {
         const body = section.querySelector('.section-body');
         if (!body || body.querySelector('.step-sequence')) return;
         const firstRow = body.querySelector(':scope > .process-row');
@@ -81,7 +81,7 @@
 
         const sequence = node('div','step-sequence');
         firstRow.before(sequence);
-        const panels = groupSteps(section, isEn);
+        const panels = groupSteps(section);
         const isCommission = section.id !== 'cushion';
         const progress = isCommission ? null : node('span','sequence-progress');
         const ticks = isCommission ? [] : panels.map(() => node('i'));
@@ -119,7 +119,7 @@
         announcement.setAttribute('aria-atomic','true');
         const controls = [-1,1].map(delta => {
             const previous = delta < 0;
-            const label = previous ? (isEn ? 'Previous step' : '上一步') : (isEn ? 'Next step' : '下一步');
+            const label = previous ? ('Previous step') : ('Next step');
             const b = node('button','sequence-arrow browse-arrow ' + (previous ? 'browse-prev' : 'browse-next'));
             b.type = 'button';
             b.title = label;
@@ -130,7 +130,7 @@
             return b;
         });
         sequence.setAttribute('role','group');
-        sequence.setAttribute('aria-roledescription', isEn ? 'carousel' : '轮播');
+        sequence.setAttribute('aria-roledescription', 'carousel');
         const title = section.querySelector('h2, h3');
         if (!title.id) title.id = section.id + '-step-heading';
         sequence.setAttribute('aria-labelledby',title.id);
@@ -140,7 +140,7 @@
             heading.textContent = text;
             if (!heading.id) heading.id = section.id + '-step-' + (n + 1);
             panel.setAttribute('role','group');
-            panel.setAttribute('aria-roledescription', isEn ? 'step' : '步骤');
+            panel.setAttribute('aria-roledescription', 'step');
             panel.setAttribute('aria-labelledby', heading.id);
             return text;
         });
@@ -159,7 +159,7 @@
                 tick.classList.toggle('is-current', n === next);
                 tick.classList.toggle('is-past', n < next);
             });
-            const position = (isEn ? 'Step ' : '步骤 ') + (next + 1) + ' / ' + panels.length;
+            const position = ('Step ') + (next + 1) + ' / ' + panels.length;
             if (progress) progress.textContent = position;
             controls[0].setAttribute('aria-disabled', String(next === 0));
             controls[1].setAttribute('aria-disabled', String(next === panels.length - 1));
@@ -193,9 +193,9 @@
         showPanel.get(panel)?.();
     }
 
-    function mount(root = document, lang = document.documentElement.lang) {
+    function mount(root = document) {
         const sections = root.matches?.(sectionSelector) ? [root] : root.querySelectorAll(sectionSelector);
-        sections.forEach(section => install(section, lang === 'en'));
+        sections.forEach(section => install(section));
         reveal(document.getElementById(location.hash.slice(1)));
     }
 

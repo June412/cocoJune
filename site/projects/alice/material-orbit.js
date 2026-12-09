@@ -229,16 +229,15 @@
     return node;
   }
 
-  function mount(stage, material, label, lang) {
+  function mount(stage, material, label) {
     if (viewers.has(stage)) viewers.get(stage)();
-    const chinese = String(lang || document.documentElement.lang).toLowerCase().startsWith('zh');
-    const tr = (zh, en) => chinese ? zh : en;
+
     const name = label || material.label;
     const wrap = element('div', 'swatch-orbit');
     const picture = element('div', 'swatch-orbit-picture');
     picture.tabIndex = 0;
     picture.setAttribute('role', 'group');
-    picture.setAttribute('aria-label', name + tr('，360° 材质球', ', 360° material sphere'));
+    picture.setAttribute('aria-label', name + ', 360° material sphere');
     picture.setAttribute('aria-busy', 'true');
     const poster = element('img', 'swatch-orbit-poster');
     poster.src = material.image.src;
@@ -247,7 +246,7 @@
     controls.hidden = true;
     const hint = element('span', 'swatch-orbit-hint');
     hint.id = 'swatch-orbit-help-' + ++nextId;
-    hint.textContent = tr('拖动旋转', 'Drag to rotate');
+    hint.textContent = 'Drag to rotate';
     const group = element('div', 'swatch-orbit-actions');
     const status = element('span', 'swatch-orbit-status');
     status.setAttribute('role', 'status');
@@ -272,7 +271,7 @@
       yaw = ((toYaw % 360) + 360) % 360;
       pitch = Math.max(-90, Math.min(90, toPitch));
       requestDraw();
-      if (announce) status.textContent = tr('水平 ' + Math.round(yaw) + '°，俯仰 ' + Math.round(pitch) + '°', 'Rotation ' + Math.round(yaw) + '°, elevation ' + Math.round(pitch) + '°');
+      if (announce) status.textContent = 'Rotation ' + Math.round(yaw) + '°, elevation ' + Math.round(pitch) + '°';
     }
     function button(text, title, callback) {
       const b = element('button', 'swatch-orbit-button');
@@ -283,11 +282,11 @@
       on(b, 'click', callback);
       group.append(b);
     }
-    button('←', tr('向左旋转', 'Rotate left'), () => move(yaw - 15, pitch, true));
-    button('→', tr('向右旋转', 'Rotate right'), () => move(yaw + 15, pitch, true));
-    button('↑', tr('从上方查看', 'Orbit up'), () => move(yaw, pitch + 15, true));
-    button('↓', tr('从下方查看', 'Orbit down'), () => move(yaw, pitch - 15, true));
-    button(tr('复位', 'Reset'), tr('恢复正面视角', 'Reset front view'), () => move(0, 0, true));
+    button('←', 'Rotate left', () => move(yaw - 15, pitch, true));
+    button('→', 'Rotate right', () => move(yaw + 15, pitch, true));
+    button('↑', 'Orbit up', () => move(yaw, pitch + 15, true));
+    button('↓', 'Orbit down', () => move(yaw, pitch - 15, true));
+    button('Reset', 'Reset front view', () => move(0, 0, true));
     controls.append(hint, group, status);
     picture.append(poster);
     wrap.append(picture, controls);
@@ -380,7 +379,7 @@
     return dispose;
   }
 
-  // Chapters and language switches can replace a stage before a texture resolves.
+  // Navigation can replace a stage before a texture resolves.
   new MutationObserver(() => {
     for (const [stage, dispose] of viewers) if (!stage.isConnected || !stage.firstElementChild?.classList.contains('swatch-orbit')) dispose();
   }).observe(document.documentElement, { childList: true, subtree: true });

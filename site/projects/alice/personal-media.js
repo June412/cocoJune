@@ -3,7 +3,6 @@
 (() => {
   'use strict';
 
-  const chinese = () => document.documentElement.lang.toLowerCase().startsWith('zh');
   const textilePage = document.body.dataset.page === 'toolkit' || /\/toolkit-slides\.html$/.test(location.pathname);
   document.body.classList.toggle('personal-textile-media', textilePage);
 
@@ -35,13 +34,12 @@
     play.className = 'personal-yarn-play';
     const label = () => {
       const caption = video.getAttribute('aria-label') || host.querySelector('figcaption')?.textContent.trim() || '';
-      play.setAttribute('aria-label', [chinese() ? '播放视频' : 'Play video', caption].filter(Boolean).join(' · '));
+      play.setAttribute('aria-label', ['Play video', caption].filter(Boolean).join(' · '));
       const fallback = frame.querySelector('a');
-      if (fallback) fallback.textContent = chinese() ? '打开视频' : 'Open video';
+      if (fallback) fallback.textContent = 'Open video';
     };
     label();
     if (document.body.classList.contains('roomies-case')) {
-      document.addEventListener('tinyroomies-language-change', label);
     }
     frame.append(play);
     video.after(frame);
@@ -75,7 +73,7 @@
       const link = document.createElement('a');
       link.className = 'personal-video-file';
       link.href = source;
-      link.textContent = chinese() ? '打开视频' : 'Open video';
+      link.textContent = 'Open video';
       play.hidden = true;
       frame.append(link);
     });
@@ -91,7 +89,7 @@
   }
 
   scan(document.body);
-  // The reference replaces sections on language changes and opens its film
+  // The reference mounts new sections and opens its film
   // in a freshly constructed dialog. Decorate only new content.
   new MutationObserver(changes => {
     for (const change of changes) {

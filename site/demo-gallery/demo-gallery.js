@@ -7,7 +7,7 @@
   const arrowStyles = new URL('../styles/image-arrows.css?v=0340016643', source).href;
 
   class PortfolioDemoGallery extends HTMLElement {
-    static get observedAttributes() { return ['lang', 'heading']; }
+    static get observedAttributes() { return ['heading']; }
 
     constructor() {
       super();
@@ -58,16 +58,13 @@
         event.preventDefault();
         this.show(target);
       });
-      this.languageObserver = new MutationObserver(() => this.localize());
     }
 
     connectedCallback() {
-      this.languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
       this.refresh();
     }
 
-    disconnectedCallback() { this.languageObserver.disconnect(); }
-    attributeChangedCallback() { if (this.isConnected) this.localize(); }
+    attributeChangedCallback() { if (this.isConnected) this.updateLabels(); }
 
     refresh() {
       const old = this.frames[this.index];
@@ -78,18 +75,17 @@
       this.carousel.hidden = this.frames.length === 0;
       this.controls.hidden = this.frames.length < 2;
       this.carousel.tabIndex = this.frames.length > 1 ? 0 : -1;
-      this.localize();
+      this.updateLabels();
       this.show(this.index, false);
     }
 
-    localize() {
-      this.zh = (this.lang || document.documentElement.lang || 'en').toLowerCase().startsWith('zh');
+    updateLabels() {
       const title = this.shadowRoot.querySelector('.gallery-title');
-      title.textContent = this.zh ? '游戏演示' : 'Game demo';
+      title.textContent = 'Game demo';
       title.hidden = this.getAttribute('heading') === 'external';
-      this.carousel.setAttribute('aria-label', this.zh ? '游戏截图' : 'Gameplay screenshots');
-      this.carousel.setAttribute('aria-roledescription', this.zh ? '轮播' : 'carousel');
-      for (const [button, label] of [[this.previous, this.zh ? '上一张截图' : 'Previous screenshot'], [this.next, this.zh ? '下一张截图' : 'Next screenshot']]) {
+      this.carousel.setAttribute('aria-label', 'Gameplay screenshots');
+      this.carousel.setAttribute('aria-roledescription', 'carousel');
+      for (const [button, label] of [[this.previous, 'Previous screenshot'], [this.next, 'Next screenshot']]) {
         button.setAttribute('aria-label', label);
         button.title = label;
       }
@@ -107,7 +103,7 @@
         const image = frame.querySelector('img');
         if (image) image.loading = 'eager';
         const caption = frame.querySelector('figcaption')?.textContent.trim() || image?.alt || '';
-        const position = this.zh ? `第 ${this.index + 1} 张，共 ${total} 张` : `Screenshot ${this.index + 1} of ${total}`;
+        const position = `Screenshot ${this.index + 1} of ${total}`;
         this.status.textContent = [position, caption].filter(Boolean).join(' · ');
         if (oldFrameHadFocus) (frame.querySelector('button, a[href]') || this.carousel).focus({ preventScroll:true });
       }

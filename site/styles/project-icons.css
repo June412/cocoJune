@@ -111,9 +111,6 @@
   font: 700 var(--label-size, 22px)/1.5 var(--portfolio-heading);
   text-decoration: none;
 }
-.thread-copy :is(#main, .graphics-report) .project-resource-link:lang(zh) {
-  font: 400 var(--label-size, 15px)/1.5 var(--portfolio-prose);
-}
 .project-resource-link > :is(svg, img) {
   width: var(--project-icon-size);
   height: var(--project-icon-size);
@@ -141,5 +138,4 @@
 }
 @media (max-width: 700px) {
   .project-resource-link:lang(en) { --label-size: 21px; }
-  .project-resource-link:lang(zh) { --label-size: 14px; }
 }
