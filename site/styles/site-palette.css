@@ -1,0 +1,25 @@
+@font-face {
+  font-family: 'Portfolio brush';
+  src: url('../fonts/MaShanZheng-portfolio.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400 900;
+  /* 64-codepoint blocks present in the bundled brush font. */
+  unicode-range: U+3000-303F, U+4E00-55BF, U+5600-567F, U+56C0-5A7F, U+5B40-5CFF, U+5D40-5D7F,
+    U+5DC0-617F, U+61C0-6ABF, U+6B00-6E3F, U+6E80-6F3F, U+7040-733F, U+7380-75FF,
+    U+7640-7D3F, U+7E80-853F, U+8580-85FF, U+8640-867F, U+86C0-87FF, U+8840-8A3F,
+    U+8B40-8CBF, U+8D00-8E3F, U+8E80-8EBF, U+8F40-90FF, U+9140-91FF, U+9480-957F,
+    U+95C0-977F, U+97C0-97FF, U+9840-99BF, U+9A40-9AFF, U+9B40-9B7F, U+9C40-9CFF,
+    U+9E00-9E3F, U+9E80-9FBF, U+FF00-FF3F;
+}
+:root {
+  --portfolio-heading: 'Cardenio Modern', 'Portfolio brush', 'Kaiti SC', KaiTi, serif;
+  --portfolio-prose: 'Alegreya', Georgia, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
+  --ink: #5b4035;
+  --prose-ink: var(--ink);
+  --muted: #765f50;
+  --link: #007697;
+  --link-hover: #005c78;
+  --line: #d9c9ba;
+  /* Tint the transparent line drawings to #5b4035, including in the offline HTML. */
+  --line-art-filter: invert(50%) sepia(1) hue-rotate(-28deg) saturate(1.55) brightness(44.5%);
+}

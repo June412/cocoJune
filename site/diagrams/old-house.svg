@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 413" role="img" aria-labelledby="oh-name oh-desc" font-family="Arial,Helvetica,sans-serif">
+  <title id="oh-name">Two photographs of the living-room screen</title>
+  <desc id="oh-desc">Photograph the folding screen from above to form a bridge. The puppet pushes the crate across. The crate stays on the far cabinet while the bridge is recalled. Photograph the screen from below to make an upright print. Both the crate and the upright print must be in place before the lamp can join their shadows into a path to the hatch.</desc>
+  <defs><marker id="oh-arr" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 8 5 1 9" fill="none" stroke="#253442" stroke-width="1.8" stroke-linejoin="round"/></marker></defs>
+  <rect width="960" height="413" fill="#ffffff"/>
+  <g fill="none" stroke="#253442" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#oh-arr)">
+    <path d="M271 74H347"/><path d="M601 74H677"/>
+    <path d="M474 115V169"/><path d="M347 210H271"/>
+    <path d="M153 251V309"/><path d="M271 350H649"/>
+    <path d="M806 115V309"/>
+  </g>
+  <g stroke="#253442" stroke-width="1.8" fill="#ffffff">
+    <rect x="35" y="33" width="236" height="82" rx="4"/>
+    <rect x="347" y="33" width="254" height="82" rx="4"/>
+    <rect x="347" y="169" width="254" height="82" rx="4"/>
+    <rect x="35" y="169" width="236" height="82" rx="4"/>
+  </g>
+  <g fill="#e3f2fc" stroke="#075c91" stroke-width="1.8">
+    <rect x="677" y="33" width="250" height="82" rx="3"/>
+    <rect x="35" y="309" width="236" height="82" rx="3"/>
+  </g>
+  <rect x="649" y="309" width="278" height="82" rx="4" fill="#ffe17a" stroke="#253442" stroke-width="1.8"/>
+  <g fill="#17232c" text-anchor="middle" font-size="18" font-weight="700">
+    <text x="153" y="68">Make a flat bridge</text><text x="474" y="68">Move the tea crate</text>
+    <text x="802" y="68">Crate on far cabinet</text><text x="474" y="204">Recall the bridge</text>
+    <text x="153" y="204">Make an upright print</text><text x="153" y="344">Screen stands upright</text>
+    <text x="788" y="344" fill="#17232c">Join the shadows</text>
+  </g>
+  <g fill="#364854" text-anchor="middle" font-size="16">
+    <text x="153" y="94">Shoot the screen from above.</text><text x="474" y="94">Push it across on the print.</text>
+    <text x="802" y="94">Its position survives recall.</text><text x="474" y="230">Free the camera’s print slot.</text>
+    <text x="153" y="230">Shoot the screen from below.</text><text x="153" y="370">It now casts a tall shadow.</text>
+    <text x="788" y="370" fill="#17232c">Swing the lamp to reach the hatch.</text>
+  </g>
+  <g fill="#253442" font-size="16"><text x="487" y="147">once across</text><text x="818" y="238">crate shadow</text><text x="401" y="338">screen shadow</text></g>
+</svg>

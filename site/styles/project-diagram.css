@@ -1,0 +1,52 @@
+.project-diagram {
+  width: min(100%, 960px);
+  max-width: 100%;
+  margin: 1.5rem auto;
+  scroll-margin-top: 1.25rem;
+}
+.project-diagram-viewport,
+.project-diagram-zoom {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.project-diagram-viewport {
+  border: 1px solid #acbfcd;
+  border-radius: 3px;
+  background: #fff;
+}
+.project-diagram-viewport > :is(a, button) {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.project-diagram .project-diagram-viewport img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+.project-diagram figcaption > :is(strong, span) { display: block; }
+.project-diagram figcaption > strong { color: var(--ink); }
+.project-diagram figcaption {
+  border-left: 3px solid #f2c853;
+  padding-inline-start: .65rem;
+}
+.project-diagram figcaption > a { display: inline-block; margin-top: .2em; }
+.project-diagram-zoom { width: min(960px, calc(100vw - 66px)); }
+.project-lightbox .project-diagram-zoom img {
+  display: block;
+  width: 960px;
+  max-width: none;
+  height: auto;
+  max-height: none;
+}
+@media (max-width: 650px) {
+  .project-diagram-viewport > :is(a, button) { min-width: 900px; }
+}
+@media print {
+  .project-diagram-viewport > :is(a, button) { min-width: 0; }
+  .project-diagram figcaption > a { display: none; }
+}

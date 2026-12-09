@@ -1,0 +1,277 @@
+@media screen {
+  /* Keep chapter introductions on the reading column. Images and their controls
+     travel together so the guide wires, crop sliders and arrows stay aligned. */
+  [data-page="toolkit"].personal-alice #main :is(.wg-guide, .works-catalogue, .ts-showcase) {
+    width: var(--alice-spread);
+    max-width: none;
+    margin-inline: calc((100% - var(--alice-spread)) / 2);
+  }
+
+  [data-page="toolkit"].personal-alice #main :is(
+    .wg-examples, .step-sequence, .ts-export-images, .ts-gesture-atlas,
+    .ts-reuse, .ts-chart-study, .material-layout, .ts-night,
+    .ts-trial-process ol, .prop-atlas
+  ) {
+    width: var(--alice-wide);
+    max-width: none;
+    margin-inline: calc((100% - var(--alice-wide)) / 2);
+  }
+
+  [data-page="toolkit"].personal-alice #main .wg-board {
+    width: 100%;
+  }
+
+  [data-page="toolkit"] #main :is(.ts-gesture, .ts-reuse, .ts-evidence, .ts-session, .ts-ellipse-study, .ts-fabric-breakdown) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  [data-page="toolkit"].personal-alice #main .ts-reuse {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  [data-page="toolkit"] .ts-gesture-film figcaption {
+    margin-inline: 3%;
+  }
+
+  [data-page="toolkit"] .ts-gesture-film.personal-video-host > :is(video, .personal-video-tools) {
+    margin-block: clamp(12px, 1.6vw, 22px);
+  }
+
+  [data-page="toolkit"] #main :is(.wg-guide, .wg-examples, .ts-design, .ts-trial-process, .ts-pack-flow) {
+    margin-block-start: clamp(14px, 1.7vw, 24px);
+  }
+  [data-page="toolkit"] #main :is(.ts-choices, .sequence-toolbar) { margin-bottom: 10px; }
+  [data-page="toolkit"] #main :is(.ts-route, .ts-iterations, .ts-loom, .ts-metric, .ts-night, .ts-research) {
+    margin-block: 12px 18px;
+  }
+  [data-page="toolkit"] #main :is(.ts-showcase article, .ts-gesture, .ts-reuse, .ts-evidence, .ts-fabric-breakdown, .ts-ellipse-study) {
+    padding-block: 14px;
+  }
+  [data-page="toolkit"] #main .ts-review { margin-block: 20px 0; }
+  [data-page="toolkit"] #cases article.case-study {
+    margin-top: 18px;
+  }
+  [data-page="toolkit"] #cases article.case-study + article.case-study {
+    padding-top: 16px;
+  }
+  [data-page="toolkit"] #cases .figure-pair { margin-block: 8px 10px; }
+  [data-page="toolkit"] #main .wg-examples figure { padding-top: 8px; }
+  [data-page="toolkit"] #main .wg-examples figcaption { padding-top: 4px; }
+  [data-page="toolkit"] #main .ts-showcase article header { margin-bottom: 6px; }
+  [data-page="toolkit"] #main .ts-work-phases img { aspect-ratio: 1.52; }
+  [data-page="toolkit"] #main .ts-work-phases { row-gap: 12px; }
+  [data-page="toolkit"] #main .ts-work-phases figcaption { margin-top: 4px; }
+  [data-page="toolkit"] #main .ts-reuse .ts-filmstrip img {
+    height: clamp(126px, 17vw, 220px);
+  }
+  [data-page="toolkit"] #main .work-image { height: clamp(132px, 16vw, 192px); }
+  [data-page="toolkit"] #main .ts-path-flow span { margin-top: 2px; }
+  [data-page="toolkit"] #main .ts-showcase { margin-block: 14px 22px; }
+  [data-page="toolkit"] #main .prop-atlas { margin-block: 12px; }
+  [data-page="toolkit"] #workflow .project-notes { margin-top: 20px; padding-top: 14px; }
+  [data-page="toolkit"] #main .wg-enlarge { margin-top: 4px; }
+  [data-page="toolkit"] #main .sequence-detail > h4 { margin-block: 8px 4px; }
+  [data-page="toolkit"] #main .gallery-pager { margin-top: 12px; }
+  [data-page="toolkit"] #main .ts-trial-process ol { row-gap: 12px; margin-block: 8px 14px; }
+  [data-page="toolkit"] #main .ts-ellipse-study { margin-top: 14px; }
+  [data-page="toolkit"] #cases .case-study > .prose { margin-bottom: 8px; }
+  [data-page="toolkit"] #main .wg-examples figure > button { max-height: 100px; }
+  [data-page="toolkit"] #main .ts-research :is(th,td) {
+    padding-block: 7px;
+  }
+}
+
+@media screen and (min-width: 900px) {
+  [data-page="toolkit"] #main .overview-tool .overview-actions {
+    align-items: flex-start;
+    flex-direction: row;
+  }
+
+  [data-page="toolkit"].personal-alice #main .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px clamp(20px, 2.5vw, 36px);
+  }
+
+  [data-page="toolkit"] #main .material-layout {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(24px, 4.5vw, 68px);
+  }
+
+  [data-page="toolkit"] #materials .material-buttons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  [data-page="toolkit"] #main .ts-export-images .image-button img {
+    height: clamp(215px, 23vw, 306px);
+  }
+}
+
+@media screen and (min-width: 1050px) {
+  [data-page="toolkit"] .wg-guide .wg-diagram {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3.8fr) minmax(0, 1fr);
+    gap: 8px clamp(18px, 1.7vw, 28px);
+  }
+}
+
+@media screen and (min-width: 900px) {
+  [data-page="toolkit"] #cases .case-study > .figure-pair img { max-height: 270px; object-fit: contain; }
+
+
+}
+
+@media screen and (max-width: 520px) {
+  [data-page="toolkit"] #main .work-image {
+    height: clamp(120px, 38vw, 184px);
+  }
+
+  [data-page="toolkit"] #main :is(.ts-chart-study, .step-sequence) {
+    /* The image can reach the edge while captions and controls retain a touch gutter. */
+    padding-inline: 4px;
+  }
+}
+
+@media screen and (max-width: 1049px) {
+  [data-page="toolkit"] #main .wg-note { padding-block: 7px; }
+  [data-page="toolkit"] #main .wg-sample { height: 58px; }
+}
+@media screen and (max-width: 610px) {
+  [data-page="toolkit"] #main .wg-examples { gap: 8px; }
+  [data-page="toolkit"] #main .wg-examples figure > button { height: 58px; }
+  [data-page="toolkit"] #main .ts-gesture { gap: 6px; padding-block: 10px; }
+  [data-page="toolkit"] #main .ts-filmstrip figcaption { margin-top: 3px; }
+  [data-page="toolkit"] #main .ts-work-phases { gap: 10px 12px; }
+  [data-page="toolkit"] #main .ts-work-phases img { aspect-ratio: 1.65; }
+}
+@media screen and (min-width: 370px) and (max-width: 610px) {
+  [data-page="toolkit"] #cases .case-study > .figure-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+  }
+  [data-page="toolkit"] #cases .case-study > .figure-pair img {
+    width: 100%;
+    height: clamp(128px, 36vw, 192px);
+    object-fit: contain;
+  }
+}
+
+@media screen {
+  [data-page="toolkit"] #main .ts-path-flow {
+    grid-template-columns: minmax(0,1fr); gap: 0; max-width: 78ch;
+  }
+  [data-page="toolkit"] #main .ts-path-flow > li {
+    display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 2px 20px;
+    border: 0; border-top: 1px dashed var(--line); padding: .65em 0;
+  }
+  [data-page="toolkit"] #main .ts-path-flow > li::after { content: none; }
+  #main #trial .ts-session { align-items: start; gap: 10px; }
+  #main #trial :is(.ts-session, .ts-trial-process, .ts-night) { width: 100%; margin: 0; }
+  #main #trial :is(.ts-session, .ts-trial-process) h3 { margin-block: 0 6px; }
+  #main #trial .illustrated-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%; margin: 8px 0 0; gap: 10px 14px;
+  }
+  #main #trial .illustrated-steps > li {
+    grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start;
+    gap: 5px; padding-block: 7px 0;
+  }
+  #main #trial .illustrated-steps .ts-image { display: block; width: 100%; }
+  #main #trial .illustrated-steps img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
+  #main #trial .illustrated-steps h4 { display: flex; align-items: baseline; gap: .35em; margin: 0; line-height: 1.2; }
+  #main #trial .illustrated-steps p { margin: 2px 0 0; line-height: 1.35; }
+  @container project-content (min-width: 720px) {
+    #main #trial .crossing-study {
+      grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr);
+      grid-template-rows: auto 1fr; gap: 16px clamp(20px, 3cqi, 32px);
+    }
+    #main #trial .ts-trial-process { grid-area: 1 / 2 / span 2; }
+    #main #trial .ts-night { grid-area: 2 / 1; grid-template-columns: minmax(0,1fr); gap: 12px; }
+  }
+  @container project-content (max-width: 500px) {
+    [data-page="toolkit"] #main .ts-path-flow > li { grid-template-columns: minmax(0,1fr); }
+  }
+}
+
+@container project-content (max-width: 310px) {
+  .personal-alice #main .ts-readings { table-layout: fixed; width: 100%; }
+  .personal-alice #main .ts-readings :is(th,td) { padding-inline: .23em; overflow-wrap: anywhere; }
+  .personal-alice #main .ts-readings th:first-child { width: 40%; }
+}
+
+/* The design plates follow the nine studies in the portfolio, with their own
+   natural aspect ratios and a shared number at the start of each title. */
+.ts-design-list {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 28px;
+  margin: 0; padding: 0; list-style: none;
+}
+.ts-design-item { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+[data-page="toolkit"] #cases .ts-design-item > h3 { display:flex; align-items:baseline; gap:.4em; margin:0 0 5px; }
+.ts-design-item > h3::before {
+  content: counter(list-item); display: inline-grid; place-items: center; flex: none; align-self:center;
+  width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--step-yellow);
+  border: 1px solid #c19a39; color: var(--ink); font: 700 .68em/1 var(--portfolio-prose);
+}
+[data-page="toolkit"] #main .ts-design-item > p { margin: 0 0 8px; }
+.ts-design-list .ts-filmstrip { display: flex; gap: 8px; }
+.ts-design-list .ts-filmstrip figure { flex: 1 1 0; min-width: 0; margin: 0; }
+[data-page="toolkit"] #cases .ts-design-list .ts-filmstrip img {
+  width: 100%; height: clamp(78px,12cqi,132px); object-fit: contain;
+}
+.ts-design-list .ts-comparison { width:min(100%,var(--capture-width,100%)); margin:0 auto; }
+.ts-design-list .ts-wipe { height:auto; aspect-ratio:var(--capture-ratio,1.4); max-height:180px; }
+.ts-design-list .ts-wipe img { object-fit:contain; }
+.ts-pattern-study { grid-column:1/-1; }
+[data-page="toolkit"] #main .ts-pattern-study .ts-loom { margin: 4px 0 0; }
+[data-page="toolkit"] #main .ts-unit-flow {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:12px 22px; margin:10px 0;
+}
+[data-page="toolkit"] #main .ts-unit-flow > li {
+  display:grid; grid-template:"icon number label" auto / auto auto minmax(0,1fr);
+  align-items:center; align-content:center; gap:6px; padding:4px 0; line-height:1.15;
+}
+[data-page="toolkit"] #main .ts-unit-flow > li > .project-sketch { grid-area:icon; width:clamp(50px,6.3cqi,64px); height:auto; margin:0; }
+[data-page="toolkit"] #main .ts-unit-flow > li::before { grid-area:number; margin:0; }
+[data-page="toolkit"] #main .ts-unit-flow > li > span { grid-area:label; }
+[data-page="toolkit"] #main .ts-unit-flow > li::after { content:none; }
+.ts-craft-samples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 26px; }
+[data-page="toolkit"] #cases .ts-craft-samples .case-study { width:auto; margin:0; border-top:1px solid var(--line); padding:12px 0 0; }
+[data-page="toolkit"] #cases .ts-craft-samples .figure-pair { width:100%; margin:8px 0 0; }
+[data-page="toolkit"] #cases .ts-craft-samples .figure-pair img { height:clamp(88px,13cqi,148px); object-fit:contain; }
+.tool-substudy { margin-block:24px 0; padding-top:15px; border-top:1px solid var(--line); }
+[data-page="toolkit"] #main #fabric-breakdown, [data-page="toolkit"] #materials .fold-study {
+  display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center;
+  gap:12px clamp(16px,3cqi,34px); margin:16px auto 0; max-width:760px;
+}
+[data-page="toolkit"] #materials #ts-fabric-views { width:min(100%,318px); justify-self:center; }
+[data-page="toolkit"] #materials .ts-cloth-crop img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; }
+[data-page="toolkit"] #materials .fold-study .study { width:100%; margin:0; }
+[data-page="toolkit"] #main .fold-study h4 { margin:0 0 6px; }
+[data-page="toolkit"] #main .fold-study p { margin:0; }
+[data-page="toolkit"] #cushion .sequence-stage .process-row > figure { width:min(100%,365px); margin:0 auto; }
+[data-page="toolkit"] #cushion .sequence-picture img { width:100%; height:clamp(150px,22cqi,228px); object-fit:contain; }
+[data-page="toolkit"] #cushion .cushion-settings > figure { max-width:340px; margin-inline:0; }
+[data-page="toolkit"] #cushion .cushion-settings img { max-height:216px; }
+@container project-content (min-width:640px) {
+  [data-page="toolkit"] #cushion .step-sequence .sequence-panel:has(.cushion-settings) {
+    display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+    grid-template-rows:auto 1fr; align-items:start; gap:8px 26px;
+  }
+  [data-page="toolkit"] #cushion .sequence-panel:has(.cushion-settings) > .craft-step { display:contents; }
+  [data-page="toolkit"] #cushion .sequence-panel .craft-step > .prose { grid-area:1/1; }
+  [data-page="toolkit"] #cushion .sequence-panel .craft-step > figure { grid-area:1/2/span 2; align-self:center; }
+  [data-page="toolkit"] #cushion .sequence-panel .cushion-settings { grid-area:2/1; margin:0; }
+  [data-page="toolkit"] #cushion .sequence-panel > .sequence-detail:not(.cushion-settings) { grid-column:1/-1; }
+}
+@container project-content (max-width:560px) {
+  .ts-design-list, .ts-craft-samples { grid-template-columns:minmax(0,1fr); }
+  [data-page="toolkit"] #main #fabric-breakdown, [data-page="toolkit"] #materials .fold-study { grid-template-columns:minmax(0,1fr); }
+  [data-page="toolkit"] #materials #ts-fabric-views { width:min(100%,260px); }
+  [data-page="toolkit"] #materials .fold-study .study { max-width:360px; justify-self:center; }
+}
+@container project-content (max-width: 350px) {
+  [data-page="toolkit"] #works .search-row { flex-wrap: wrap; }
+  [data-page="toolkit"] #works .search-row input { min-width: 0; max-width: 100%; }
+}

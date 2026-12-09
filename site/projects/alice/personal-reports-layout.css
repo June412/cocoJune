@@ -1,0 +1,99 @@
+/* Keep the reports' screen layouts independent of their original print sheets. */
+@media screen {
+  .alice-technical-doc #main { line-height: 1.7; }
+  .alice-technical-doc #main .chapter {
+    margin: 38px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .alice-technical-doc #main #overview { margin: 0; padding: 0; border: 0; }
+  .alice-technical-doc #main .grid.hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .alice-technical-doc #main .grid.hero > .figure { width: 94%; margin-inline: auto; }
+  .alice-technical-doc #main .chapter > h2 { margin-bottom: 12px; }
+  .alice-technical-doc #main .stack { row-gap: 11px; }
+  .alice-technical-doc #main :is(.subsection, .row-rule, .evidence, .archive, .fabric-study) { margin-top: 16px; }
+  .alice-technical-doc #main :is(.row-rule, .evidence, .archive, .fabric-study) { padding-top: 12px; }
+  .alice-technical-doc #main :is(.window-study, .workshop-comparisons) { margin-bottom: 18px; }
+  .alice-technical-doc #main .grid.hero .stack { gap: 8px; }
+  .alice-technical-doc #main .grid.hero h1 { margin: 18px 0 12px; }
+  .alice-technical-doc #main .grid.hero .stack > p { margin-block-start: 0; }
+  .alice-technical-doc #main :is(.grid, .controls-result) { column-gap: clamp(16px, 2.8vw, 40px); }
+  .alice-technical-doc #main :is(.access-layout, .target-example) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+  }
+  .alice-technical-doc #main .target-example > figure { max-width: 460px; }
+  .alice-technical-doc #main .knit-study > .screens {
+    grid-column: 1 / -1;
+    width: min(100%, 840px);
+    justify-self: center;
+  }
+  .alice-technical-doc #main .screens { gap: 8px 14px; }
+  .alice-technical-doc #main .chapter > :is(p, .evidence) { max-width: 72ch; }
+  .alice-technical-doc #main .table-wrap table { font-size: 15px; line-height: 1.45; }
+  .alice-technical-doc #main .diagram { overflow-x: auto; }
+  .alice-technical-doc #main .diagram svg { min-width: 34rem; }
+}
+
+@media screen and (min-width: 1000px) {
+  .alice-technical-doc #main .chapter > .row-rule { padding-top: 14px; margin-top: 16px; }
+  .alice-technical-doc #workflow .controls-result > .stack { display: contents; }
+  .alice-technical-doc #workflow .controls-result > .stack > p { grid-column: 1 / -1; margin: 0; }
+
+  .alice-technical-doc #main #overview > .annotations {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    margin-block-start: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+  .alice-technical-doc #main :is(.chapter, .chapter > .subsection) > .flow {
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+  }
+  .alice-technical-doc #main :is(.chapter, .chapter > .subsection) > .flow > div:not(:last-child)::after { display: block; }
+
+  .alice-technical-doc #main .character-orbits {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .alice-technical-doc #main .fabric-study-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    align-items: center;
+  }
+  .alice-technical-doc #main .window-study { max-width: 840px; margin-inline: auto; }
+  .alice-technical-doc #main .workshop-views { gap: 20px; }
+}
+
+@media screen and (max-width: 999px) {
+  .alice-technical-doc #main .chapter { --report-plate: var(--case-width); }
+  .alice-technical-doc #main .chapter > .grid.two { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+
+  .alice-technical-doc #main :is(.chapter > .screens, .archive-grid, .doll-pair,
+    .workshop-views, .window-study > .window-film, .chapter > .grid.two > div:not(.screens) > :is(.screens, .diagram, .figure, .controls-result)) {
+    width: var(--report-plate);
+    margin-inline: calc((100% - var(--report-plate)) / 2);
+  }
+  .alice-technical-doc #main .window-film > :is(video, .personal-video-tools) { width: 90%; }
+}
+
+@media screen and (max-width: 520px) {
+  .alice-technical-doc #main .fabric-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .alice-technical-doc #main .controls-result {
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .alice-technical-doc #main .controls-result > .stack:has(> :is(.figure, .screens)) { display: contents; }
+  .alice-technical-doc #main .controls-result > .stack:has(> :is(.figure, .screens)) > p {
+    grid-column: 1 / -1;
+    margin-inline: calc(var(--reader-gutter) - var(--alice-edge));
+  }
+  .alice-technical-doc #main .controls-result > .stack > .screens.two { grid-template-columns: minmax(0, 1fr); }
+  .alice-technical-doc #main .workshop-views { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .alice-technical-doc #main .workshop-views > :first-child { grid-column: 1 / -1; }
+}
+
+@media print {
+  .alice-technical-doc .grid.hero > .figure { grid-area: 1 / 1 / span 2; }
+  .alice-technical-doc .grid.hero > :is(.report-heading, .stack) { grid-column: 2; }
+}

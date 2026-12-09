@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alice</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="../../favicon.png?v=fc418c585a">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../../favicon.svg?v=64c4738997">
+  <script>
+    // Older portfolio bookmarks sometimes point to a particular Textile Studio exhibit.
+    const toolkitSections = ['workflow', 'cushion', 'materials', 'cases', 'delivery', 'bridge', 'development', 'works', 'trial', 'results'];
+    const section = location.hash.slice(1);
+    const toolkit = toolkitSections.includes(section) || /^(work-|case-|cushion-)/.test(section);
+    location.replace((toolkit ? 'toolkit.html' : 'game.html') + location.search + location.hash);
+  </script>
+</head>
+<body>
+  <a href="game.html">Alice</a>
+</body>
+</html>

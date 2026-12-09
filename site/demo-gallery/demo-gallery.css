@@ -1,0 +1,70 @@
+/* Frame content stays in its project so original captions, zoom and video controls keep working. */
+portfolio-demo-gallery { display: block; min-width: 0; }
+portfolio-demo-gallery > [slot="frame"],
+portfolio-demo-gallery > [slot="video"] { box-sizing: border-box; min-width: 0; width: 100%; max-width: none; margin: 0; }
+portfolio-demo-gallery > [slot="frame"][hidden] { display: none !important; }
+portfolio-demo-gallery > [slot="frame"] > :is(a, button) { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; }
+portfolio-demo-gallery > [slot="frame"] img,
+portfolio-demo-gallery [slot="video"] video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--demo-aspect, 16 / 9);
+  object-fit: contain;
+}
+portfolio-demo-gallery > [slot="frame"] figcaption { margin: .4rem 0 0; }
+
+:host {
+  display: block; min-width: 0; container-type: inline-size;
+  --browse-size: clamp(32px, 4vw, 44px);
+  --gallery-gutter: clamp(4px, .8vw, 10px);
+  --gallery-rail: calc(var(--browse-size) + var(--gallery-gutter));
+  --gallery-gap: clamp(14px, 3cqi, 32px);
+}
+:host .gallery-title { margin: 0 0 1rem; font: inherit; font-size: 1.5em; font-weight: 700; }
+:host [hidden] { display: none !important; }
+:host .gallery-layout { max-width: 38rem; }
+:host .gallery-layout.with-video {
+  display: grid;
+  /* The left column also owns both arrow lanes. The two pieces of media remain equal. */
+  grid-template-columns: minmax(0, calc((100% - var(--gallery-gap)) / 2 + var(--gallery-rail))) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gallery-gap);
+  max-width: 65rem;
+  padding-inline-end: 2.6%;
+  box-sizing: border-box;
+}
+:host .gallery-carousel, :host .gallery-video { min-width: 0; }
+:host .gallery-carousel:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:host .gallery-frames { position: relative; padding-inline: var(--gallery-rail); }
+:host .gallery-controls {
+  position: absolute;
+  inset: 0 var(--gallery-rail) auto;
+  aspect-ratio: var(--demo-aspect, 16 / 9);
+  pointer-events: none;
+}
+:host .gallery-controls .browse-arrow { width: var(--browse-size); height: var(--browse-size); }
+:host .gallery-controls .browse-prev { left: auto; right: calc(100% + var(--gallery-gutter)); }
+:host .gallery-controls .browse-next { right: auto; left: calc(100% + var(--gallery-gutter)); }
+:host .gallery-count {
+  margin: .15rem var(--gallery-rail) 0;
+  font-size: .85em;
+  font-variant-numeric: tabular-nums;
+  color: var(--prose-ink, #51473d);
+}
+:host .gallery-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@container (max-width: 36rem) {
+  :host .gallery-layout.with-video { grid-template-columns: minmax(0,1fr); max-width: 38rem; padding-inline-end: 0; }
+  :host .gallery-video { padding-inline: var(--gallery-rail); }
+}
+@media print {
+  :host .gallery-frames, :host .gallery-video { padding: 0; }
+  :host .gallery-controls { display: none; }
+}

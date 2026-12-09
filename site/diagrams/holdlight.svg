@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" role="img" aria-labelledby="hl-name hl-desc" font-family="Arial,Helvetica,sans-serif">
+  <title id="hl-name">On-wall cue timing and requests for human help</title>
+  <desc id="hl-desc">Read down the climber, HoldLight and human guide lifelines. While tracking is valid, HoldLight stays quiet during a reach and offers a short spoken direction at a pause. If tracking or registration fails it announces the uncertainty and suspends specific cues. The climber may ask a human guide for help.</desc>
+  <defs><marker id="hl-msg" markerWidth="11" markerHeight="12" refX="10" refY="6" viewBox="0 0 11 12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L10 6L1 11" fill="none" stroke="#075c91" stroke-width="2"/></marker></defs>
+  <rect width="960" height="490" fill="#ffffff"/>
+  <g stroke="#8fa2ae" stroke-width="1.5" stroke-dasharray="7 5"><path d="M150 62V473"/><path d="M518 62V473"/><path d="M827 62V473"/></g>
+  <g stroke="#253442" stroke-width="1.5" fill="#ffffff"><rect x="64" y="18" width="172" height="46"/><rect x="425" y="18" width="186" height="46" fill="#e3f2fc"/><rect x="730" y="18" width="194" height="46"/></g>
+  <g fill="#17232c" font-size="19" text-anchor="middle" font-weight="700"><text x="150" y="48">Climber</text><text x="518" y="48">HoldLight</text><text x="827" y="48">Human guide</text></g>
+  <g fill="none" stroke="#253442" stroke-width="1.7"><rect x="31" y="85" width="689" height="271"/><path d="M31 109H76L87 98V85" fill="#e3f2fc"/>
+    <path d="M31 169H720M31 260H720" stroke-dasharray="6 4"/>
+    <rect x="31" y="376" width="898" height="87"/><path d="M31 401H78L89 390V376" fill="#e3f2fc"/>
+  </g>
+  <g font-size="16" fill="#17232c" font-weight="700"><text x="43" y="103">alt</text><text x="43" y="394">opt</text></g>
+  <g fill="#075c91" font-size="16" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:4;stroke-linejoin:round">
+    <text x="100" y="104">[valid tracking, climber reaching]</text>
+    <text x="49" y="191">[valid tracking, climber paused]</text>
+    <text x="49" y="283">[tracking lost or wall map misaligned]</text>
+    <text x="102" y="396">[climber requests human assistance]</text>
+  </g>
+  <path d="M465 119H659L672 132V153H465Z M659 119V132H672" fill="#ffe17a" stroke="#253442" stroke-width="1.7"/>
+  <text x="567" y="141" fill="#17232c" font-size="16" text-anchor="middle">Hold the spoken cue.</text>
+  <g fill="none" stroke="#075c91" stroke-width="2" marker-end="url(#hl-msg)"><path d="M518 242H151"/><path d="M518 328H151"/><path d="M150 444H826"/></g>
+  <g font-size="17" fill="#17232c" text-anchor="middle" style="paint-order:stroke;stroke:#ffffff;stroke-width:4;stroke-linejoin:round">
+    <text x="334" y="230">“Right hand, two o’clock, far.”</text>
+    <text x="334" y="317">Announce uncertainty</text>
+    <text x="487" y="432">Ask the guide for help</text>
+  </g>
+  <path d="M540 300H676L690 314V343H540Z M676 300V314H690" fill="#ffe17a" stroke="#253442" stroke-width="1.7"/>
+  <path d="M518 323H540" stroke="#364854" stroke-dasharray="3 3"/>
+  <text x="614" y="319" fill="#17232c" font-size="16" text-anchor="middle"><tspan x="614">Pause hold-</tspan><tspan x="614" dy="17">specific cues.</tspan></text>
+</svg>

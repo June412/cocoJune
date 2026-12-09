@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" as="style" href="../../styles/site-chrome.css?v=9a35a76b62">
+  <link rel="preload" as="font" type="font/otf" crossorigin href="../../fonts/CardenioModern-Bold.otf">
+  <meta name="theme-color" content="#fff8e8">
+  <meta name="description" content="A mixed reality game for Quest 3. Follow five residents from a second-hand suitcase to a shared home, and explore the tools, drawings and choices that restore their belongings.">
+  <title>TinyRoomies — Game design portfolio</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="../../favicon.png?v=fc418c585a">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../../favicon.svg?v=64c4738997">
+  <link rel="stylesheet" href="site.css?v=65a20039e7">
+  <link rel="stylesheet" href="../../demo-gallery/demo-gallery.css?v=0b31bd301e">
+  <link rel="stylesheet" href="../../styles/image-arrows.css?v=0340016643">
+  <script defer src="../../demo-gallery/demo-gallery.js?v=e359d600d7"></script>
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="field/field.css">
+  <link rel="stylesheet" href="research/research.css">
+  <link rel="stylesheet" href="model/viewer.css">
+  <link rel="stylesheet" href="media/media.css">
+  <link rel="stylesheet" href="narrative/narrative.css">
+  <link rel="stylesheet" href="making/making.css">
+  <link rel="stylesheet" href="people/people.css">
+  <link rel="stylesheet" href="edition/edition.css?v=373d15df02">
+  <noscript><style>.index-trigger{display:none}.mast-type{margin-right:auto}</style></noscript>
+  <script defer src="../../styles/project-translation.js?v=904d5234a3"></script>
+  <script defer src="chinese.js?v=58941a55b4"></script>
+  <script src="site.js?v=a271f5641c" defer></script>
+  <script src="model/viewer.js?v=01d7a6c3b5" defer></script>
+<link rel="stylesheet" href="./../alice/personal-shell.css?v=e68af2168f"><link rel="stylesheet" href="./../alice/personal-media.css?v=8d5ffd6b3d"><link rel="stylesheet" href="./personal.css?v=ff30798337"><link rel="stylesheet" href="studio-outlines.css"><link rel="stylesheet" href="../../thread-rail/reader.css?v=8fb78569d3"><link rel="stylesheet" href="casebook.css?v=94bb102c67"><script defer src="../../thread-rail/reader.js?v=742ed58b38"></script><link rel="stylesheet" href="../../styles/project-annotations.css?v=30e8804efa"><link rel="stylesheet" href="../../styles/project-icons.css?v=e0ceec6e22"><link rel="stylesheet" href="../../styles/project-results.css?v=04cc82471d">
+  <link rel="stylesheet" href="../../styles/audio-waveform.css?v=a92fae567c">
+  <link rel="stylesheet" href="../../styles/project-diagram.css">
+  <script defer src="../../styles/sound-peaks.js?v=4a4da90a0f"></script>
+  <script defer src="../../styles/audio-waveform.js?v=4703c75a71"></script>
+</head>
+<body class="personal-roomies roomies-case">
+<script src="./../alice/personal-shell.js?v=1b26c74d5b" data-tiny-root="./"></script>
+<a class="skip-link" href="#main">Skip to case study</a>
+
+
+
+<div class="thread-layout"><div class="thread-host" data-project="tinyroomies"></div><div class="thread-copy"><main tabindex="-1" id="main" class="casebook">
+<a class="case-return" href="../../#/projects">← All works</a>
+
+<section id="overview" data-thread-chapter data-thread-start class="opening" aria-labelledby="project-name">
+  <div class="hero-layout">
+    <header class="project-title-row">
+      <h1 id="project-name" lang="en">TinyRoomies</h1>
+      <img src="../../illustrations/tinyroomies-line-v2.webp" width="152" height="152" alt="">
+    </header>
+    <figure class="opening-media">
+      <video width="1280" height="720" controls playsinline preload="none" poster="narrative/film-poster.webp" aria-label="TinyRoomies project film">
+        <source src="narrative/experience-overview.mp4" type="video/mp4">
+        <a href="narrative/experience-overview.mp4">Open the project film</a>
+      </video>
+    </figure>
+    <div class="hero-text opening-copy">
+      <h2 class="project-overview-title">Overview</h2>
+      <p class="hero-summary">The player buys a second-hand suitcase from a woodshop that is about to close. Back home, a workbench unfolds and five tiny stowaways tumble out. Their furniture is in pieces. They ask if they can stay.</p>
+      <dl class="overview-facts">
+        <div><dt>Format</dt><dd>Mixed-reality crafting game · Quest 3</dd></div>
+        <div><dt>Period</dt><dd>Jul 2026 — Nov 2026</dd></div>
+        <div><dt>My role</dt><dd>Game design, 3D art and XR development</dd></div>
+        <div><dt>Tools</dt><dd>Unity · C# · Blender · OpenXR · Meta XR</dd></div>
+      </dl>
+      <div class="project-role"><p>I wrote the story, designed the furniture projects and shared-life encounters, and built the XR handling, materials and contact systems in Unity. I worked from five existing character assets and designed their personalities, voices, gestures and responses to objects.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+<div class="case-story">
+
+<section data-thread-chapter class="story-chapter trn" id="game-design" aria-labelledby="game-design-title">
+  <header class="story-intro">
+    <div><h2 id="game-design-title">Gameplay</h2></div>
+    <div class="story-lead"><p>At the workbench, the player rebuilds the furniture the residents packed. As their Room Host, the player chooses where each piece goes and how to use it together.</p></div>
+  </header>
+  <div class="trn-triptych">
+    <figure><img src="narrative/woodshop.webp" width="740" height="493" loading="lazy" alt="A hand plane, shavings and tools on a carpenter’s bench"><figcaption><strong>The old woodshop</strong>Where the furniture came from. Reference photo, <a href="https://www.pexels.com/photo/close-up-shot-of-carpentry-tools-6790031/">Tima Miroshnichenko / Pexels</a>.</figcaption></figure>
+    <figure class="trn-arrival"><img src="edition/arrival.webp" width="740" height="493" loading="lazy" alt="The residents gathered in their open suitcase"><figcaption><strong>The suitcase</strong>The five arrive with the parts they packed. Opening the case reveals their portable workshop.</figcaption></figure>
+    <figure><img src="narrative/room.webp" width="740" height="493" loading="lazy" alt="An empty room with a wooden table beside the window"><figcaption><strong>A shared home</strong>The player’s own room remains visible through the headset. Setting reference, <a href="https://unsplash.com/photos/empty-living-room-vfIx29EsLHA">Grovemade / Unsplash</a>.</figcaption></figure>
+  </div>
+  <h3>Player loop</h3>
+  <ol class="player-loop">
+    <li><img class="project-sketch" src="../../illustrations/project-sketches/listen-ear.png" width="48" height="48" alt="" loading="lazy" decoding="async"><div><strong>Listen</strong><span>A resident asks for a belonging.</span></div></li>
+    <li><img class="project-sketch" src="../../illustrations/project-sketches/wood-mallet.png" width="48" height="48" alt="" loading="lazy" decoding="async"><div><strong>Restore</strong><span>Fit its joints and finish the wood.</span></div></li>
+    <li><img class="project-sketch" src="../../illustrations/project-sketches/place-stool.png" width="48" height="48" alt="" loading="lazy" decoding="async"><div><strong>Place</strong><span>Find a clear spot in the room.</span></div></li>
+    <li><img class="project-sketch" src="../../illustrations/project-sketches/serve-tea.png" width="48" height="48" alt="" loading="lazy" decoding="async"><div><strong>Share</strong><span>Read, pour tea or play a record.</span></div></li>
+    <li><img class="project-sketch" src="../../illustrations/project-sketches/recall-dialogue.png" width="48" height="48" alt="" loading="lazy" decoding="async"><div><strong>Remember</strong><span>Later dialogue recalls the exchange.</span></div></li>
+  </ol>
+<h3>Roommates by choice</h3><p>The woodshop was their home. The five hid in the suitcase before it closed, hoping someone kind would find them. The player starts out wanting the room to themselves. After getting to know the residents, the player decides whether to invite them to stay.</p>
+<div class="roomies-branches">
+<article><h3>Invite them to stay</h3><p>The residents and the player become roommates. Work can pause for a conversation, a book or a record, then resume on the same piece of furniture. The collection contains six core furniture projects and four further ones.</p></article>
+<article><h3>Turn them away</h3><p>The player chooses to live alone, and the game ends early.</p></article>
+</div>
+</section>
+
+<section data-thread-chapter class="story-chapter research-chapter" id="research" aria-labelledby="research-title">
+  <header class="story-intro">
+    <div><h2 id="research-title">Research</h2></div>
+    <div class="story-lead"><p>I studied 34 Chinese joinery structures. Three principles shaped how players fit the furniture together.</p></div>
+  </header>
+  <ul class="research-plates joint-principles" id="joinery-studies">
+    <li><figure><img src="research/tsinghua-jiatou-table.jpg" width="457" height="410" loading="lazy" alt="A Ming jiātóu table with long aprons underneath its top and paired stretchers between the legs."><figcaption><strong>Support</strong>Start with the legs and rails that carry the tabletop. <a href="https://www.artmuseum.tsinghua.edu.cn/cpsj/gcxy/jj/m/202403/t20240301_18958.shtml">Tsinghua University Art Museum</a></figcaption></figure></li>
+    <li><figure><img src="edition/joint.webp" width="800" height="797" loading="lazy" alt="Project joint study with the leg, apron and underside of the frame separated to expose their mating faces."><figcaption><strong>Interlock</strong>The tenon enters from the open side. Its shoulder stops the rail. <a href="research/wenzhou-corner-joints.jpg" data-art-link>View the museum joint plate</a> · <a href="https://www.wzmuseum.cn/Art/Art_26/Art_26_3854.aspx">Wenzhou Museum</a></figcaption></figure></li>
+    <li><figure><img src="edition/exploded-table.webp" width="860" height="817" loading="lazy" alt="Exploded view of the project table with legs, stretchers, aprons and the top panel separated."><figcaption><strong>Assembly order</strong>Slide the panel into its groove before closing the frame.</figcaption></figure></li>
+  </ul>
+  <div class="story-subhead" id="game-references"><h3 data-project-icon="research-paper">Game references</h3></div>
+  <div class="rs-game-pair">
+    <figure><img src="edition/roost.webp" alt="A visitor sits at Brewster’s counter at The Roost in Animal Crossing: New Horizons." loading="lazy" width="990" height="557"><figcaption><strong>Animal Crossing: New Horizons</strong>Tea and music give the player a reason to revisit familiar residents. <a href="https://animalcrossing.nintendo.com/new-horizons/explore/">Image and game · Nintendo</a></figcaption></figure>
+    <figure><img src="edition/restoration-reference.webp" alt="Hands work on the surface of an object in Workshop Simulator VR." loading="lazy" width="990" height="556"><figcaption><strong>Workshop Simulator VR</strong>Each tool stroke leaves a visible mark that signals progress. <a href="https://workshopsimulatorvr.com/">Image and game · VR Factory Games</a></figcaption></figure>
+  </div>
+</section>
+
+<section id="workshop" data-thread-chapter class="story-chapter making-chapter" aria-labelledby="workshop-title">
+  <header class="story-intro"><div><h2 id="workshop-title">Workshop</h2></div><div class="story-lead"><p>The suitcase lid is home to five residents. Across the bridge, two fold-out trays put tools and pigments within reach of the turntable.</p></div></header>
+  <div class="workshop-map" data-workshop-map>
+    <figure class="workshop-model"><a href="making/workshop.webp" data-art-link><img src="making/workshop.webp" width="1550" height="904" loading="lazy" alt="Unfolded suitcase with its turntable, cabinets and five residents"></a><video class="workshop-motion" controls playsinline muted preload="none" hidden aria-label="Workshop in motion"></video><div class="workshop-pins" aria-hidden="true"><span style="left:33%;top:29%">1</span><span style="left:19%;top:54%">2</span><span style="left:26%;top:73%">3</span><span style="left:70%;top:52%">4</span><span style="left:52.3%;top:48.7%">5</span><span style="left:43.3%;top:78%">6</span></div></figure>
+    <svg class="workshop-leaders" viewBox="0 0 1816 712" aria-hidden="true"><rect x="580.4" y="135.8" width="233.4" height="161.5"/><path d="M272.0 71.0 L294.0 71.0 L294.0 216.5 L580.4 216.5"/><rect x="354.3" y="249.0" width="364.2" height="255.5"/><path d="M272.0 286.0 L314.0 286.0 L314.0 376.8 L354.3 376.8"/><rect x="453.9" y="448.9" width="355.8" height="144.7"/><path d="M272.0 551.0 L320.0 551.0 L320.0 611.7 L567.8 611.7 L567.8 593.7"/><rect x="938.2" y="243.7" width="343.5" height="241.2"/><path d="M1528.0 46.0 L1520.0 46.0 L1520.0 304.0 L1281.7 304.0"/><rect x="896.9" y="251.3" width="77.9" height="206.8"/><path d="M1528.0 296.0 L1518.0 296.0 L1518.0 354.7 L974.8 354.7"/><rect x="659.1" y="434.7" width="315.1" height="193.5"/><path d="M1528.0 551.0 L1496.0 551.0 L1496.0 531.4 L974.2 531.4"/></svg>
+    <ol class="workshop-key" aria-label="Workshop stations">
+      <li id="station-1" style="--label-top:7.72%"><strong>Process board</strong><span>Shows the next action and its progress.</span></li>
+      <li id="station-2" style="--label-top:37.92%"><strong>Tool cabinet</strong><span>Handles face the player for easy pickup.</span></li>
+      <li id="station-3" style="--label-top:75.14%"><strong>Turntable</strong><span>Unlock the red lever, turn the work with the left stick, then lock it before using a tool.</span></li>
+      <li id="station-4" style="--label-top:4.21%"><strong>Suitcase home</strong><span>A sliding bridge joins the residents to the bench.</span></li>
+      <li id="station-5" style="--label-top:39.33%"><strong>Drawing board</strong><span>Keeps the parts and joint order in view.</span></li>
+      <li id="station-6" style="--label-top:75.14%"><strong>Finishing tray</strong><span>Brushes, pigments and a well for mixing.</span></li>
+    </ol>
+  </div>
+<p>The worktop, left cabinet and right tray unfold with their supports and tools. A tool’s geometry defines its contact point. The recipe and the direction of the motion determine whether the surface changes. The finish stays on the piece when it is placed in the room.</p>
+  <div class="workshop-transport" aria-label="Workshop views">
+    <button type="button" data-workshop-view="map" aria-pressed="true">Station diagram</button>
+    <button type="button" data-workshop-view="fold" aria-pressed="false">Play unfolding</button>
+    <button type="button" data-workshop-view="turntable-detail" aria-pressed="false">Play turntable</button>
+  </div>
+</section>
+<section id="assembly" data-thread-chapter class="story-chapter making-chapter" aria-labelledby="crafting-title">
+  <header class="story-intro"><div><h2 id="crafting-title">Crafting</h2></div><div class="story-lead"><p>Each recipe selects the work its furniture needs. A peg repair calls for a drill and a saw. A carved surface calls for a gouge, a brush and a lighter touch.</p></div></header>
+  <div class="craft-labels" aria-hidden="true"><span>Stage</span><span>In the workshop</span><span>Player actions</span><span>Core tools</span></div>
+  <ol class="craft-sequence" aria-label="Five crafting stages">
+    <li><h3>Assembly</h3><figure><img src="recipe/stages/assembly-manual.webp" alt="The assembly drawing beside the parts on the turntable" loading="lazy" width="400" height="250"></figure><ul><li>Read the drawing and pick the part that belongs in the empty joint.</li><li>Fit its supports first, then slide the part in along the indicated path.</li><li>Release to align. Tap wooden joints with the mallet or tighten screws with the driver.</li></ul><p class="stage-tools"><span class="tools-label">Core tools</span>Joinery mallet · Screwdriver</p></li>
+    <li><h3>Repair</h3><figure><img src="recipe/stages/repair-peg.webp" alt="A wooden peg placed in the marked repair hole" loading="lazy" width="400" height="250"></figure><ul><li>Clamp the furniture and mark the damaged area.</li><li>Peg repair: drill the hole, tap in the peg and saw the end flush.</li><li>Inlay repair: chisel a groove, add glue and clamp the wood strip while it sets.</li></ul><p class="stage-tools"><span class="tools-label">Core tools</span>Clamp · Gauge · Hand drill · Saw · Chisel</p></li>
+    <li><h3>Surface</h3><figure><img src="recipe/stages/repair-plane.webp" alt="A hand plane travelling across the repair strip" loading="lazy" width="400" height="250"></figure><ul><li>Plane the repair level with the surrounding wood.</li><li>Sand the front, middle and rear of the workpiece.</li><li>Sweep away the dust so the motif can transfer cleanly.</li></ul><p class="stage-tools"><span class="tools-label">Core tools</span>Hand plane · Sanding block · Dust brush</p></li>
+    <li><h3>Relief</h3><figure><img src="recipe/stages/relief-recess.webp" alt="Carving a shallow recess along the transferred motif" loading="lazy" width="400" height="250"></figure><ul><li>Rub the transfer sheet onto the wood to place the motif.</li><li>Trace the outline, then carve a shallow recess with the gouge.</li><li>Smooth the cut edges and brush the grooves clean.</li></ul><p class="stage-tools"><span class="tools-label">Core tools</span>Transfer sheet · Carving gouge · Dust brush</p></li>
+    <li><h3>Colour & finish</h3><figure><img src="making/finished-wood.webp" alt="Paint applied to the motif on the Reading Table" loading="lazy" width="400" height="250"></figure><ul><li>Mix the required pigments and try a stroke on a scrap of wood.</li><li>Use a flat, detail or dry brush as the motif requires.</li><li>For the Reading Table, rub wax over the painted surface.</li></ul><p class="stage-tools"><span class="tools-label">Core tools</span>Palette · Test offcut · Brushes · Wax pad</p></li>
+  </ol>
+  <div class="craft-studies">
+    <section><h3>Joint interaction</h3><div class="joint-frames">
+      <figure><img src="making/joint-match.webp" loading="lazy" width="590" height="443" alt="An empty socket and its supports are ready."><figcaption><strong>Match</strong> An empty socket and its supports are ready.</figcaption></figure>
+      <figure><img src="making/joint-fit.webp" loading="lazy" width="590" height="443" alt="The path is clear and the angle is within 22°."><figcaption><strong>Approach</strong> The path is clear and the angle is within 22°.</figcaption></figure>
+      <figure><img src="making/joint-fasten.webp" loading="lazy" width="590" height="443" alt="Within reach, alignment assist seats the joint."><figcaption><strong>Release</strong> Within reach, alignment assist seats the joint.</figcaption></figure>
+    </div></section>
+    <section class="craft-feedback"><h3>Tool feedback</h3><ul>
+      <li><strong>Target</strong> <span>The recipe marks the strip or motif to work on.</span></li>
+      <li><strong>Contact</strong> <span>The working end of the right tool must touch the target and move in its working direction.</span></li>
+      <li><strong>Result</strong> <span>The finish stays on the wood as the piece turns and after it is placed.</span></li>
+    </ul></section>
+  </div>
+<div class="joint-limits" role="group" aria-label="Joint fitting conditions">
+  <figure><svg viewBox="0 0 180 88" aria-hidden="true" focusable="false"><circle class="joint-limit" cx="105" cy="47" r="33"/><path class="joint-wood" d="M25 35h26v7h13v10H51v7H25z"/><path class="joint-guide" d="M66 47h37"/><path class="joint-wood" d="M105 32h36v30h-36V52h15V42h-15z"/><path d="M105 47 82 24m1 7-1-7 7 1"/><circle cx="105" cy="47" r="1.4"/></svg><figcaption><strong>Snap radius</strong><b>28 mm</b><p>At 1:1 scale. The radius scales with the model from 0.028 to 0.090 workbench units.</p></figcaption></figure>
+  <figure><svg viewBox="0 0 180 88" aria-hidden="true" focusable="false"><path class="joint-wood" d="M122 30h33v35h-33V53h-13V42h13z"/><path class="joint-guide" d="M32 59h81"/><path class="joint-limit" d="M33 59 100 32"/><path d="M67 59a34 34 0 0 0-2.5-12.7"/><path class="joint-fit" d="m52 42 25-10 3 6 15-6 4 10-15 6 2 5-25 10z"/></svg><figcaption><strong>Alignment</strong><b>≤ 22°</b><p>Inside the snap radius, the outline turns green when the part is within 22° of the insertion direction.</p></figcaption></figure>
+  <figure><svg viewBox="0 0 180 88" aria-hidden="true" focusable="false"><path class="joint-wood" d="M29 33h64v8h17v14H93v8H29z"/><path class="joint-obstacle" d="M96 25h42v45H96z"/><path class="joint-overlap" d="M96 41h14v14H96z"/><path class="joint-warning" d="M96 31v-9m14 9v-9m-14 4h14m34 10 11 11m0-11-11 11"/></svg><figcaption><strong>Blocked overlap</strong><b>&gt; 4 mm</b><p>Fitting is blocked if the part overlaps a resident, a loose part or a held part by more than 4 mm.</p></figcaption></figure>
+</div>
+  <div class="story-subhead catalogue-head" id="tool-library"><h3 data-project-icon="wood-mallet">The tool cabinet</h3><p>Drag a tool to rotate it and inspect its working end.</p></div>
+  <div id="tool-models" class="tool-line">
+<figure id="tool-mallet"><div class="model-stage" data-kind="tool" data-model="mallet"><img src="model/mallet.webp" width="800" height="600" alt="Joinery mallet" loading="lazy">
+                </div><figcaption>Joinery mallet</figcaption></figure>
+<figure id="tool-driver"><div class="model-stage" data-kind="tool" data-model="driver"><img src="model/catalog/driver.webp" width="650" height="488" alt="Screwdriver" loading="lazy">
+                </div><figcaption>Screwdriver</figcaption></figure>
+<figure id="tool-bench-clamp"><div class="model-stage" data-kind="tool" data-model="bench-clamp"><img src="model/catalog/bench-clamp.webp" width="650" height="488" alt="Padded clamp" loading="lazy">
+                </div><figcaption>Padded clamp</figcaption></figure>
+<figure id="tool-marking-gauge"><div class="model-stage" data-kind="tool" data-model="marking-gauge"><img src="model/catalog/marking-gauge.webp" width="650" height="488" alt="Marking gauge" loading="lazy">
+                </div><figcaption>Marking gauge</figcaption></figure>
+<figure id="tool-drill"><div class="model-stage" data-kind="tool" data-model="drill"><img src="model/drill.webp" width="800" height="600" alt="Hand drill" loading="lazy">
+                </div><figcaption>Hand drill</figcaption></figure>
+<figure id="tool-dowel"><div class="model-stage" data-kind="tool" data-model="dowel"><img src="model/catalog/dowel.webp" width="650" height="488" alt="Wooden peg" loading="lazy">
+                </div><figcaption>Wooden peg</figcaption></figure>
+<figure id="tool-flush-saw"><div class="model-stage" data-kind="tool" data-model="flush-saw"><img src="model/catalog/flush-saw.webp" width="650" height="488" alt="Flush-cut saw" loading="lazy">
+                </div><figcaption>Flush-cut saw</figcaption></figure>
+<figure id="tool-chisel"><div class="model-stage" data-kind="tool" data-model="chisel"><img src="model/catalog/chisel.webp" width="650" height="488" alt="Flat chisel" loading="lazy">
+                </div><figcaption>Flat chisel</figcaption></figure>
+<figure id="tool-glue-bottle"><div class="model-stage" data-kind="tool" data-model="glue-bottle"><img src="model/catalog/glue-bottle.webp" width="650" height="488" alt="Wood glue" loading="lazy">
+                </div><figcaption>Wood glue</figcaption></figure>
+<figure id="tool-inlay-strip"><div class="model-stage" data-kind="tool" data-model="inlay-strip"><img src="model/catalog/inlay-strip.webp" width="650" height="488" alt="Wood inlay" loading="lazy">
+                </div><figcaption>Wood inlay</figcaption></figure>
+<figure id="tool-plane"><div class="model-stage" data-kind="tool" data-model="plane"><img src="model/plane.webp" width="800" height="600" alt="Hand plane" loading="lazy">
+                </div><figcaption>Hand plane</figcaption></figure>
+<figure id="tool-sanding-block"><div class="model-stage" data-kind="tool" data-model="sanding-block"><img src="model/catalog/sanding-block.webp" width="650" height="488" alt="Sanding block" loading="lazy">
+                </div><figcaption>Sanding block</figcaption></figure>
+<figure id="tool-dust-brush"><div class="model-stage" data-kind="tool" data-model="dust-brush"><img src="model/catalog/dust-brush.webp" width="650" height="488" alt="Dust brush" loading="lazy">
+                </div><figcaption>Dust brush</figcaption></figure>
+<figure id="tool-transfer-paper"><div class="model-stage" data-kind="tool" data-model="transfer-paper"><img src="model/catalog/transfer-paper.webp" width="650" height="488" alt="Transfer sheet" loading="lazy">
+                </div><figcaption>Transfer sheet</figcaption></figure>
+<figure id="tool-carving-gouge"><div class="model-stage" data-kind="tool" data-model="carving-gouge"><img src="model/catalog/carving-gouge.webp" width="650" height="488" alt="Carving gouge" loading="lazy">
+                </div><figcaption>Carving gouge</figcaption></figure>
+<figure id="tool-palette-leaf"><div class="model-stage" data-kind="tool" data-model="palette-leaf"><img src="model/catalog/palette-leaf.webp" width="650" height="488" alt="Paint palette" loading="lazy">
+                </div><figcaption>Paint palette</figcaption></figure>
+<figure id="tool-painting-mat"><div class="model-stage" data-kind="tool" data-model="painting-mat"><img src="model/catalog/painting-mat.webp" width="650" height="488" alt="Painting mat" loading="lazy">
+                </div><figcaption>Painting mat</figcaption></figure>
+<figure id="tool-test-swatch"><div class="model-stage" data-kind="tool" data-model="test-swatch"><img src="model/catalog/test-swatch.webp" width="650" height="488" alt="Test offcut" loading="lazy">
+                </div><figcaption>Test offcut</figcaption></figure>
+<figure id="tool-brush"><div class="model-stage" data-kind="tool" data-model="brush"><img src="model/catalog/brush.webp" width="650" height="488" alt="Flat brush" loading="lazy">
+                </div><figcaption>Flat brush</figcaption></figure>
+<figure id="tool-detail-brush"><div class="model-stage" data-kind="tool" data-model="detail-brush"><img src="model/catalog/detail-brush.webp" width="650" height="488" alt="Detail brush" loading="lazy">
+                </div><figcaption>Detail brush</figcaption></figure>
+<figure id="tool-dry-brush"><div class="model-stage" data-kind="tool" data-model="dry-brush"><img src="model/catalog/dry-brush.webp" width="650" height="488" alt="Dry brush" loading="lazy">
+                </div><figcaption>Dry brush</figcaption></figure>
+<figure id="tool-wax-pad"><div class="model-stage" data-kind="tool" data-model="wax-pad"><img src="model/catalog/wax-pad.webp" width="650" height="488" alt="Wax pad" loading="lazy">
+                </div><figcaption>Wax pad</figcaption></figure>
+</div>
+</section>
+
+<section data-thread-chapter class="story-chapter trn" id="drawing-design" aria-labelledby="drawing-design-title">
+  <header class="story-intro"><div><h2 id="drawing-design-title">Drawings</h2></div><div class="story-lead"><p>The left page keeps the finished piece in view. On the right, follow the next part into its joint. Rotate either drawing, replay the movement or look through the wood.</p></div></header>
+<p>The two pages rotate and zoom independently. Isolate a joint or set X-ray opacity between 35% and 80% to inspect its contact faces. Replaying or scrubbing through an insertion leaves the actual build at the same step. The process sheet lists five operations per page and marks completed, current and upcoming work.</p>
+  <div class="drawing-exhibit">
+    <iframe class="drawing-guide" src="drawings/guide.html?v=a681e5274f" title="Interactive two-page furniture assembly manual" loading="lazy" height="410"></iframe>
+    <div class="drawing-stills" aria-label="In-game manual">
+      <figure data-manual-still><img src="narrative/manual-main.webp" width="1450" height="793" loading="lazy" alt="The assembled shelf on the left page and the current insertion step on the right"><figcaption>Reading shelf · in-game manual</figcaption></figure>
+      <figure><img src="narrative/joint-xray.webp" width="850" height="611" loading="lazy" alt="Transparent side panels reveal the shelf entering both grooves"><figcaption>X-ray of the shelf joint</figcaption></figure>
+      <figure><img src="narrative/craft-sequence.webp" width="698" height="850" loading="lazy" alt="Process sheet with sawing complete and sanding in progress"><figcaption>In-game progress sheet</figcaption></figure>
+    </div>
+  </div>
+  <figure class="project-diagram" id="diagram-tinyroomies">
+    <div class="project-diagram-viewport" role="region" tabindex="0" aria-label="Building the Reading Shelf">
+      <a data-art-link href="../../diagrams/tinyroomies.svg" aria-label="Enlarge the Reading Shelf diagram">
+        <img src="../../diagrams/tinyroomies.svg" width="960" height="442" loading="lazy" decoding="async" alt="Reading Shelf assembly steps, joint checks and retries">
+      </a>
+    </div>
+    <figcaption>
+      <strong>Building the Reading Shelf</strong>
+      <span>Slide in the three boards, lowest first. Insert each back rail and lower it into place. If a joint misses its fit, the drawing stays on that step.</span>
+      <a href="../../diagrams/tinyroomies.svg" target="_blank" rel="noreferrer">Open full-size diagram ↗</a>
+    </figcaption>
+  </figure>
+</section>
+
+<section data-thread-chapter class="story-chapter making-chapter" id="household" aria-labelledby="furniture">
+  <header class="story-intro"><div><h2 id="furniture">Furniture</h2></div><div class="story-lead"><p>I designed ten pieces of wooden furniture using traditional Chinese mortise-and-tenon joinery. Restoring each one brings back something the residents used to do together.</p></div></header>
+  <div class="making-example-grid"><article><figure><img src="evidence/furniture-record.webp" alt="The controller lowers a black disc onto the platter of the open wooden record player." loading="lazy" decoding="async" width="1024" height="640"><figcaption>Quest 3 · Putting on a record</figcaption></figure><div><h3>Wooden Record Player</h3><p>When the player chooses a track, a resident brings over its disc. Placing it on the platter starts the music. The same disc has to be returned before the next track.</p><a href="#piece-record-player">Inspect the wooden record player in 3D</a></div></article>
+<article><figure><img src="evidence/furniture-reading-shelf.webp" alt="A resident reads an open book beside the shelf, which holds three books and a small plant." loading="lazy" decoding="async" width="1024" height="640"><figcaption>Quest 3 · Reading together</figcaption></figure><div><h3>Reading Shelf</h3><p>Archivist needs to reach a book. Sprout needs room for leaves. Listen to both residents, choose an arrangement and see how they share the shelf.</p><a href="#piece-shelf">Inspect the reading shelf in 3D</a></div></article>
+<article><figure><img src="evidence/furniture-tea-table.webp" alt="The residents sit around a low tea table as the player tips a pitcher towards one of their cups." loading="lazy" decoding="async" width="1024" height="640"><figcaption>Quest 3 · Pouring tea</figcaption></figure><div><h3>Reading Table</h3><p>Add tea and water, steep for eight seconds, then fill the cups. As everyone drinks, the different cups and habits become a way to get to know their owners.</p><a href="#piece-table">Inspect the reading table in 3D</a></div></article></div>
+<div class="roomies-frames three">
+<figure><a data-art-link href="evidence/records.webp"><img src="evidence/records.webp" width="704" height="248" alt="The record selection menu beside the player’s Quest controller." loading="lazy" decoding="async"></a><figcaption><strong>Choose a record · Quest 3</strong></figcaption></figure>
+<figure><a data-art-link href="evidence/books.webp"><img src="evidence/books.webp" width="700" height="248" alt="The room-scale shelf choice offers different ways to share books and leaves." loading="lazy" decoding="async"></a><figcaption><strong>Arrange the shelf · Quest 3</strong></figcaption></figure>
+<figure><a data-art-link href="evidence/tea.webp"><img src="evidence/tea.webp" width="700" height="248" alt="The residents and their cups gather at the tea table in the room." loading="lazy" decoding="async"></a><figcaption><strong>Gather for tea · Quest 3</strong></figcaption></figure>
+</div>
+    <section id="furniture-collection" aria-labelledby="collection-name">
+      <section class="story-note making-full-collection"><h3 id="collection-name">All ten belongings</h3>
+      <div class="belonging-group"><h4>Moving in · Six restorations</h4><div class="belonging-grid">
+        <figure id="piece-bench" data-furniture="bench" data-studio="images/story/bench.webp" data-studio-alt="Low wooden bench with exposed pegs">
+          <div class="model-stage" data-kind="furniture" data-model="bench"><img src="making/bench-cutout.webp" width="600" height="450" alt="Low wooden bench with exposed pegs" loading="lazy">
+          </div>
+          <figcaption><strong>Bench</strong><span>Sit together and remember the old workshop.</span></figcaption>
+          <noscript><a href="images/story/bench.webp">Studio model</a></noscript>
+        </figure>
+        <figure id="piece-record-player" data-furniture="record-player" data-studio="making/record-player.webp" data-studio-alt="Record player in an open wooden case">
+          <div class="model-stage" data-kind="furniture" data-model="record-player"><img src="making/record-player.webp" width="650" height="754" alt="Record player in an open wooden case" loading="lazy">
+          </div>
+          <figcaption><strong>Wooden Record Player</strong><span>Accept a record and share a song with Courier.</span></figcaption>
+          <noscript><a href="making/record-player.webp">Studio model</a></noscript>
+        </figure>
+        <figure id="piece-cabinet" data-furniture="cabinet" data-studio="images/story/cabinet.webp" data-studio-alt="Dovetailed wooden box with a blue sliding lid">
+          <div class="model-stage" data-kind="furniture" data-model="cabinet"><img src="making/cabinet-cutout.webp" width="600" height="450" alt="Dovetailed wooden box with a blue sliding lid" loading="lazy">
+          </div>
+          <figcaption><strong>Sliding-lid Box</strong><span>Choose where to display Page’s old packing tag.</span></figcaption>
+          <noscript><a href="images/story/cabinet.webp">Studio model</a></noscript>
+        </figure>
+        <figure id="piece-shelf" data-furniture="shelf" data-studio="making/shelf.webp" data-studio-alt="Open reading shelf with two wooden side panels">
+          <div class="model-stage" data-kind="furniture" data-model="shelf"><img src="making/shelf.webp" width="650" height="648" alt="Open reading shelf with two wooden side panels" loading="lazy">
+          </div>
+          <figcaption><strong>Reading Shelf</strong><span>Leave room for both a favourite book and Sprout’s leaves.</span></figcaption>
+          <noscript><a href="making/shelf.webp">Studio model</a></noscript>
+        </figure>
+        <figure id="piece-desk" data-furniture="desk" data-studio="images/story/desk.webp" data-studio-alt="Wooden armchair with a green backrest">
+          <div class="model-stage" data-kind="furniture" data-model="desk"><img src="making/desk-cutout.webp" width="600" height="450" alt="Wooden armchair with a green backrest" loading="lazy">
+          </div>
+          <figcaption><strong>Reading Chair</strong><span>Give Keeper a steady place to talk or rest.</span></figcaption>
+          <noscript><a href="images/story/desk.webp">Studio model</a></noscript>
+        </figure>
+        <figure id="piece-table" data-furniture="table" data-studio="making/table.webp" data-studio-alt="Reading table with a blue rim around the top">
+          <div class="model-stage" data-kind="furniture" data-model="table"><img src="making/table.webp" width="650" height="395" alt="Reading table with a blue rim around the top" loading="lazy">
+          </div>
+          <figcaption><strong>Reading Table</strong><span>Bring five cups to one table for tea.</span></figcaption>
+          <noscript><a href="making/table.webp">Studio model</a></noscript>
+        </figure>
+      </div></div>
+      <div class="belonging-group"><h4>After the invitation · Four further projects</h4><div class="belonging-grid">
+        <figure id="piece-stool" data-furniture="stool" data-studio="images/story/stool.webp" data-studio-alt="Low wooden stool">
+          <div class="model-stage" data-kind="furniture" data-model="stool"><img src="making/stool-cutout.webp" width="600" height="450" alt="Low wooden stool" loading="lazy">
+          </div>
+          <figcaption><strong>Sprout’s Stool</strong><span>Take a break to look at a leaf together.</span></figcaption>
+          <noscript><a href="images/story/stool.webp">Studio model</a></noscript>
+        </figure>
+        <figure id="piece-collection-cabinet" data-furniture="collection-cabinet" data-studio="images/story/collection-cabinet.webp" data-studio-alt="Cabinet with two green doors and an open compartment">
+          <div class="model-stage" data-kind="furniture" data-model="collection-cabinet"><img src="making/collection-cabinet-cutout.webp" width="600" height="450" alt="Cabinet with two green doors and an open compartment" loading="lazy">
+          </div>
+          <figcaption><strong>Display Cabinet</strong><span>Keep a wood sample and leave space for future finds.</span></figcaption>
+          <noscript><a href="images/story/collection-cabinet.webp">Studio model</a></noscript>
+        </figure>
+        <figure id="piece-folding-workdesk" data-furniture="folding-workdesk" data-studio="images/story/folding-workdesk.webp" data-studio-alt="Worktable with a folding side tray">
+          <div class="model-stage" data-kind="furniture" data-model="folding-workdesk"><img src="making/folding-workdesk-cutout.webp" width="600" height="450" alt="Worktable with a folding side tray" loading="lazy">
+          </div>
+          <figcaption><strong>Folding Worktable</strong><span>Put away three tools or invite Keeper to rest.</span></figcaption>
+          <noscript><a href="images/story/folding-workdesk.webp">Studio model</a></noscript>
+        </figure>
+        <figure id="piece-plant-reading-rack" data-furniture="plant-reading-rack" data-studio="images/story/plant-reading-rack.webp" data-studio-alt="A stepped wooden rack with space for plants and books">
+          <div class="model-stage" data-kind="furniture" data-model="plant-reading-rack"><img src="making/plant-reading-rack-cutout.webp" width="600" height="450" alt="A stepped wooden rack with space for plants and books" loading="lazy">
+          </div>
+          <figcaption><strong>Planter Shelf</strong><span>Keep the plant and the book within reach.</span></figcaption>
+          <noscript><a href="images/story/plant-reading-rack.webp">Studio model</a></noscript>
+        </figure>
+      </div></div>
+    </section>
+    </section>
+</section>
+
+<section data-thread-chapter class="story-chapter" id="space" aria-labelledby="space-title">
+  <header class="story-intro">
+    <div><h2 id="space-title">MR &amp; space</h2></div>
+    <div class="story-lead"><p>The player’s tabletop sets the direction of the workshop. The surrounding room determines where a chair fits, where residents can walk and when they need a lift.</p></div>
+  </header>
+  <div class="field-trio field-diagrams">
+      <figure><a data-art-link class="room-reference-art" href="evidence/room-reference.webp"><img src="evidence/room-reference.webp" width="1074" height="372" loading="lazy" alt="The workbench rests on a real table within the calibrated room."></a><svg viewBox="0 0 560 310" role="img" aria-label="Two near tabletop corners define the workbench direction"><path d="M54 245 125 74 486 74 524 245Z" fill="#e0e0dd"/><path d="M72 230H506" stroke="#242422" stroke-width="4"/><circle cx="72" cy="230" r="12" fill="#242422"/><circle cx="506" cy="230" r="12" fill="#242422"/><path d="M200 150H360l-13-9m13 9-13 9" fill="none" stroke="#4e4e4a" stroke-width="3"/><g font-family="Helvetica Neue,Arial,sans-serif" fill="#272725" font-size="25"><text x="42" y="286">1 · Near-left</text><text x="348" y="286">2 · Near-right</text><text x="156" y="121">Workbench direction</text><text x="151" y="44">Minimum reference depth</text></g></svg><figcaption><strong>Orient the workshop</strong>Mark the near-left corner of the real table, then the near-right. The line between them sets the direction. A fixed reference depth supplies the far edge. MRUK maps room surfaces and obstacles.</figcaption></figure>
+      <figure><a data-art-link class="room-reference-art" href="evidence/furniture-pose.webp"><img src="evidence/furniture-pose.webp" width="1077" height="372" loading="lazy" alt="The storage box and controller used for carrying and rotating furniture."></a><svg viewBox="0 0 560 310" role="img" aria-label="Free furniture placement stores position and three-dimensional rotation while checking obstacles"><image href="images/story/bench.webp" x="115" y="22" width="355" height="250"/><path d="M135 222V91m0 131 124 29m-124-29-68 44" stroke="#4e4e4a" stroke-width="3" fill="none"/><path d="M290 242q95 24 164-22m-16-4 16 4-8 14" fill="none" stroke="#242422" stroke-width="3"/><g font-family="Helvetica Neue,Arial,sans-serif" fill="#272725" font-size="25"><text x="108" y="78">Y</text><text x="270" y="260">X</text><text x="47" y="294">Z</text><text x="252" y="299">Position + full rotation</text></g></svg><figcaption><strong>Place a finished piece</strong>Carry it with the side grip held. The stick turns and tilts the piece. Press the stick while moving it sideways to roll it. Releasing in clear space saves the full pose, including on an unscanned surface.</figcaption></figure>
+      <figure><a data-art-link class="room-reference-art" href="evidence/resident-path.webp"><img src="evidence/resident-path.webp" width="1032" height="372" loading="lazy" alt="A resident on a bench and a record player at the end of a route."></a><svg viewBox="0 0 560 310" role="img" aria-label="Resident walks on support, receives a lift across a gap, then resumes toward the destination"><path d="M20 220H220V266H20ZM357 170H540V218H357Z" fill="#d6d6d2"/><path d="M50 210H192M390 159H503" stroke="#4e4e4a" stroke-width="5" stroke-dasharray="10 8"/><path d="M208 172Q284 35 382 137m-17 0 17 0-6-17" fill="none" stroke="#242422" stroke-width="4"/><image href="media/courier.webp" x="145" y="93" width="90" height="122"/><g font-family="Helvetica Neue,Arial,sans-serif" fill="#272725" font-size="25"><text x="36" y="299">Supported path</text><text x="233" y="49">Player lift</text><text x="361" y="94">Destination</text></g></svg><figcaption><strong>Give someone a lift</strong>When a supported path ends, the resident names the destination and asks for a lift. Set them on a clear, supported surface and they plan the rest of the walk. An unsupported landing keeps them in hand.</figcaption></figure>
+    </div>
+  <section class="story-note field-note"><h3>Placement sequence</h3>
+    <p>Quest 3 captures of the painted bench and the folding desk.</p>
+    <div class="field-contact field-inside">
+        <figure><img src="evidence/placement-grip.webp" width="1024" height="640" loading="lazy" decoding="async" alt="The controller lifts the painted bench from the green turntable."><figcaption><strong>Grip</strong>Lift the finished bench with the side grip. Its position follows the hand.</figcaption></figure>
+        <figure><img src="evidence/placement-orient.webp" width="1024" height="640" loading="lazy" decoding="async" alt="The same bench tilts in the player’s hand, exposing its legs and underside."><figcaption><strong>Orient</strong>Turn, tilt or roll it while holding the grip. Seated and standing players handle the same miniature.</figcaption></figure>
+        <figure><img src="evidence/placement-release.webp" width="1024" height="640" loading="lazy" decoding="async" alt="The painted bench remains on a real tabletop after the hand lets go."><figcaption><strong>Release</strong>A clear pose 0.22–7 metres from the headset stays in place. An overlap with a resident, another piece, the workshop or a known obstacle returns the bench to the worktop.</figcaption></figure>
+        <figure><img src="evidence/placement-support.webp" width="1024" height="640" loading="lazy" decoding="async" alt="A resident rests on the raised wooden step in front of the folding desk."><figcaption><strong>Support a body</strong>At the folding desk, the raised step supports the resident. Its height and clear space around it determine where the body can rest.</figcaption></figure>
+      </div>
+  </section>
+  <div class="story-subhead" id="room-consistency"><h3 data-project-icon="place-stool">Room interaction rules</h3></div>
+  <table class="case-table"><thead><tr><th scope="col">Input</th><th scope="col">Response in the room</th></tr></thead><tbody>
+    <tr><th scope="row">Room anchor</th><td>Restores the workshop across sessions. A failed refresh keeps the last usable map.</td></tr>
+    <tr><th scope="row">System menu</th><td>Pauses play while the menu is open.</td></tr>
+    <tr><th scope="row">Body and furniture geometry</th><td>Seating sweeps leave 8 mm around the resident’s body. The furniture mesh sets the seat and contact points. A blocked release returns the piece to the workbench.</td></tr>
+    <tr><th scope="row">Hand or controller</th><td>The controller grip pose or tracked hand joints drive the same input handler. The hand mask writes depth so that closer virtual objects stay visible.</td></tr>
+  </tbody></table>
+<h3>Room-walking regression</h3><p>CraftSurfaceMap checks the scanned boundary, obstacles and body clearance before accepting a route. MovingDayRoomWalking restores the last support after tracking loss. The hand-depth mask follows the tracked joints.</p><div class="roomies-table-scroll" role="region" tabindex="0" aria-label="Room-walking tests"><table class="case-table"><caption>Room-walking tests</caption><thead><tr><th scope="col">Unity test suite</th><th scope="col">Passing checks</th></tr></thead><tbody>
+<tr><th scope="row">EditMode</th><td>20 / 20</td></tr>
+<tr><th scope="row">PlayMode</th><td>7 / 7</td></tr></tbody></table></div>
+</section>
+
+<section data-thread-chapter class="story-chapter pp-chapter" id="residents" aria-labelledby="residents-title">
+  <header class="story-intro" id="characters">
+    <div><h2 id="residents-title">Characters</h2></div>
+    <div class="story-lead"><p>Each resident has a rhythm. Sprout pauses between gestures. Courier speaks quickly, opens his arms, then waits.</p></div>
+  </header>
+  <div class="folio-grid grid-5 residents" aria-label="Resident performance notes">
+    <article class="resident"><div class="model-stage" data-kind="resident" data-model="sprout"><img src="people/sprout-smile.webp" width="404" height="410" alt="Sprout" loading="lazy">
+            </div><h3>Sprout</h3><p>Gentle gestures and patient pauses. Sprout tends leaves and turns the cup handle away from them to make a little room.</p><audio-waveform data-en="Sprout · voice" data-zh="Sprout · 语音"><audio controls preload="none" aria-label="Listen to Sprout"><source src="media/voice-sprout.wav" type="audio/wav"></audio></audio-waveform></article>
+    <article class="resident"><div class="model-stage" data-kind="resident" data-model="keeper"><img src="people/keeper-thoughtful.webp" width="404" height="410" alt="Keeper" loading="lazy">
+            </div><h3>Keeper</h3><p>Keeper checks the alignment of the wood before a reassuring nod. At tea, a small sip brings the drink back down to a familiar fill mark.</p><audio-waveform data-en="Keeper · voice" data-zh="Keeper · 语音"><audio controls preload="none" aria-label="Listen to Keeper"><source src="media/voice-keeper.wav" type="audio/wav"></audio></audio-waveform></article>
+    <article class="resident"><div class="model-stage" data-kind="resident" data-model="archivist"><img src="people/archivist-thoughtful.webp" width="404" height="410" alt="Archivist" loading="lazy">
+            </div><h3>Archivist</h3><p>One hand supports the book while the other turns the page. Archivist marks the place before sipping and finds it again after a cup mix-up.</p><audio-waveform data-en="Archivist · voice" data-zh="Archivist · 语音"><audio controls preload="none" aria-label="Listen to Archivist"><source src="media/voice-archivist.wav" type="audio/wav"></audio></audio-waveform></article>
+    <article class="resident"><div class="model-stage" data-kind="resident" data-model="courier"><img src="people/courier-smug.webp" width="404" height="410" alt="Courier" loading="lazy">
+            </div><h3>Courier</h3><p>Open gestures give way to a sudden pause. Courier retrieves offcuts, shares music and shows the player how to grip his own cup.</p><audio-waveform data-en="Courier · voice" data-zh="Courier · 语音"><audio controls preload="none" aria-label="Listen to Courier"><source src="media/voice-courier.wav" type="audio/wav"></audio></audio-waveform></article>
+    <article class="resident"><div class="model-stage" data-kind="resident" data-model="page"><img src="people/page-shy.webp" width="404" height="410" alt="Page" loading="lazy">
+            </div><h3>Page</h3><p>Small gestures stay close to the body. Page keeps familiar wood and belongings, and will lend the old cup sleeve when the player asks.</p><audio-waveform data-en="Page · voice" data-zh="Page · 语音"><audio controls preload="none" aria-label="Listen to Page"><source src="media/voice-page.wav" type="audio/wav"></audio></audio-waveform></article>
+  </div>
+<div class="roomies-table-scroll" role="region" tabindex="0" aria-label="Five residents, five performances"><table class="case-table"><caption>Five residents, five performances</caption><thead><tr><th scope="col">Resident</th><th scope="col">Personality</th><th scope="col">Voice direction</th><th scope="col">Habit</th></tr></thead><tbody>
+<tr><th scope="row">Sprout</th><td>Considerate</td><td>Warm and rounded</td><td>Tends leaves and makes room for them.</td></tr>
+<tr><th scope="row">Keeper</th><td>Cautious</td><td>Low and steady</td><td>Aligns wood and watches the fill mark.</td></tr>
+<tr><th scope="row">Archivist</th><td>Orderly</td><td>Quiet, measured phrases</td><td>Marks the page before taking a sip.</td></tr>
+<tr><th scope="row">Courier</th><td>Eager</td><td>Bright with quick starts</td><td>Retrieves offcuts and shares music.</td></tr>
+<tr><th scope="row">Page</th><td>Sentimental</td><td>Airy with soft endings</td><td>Keeps old wood and familiar belongings.</td></tr></tbody></table></div>
+  <div class="performance-studies">
+    <div class="pp-expression">
+      <div><h3 id="voice-to-face">From voice to face</h3>
+        <ol class="voice-steps project-process" role="list">
+          <li><img class="project-sketch" src="../../illustrations/project-sketches/voice-wave.png" width="48" height="48" alt="" loading="lazy" decoding="async"><div class="process-caption"><strong>Record.</strong><p>Qwen3 VoiceDesign renders “We can try again. Take your time.” in five voices.</p></div></li>
+          <li><img class="project-sketch" src="../../illustrations/project-sketches/trim-audio.png" width="48" height="48" alt="" loading="lazy" decoding="async"><div class="process-caption"><strong>Edit.</strong><p>Wordless syllables keep each resident’s stresses and pauses.</p></div></li>
+          <li><img class="project-sketch" src="../../illustrations/project-sketches/mouth-cue.png" width="48" height="48" alt="" loading="lazy" decoding="async"><div class="process-caption"><strong>Animate.</strong><p>Unity selects a take by character and intention. Its loudness drives the mouth every 10 ms.</p></div></li>
+        </ol></div>
+      <div class="pp-faces" aria-label="Facial expression studies">
+        <figure><img src="people/page-shy-face.webp" width="420" height="360" alt="Page drops the eyes behind the glasses." loading="lazy"><figcaption>Page · Shy</figcaption></figure>
+        <figure><img src="people/page-anxious-face.webp" width="420" height="360" alt="Page looks up with widened eyes." loading="lazy"><figcaption>Page · Anxious</figcaption></figure>
+        <figure><img src="people/archivist-surprised-face.webp" width="420" height="360" alt="Archivist’s eyes open wide above a small round mouth." loading="lazy"><figcaption>Archivist · Surprised</figcaption></figure>
+      </div>
+    </div>
+    <div class="pp-acting">
+      <div><h3 data-project-icon="dialogue">Acting through an object</h3><ul><li>Archivist marks the page and picks up Courier’s orange cup.</li><li>Recognition shows in widened eyes and a catch in the voice.</li><li>He returns the cup by its handle, goes back to his book and remembers the mix-up.</li></ul></div>
+      <figure><img src="field/archivist.webp" width="800" height="600" loading="lazy" alt="At the reading table, Archivist pauses over Courier’s orange cup and says the cup belongs to someone else."><figcaption>The wrong cup in the Unity Editor.</figcaption></figure>
+    </div>
+    <div class="roomies-frames three performance-sequence">
+    <figure><a data-art-link href="evidence/signal.webp"><img src="evidence/signal.webp" width="1056" height="276" alt="A resident turns toward the player at the suitcase as a request appears." loading="lazy" decoding="async"></a><figcaption><strong>Signal a need</strong></figcaption></figure>
+    <figure><a data-art-link href="evidence/object.webp"><img src="evidence/object.webp" width="1056" height="276" alt="A resident reaches toward an object on the shared shelf." loading="lazy" decoding="async"></a><figcaption><strong>Act on a shared object</strong></figcaption></figure>
+    <figure><a data-art-link href="evidence/return.webp"><img src="evidence/return.webp" width="1056" height="276" alt="Two residents continue their activity at the shelf after a choice." loading="lazy" decoding="async"></a><figcaption><strong>Return to the activity</strong></figcaption></figure>
+    </div>
+  </div>
+</section>
+<section data-thread-chapter class="story-chapter pp-chapter" id="shared-life" aria-labelledby="shared-life-title">
+  <header class="story-intro">
+    <div><h2 id="shared-life-title">Shared life</h2></div>
+    <ol class="encounter-loop" aria-label="Resident interaction sequence">
+      <li><img class="project-sketch" src="../../illustrations/project-sketches/rest-tool.png" width="48" height="48" alt="" loading="lazy" decoding="async"><span>Pause the repair</span></li><li><img class="project-sketch" src="../../illustrations/project-sketches/listen-ear.png" width="48" height="48" alt="" loading="lazy" decoding="async"><span>Notice a cue</span></li><li><img class="project-sketch" src="../../illustrations/project-sketches/dialogue.png" width="48" height="48" alt="" loading="lazy" decoding="async"><span>Respond</span></li><li><img class="project-sketch" src="../../illustrations/project-sketches/wood-mallet.png" width="48" height="48" alt="" loading="lazy" decoding="async"><span>Resume work</span></li>
+    </ol>
+  </header>
+<h3>Four encounters in the Unity Editor</h3>
+<div class="roomies-encounters">
+<article><h4><span class="study-number">01</span> The wrong cup</h4><div class="roomies-frames pair">
+<figure><a data-art-link href="evidence/cups-table.webp"><img src="evidence/cups-table.webp" width="584" height="436" alt="All five residents sit around the tea table while Archivist reads." loading="lazy" decoding="async"></a><figcaption><strong>At the tea table</strong></figcaption></figure>
+<figure><a data-art-link href="evidence/cups-detail.webp"><img src="evidence/cups-detail.webp" width="584" height="436" alt="Archivist reaches for Courier’s orange cup instead of his own." loading="lazy" decoding="async"></a><figcaption><strong>Courier’s orange cup</strong></figcaption></figure>
+</div><p class="branch-cue">Archivist picks up Courier’s orange cup.</p>
+<ul class="choice-branches">
+  <li><strong>Point out his cup</strong><i aria-hidden="true">→</i><span>The player helps him put both cups back. He remembers the gesture.</span></li>
+  <li><strong>Give him time</strong><i aria-hidden="true">→</i><span>He puts it back and remembers solving the mix-up himself.</span></li>
+</ul><p class="branch-memory">Archivist returns to his book.</p></article>
+<article><h4><span class="study-number">02</span> A page turned too soon</h4><div class="roomies-frames pair">
+<figure><a data-art-link href="evidence/reading-mark.webp"><img src="evidence/reading-mark.webp" width="584" height="436" alt="Archivist’s finger is still on the open page of the book." loading="lazy" decoding="async"></a><figcaption><strong>His finger marks the page</strong></figcaption></figure>
+<figure><a data-art-link href="evidence/reading-turn.webp"><img src="evidence/reading-turn.webp" width="656" height="412" alt="The open book sits between player and resident as the page changes." loading="lazy" decoding="async"></a><figcaption><strong>Turning the page</strong></figcaption></figure>
+</div><p class="branch-cue">The player turns the page before the resident is ready.</p>
+<ul class="choice-branches">
+  <li><strong>Turn back</strong><i aria-hidden="true">→</i><span>The reader continues from the previous page.</span></li>
+  <li><strong>Keep reading</strong><i aria-hidden="true">→</i><span>The book stays on the new page. The conversation follows it.</span></li>
+</ul></article>
+<article><h4><span class="study-number">03</span> One more phrase</h4><div class="roomies-frames pair">
+<figure><a data-art-link href="evidence/record-playing.webp"><img src="evidence/record-playing.webp" width="584" height="436" alt="A record plays on the turntable while a resident listens." loading="lazy" decoding="async"></a><figcaption><strong>The record is still playing</strong></figcaption></figure>
+<figure><a data-art-link href="evidence/record-choice.webp"><img src="evidence/record-choice.webp" width="584" height="436" alt="The player is offered a choice to wait or change the record." loading="lazy" decoding="async"></a><figcaption><strong>Wait or change the record</strong></figcaption></figure>
+</div><p class="branch-cue">The record is still playing.</p>
+<ul class="choice-branches">
+  <li><strong>Lift the disc now</strong><i aria-hidden="true">→</i><span>The music stops mid-phrase.</span></li>
+  <li><strong>Wait for the phrase</strong><i aria-hidden="true">→</i><span>The resident hears the whole eight-second phrase before the player changes the record.</span></li>
+</ul></article>
+<article><h4><span class="study-number">04</span> Books or leaves?</h4><div class="roomies-frames pair">
+<figure><a data-art-link href="evidence/shelf-meeting.webp"><img src="evidence/shelf-meeting.webp" width="584" height="436" alt="Sprout and Archivist face each other at the reading shelf." loading="lazy" decoding="async"></a><figcaption><strong>Two requests at the shelf</strong></figcaption></figure>
+<figure><a data-art-link href="evidence/shelf-choice.webp"><img src="evidence/shelf-choice.webp" width="584" height="436" alt="The book-first arrangement is visible after the shelf decision." loading="lazy" decoding="async"></a><figcaption><strong>Book-first arrangement</strong></figcaption></figure>
+</div><p class="branch-cue">Sprout and Archivist both need space on the shelf.</p>
+<ul class="choice-branches">
+  <li><strong>Check book reach first</strong><i aria-hidden="true">→</i><span>Archivist’s books take priority in the arrangement.</span></li>
+  <li><strong>Check leaf space first</strong><i aria-hidden="true">→</i><span>The arrangement leaves space for Sprout’s plant.</span></li>
+</ul><p class="branch-memory">The residents remember how the player arranged the shelf.</p></article>
+</div>
+  <div class="encounter-grid">
+    <article>
+      <p class="pp-byline">Page · Permission</p><h3>The old cup sleeve</h3>
+      <figure><img src="people/page-objects.webp" width="840" height="350" loading="lazy" alt="Page’s purple cup, its removable sleeve with a split seam, and the resting pad."><figcaption>Page’s cup, sleeve and pad.</figcaption></figure>
+      <p class="encounter-cue">A packing mark is hidden under the sleeve.</p>
+      <p>Stand the empty cup upright. With Page’s permission, slide off the sleeve to see the mark.</p>
+<ul class="choice-branches">
+  <li><strong>Rest it on the pad</strong><i aria-hidden="true">→</i><span>The sleeve stays off the cup.</span></li>
+  <li><strong>Return the sleeve</strong><i aria-hidden="true">→</i><span>Page remembers the mark. Next visit, ask again.</span></li>
+</ul>
+    </article>
+    <article>
+      <p class="pp-byline">Archivist · Independence</p><h3>Who returns the cup?</h3>
+      <figure><img src="people/archivist-objects.webp" width="840" height="350" loading="lazy" alt="Archivist’s open book beside Courier’s orange cup and Archivist’s cream cup."><figcaption>One book and two easily confused cups.</figcaption></figure>
+      <p class="encounter-cue">Archivist picks up Courier’s orange cup.</p>
+      <ul class="choice-branches">
+        <li><strong>Point out his cup</strong><i aria-hidden="true">→</i><span>The player helps him put both cups back. He remembers the gesture.</span></li>
+        <li><strong>Give him time</strong><i aria-hidden="true">→</i><span>He puts it back and remembers solving the mix-up himself.</span></li>
+      </ul>
+    </article>
+    <article>
+      <p class="pp-byline">Keeper · Preference</p><h3>A little above the line</h3>
+      <figure><img src="people/keeper-objects.webp" width="840" height="350" loading="lazy" alt="Keeper’s dark cup with a fine gold fill mark beside the household teapot."><figcaption>The fill mark belongs to Keeper’s cup.</figcaption></figure>
+      <p class="encounter-cue">Tea rises above Keeper’s fill mark.</p>
+      <ul class="choice-branches">
+        <li><strong>A small sip</strong><i aria-hidden="true">→</i><span>Keeper drinks down to the line.</span></li>
+        <li><strong>Share the extra</strong><i aria-hidden="true">→</i><span>Pour the excess into a serving cup.</span></li>
+      </ul>
+      <p class="encounter-memory">Keeper remembers how the player served the tea.</p>
+    </article>
+  </div>
+</section>
+<section data-thread-chapter class="story-chapter pp-chapter" id="iteration" aria-labelledby="iteration-title">
+  <header class="story-intro">
+    <div><h2 id="iteration-title">Iteration</h2></div>
+    <div class="story-lead"><p>Three prototypes trace the shift from chance encounters to restoring something a resident actually uses.</p></div>
+  </header>
+  <ol class="pp-history">
+    <li><figure><img src="images/story/greybox.webp" width="750" height="422" loading="lazy" alt="The early cohabitation greybox showing resident homes distributed across the room."></figure><h3>Room prototype</h3><p>Chance encounters left long gaps between shared activities.</p></li>
+    <li><figure><img src="images/story/early.webp" width="750" height="316" loading="lazy" alt="An unfolded wooden transport mechanism standing inside the suitcase prototype."></figure><h3>Transport puzzles</h3><p>Players worked together, but the furniture reward had little use.</p></li>
+    <li><figure><img src="images/story/restoration.webp" width="749" height="562" loading="lazy" alt="A decorated wooden piece on the workshop turntable after repair and painting."></figure><h3>Restoration workshop</h3><p>Residents bring their own furniture, then use what the player repairs.</p></li>
+  </ol>
+<div class="roomies-table-scroll" role="region" tabindex="0" aria-label="How the prototypes changed"><table class="case-table"><caption>How the prototypes changed</caption><thead><tr><th scope="col">Prototype</th><th scope="col">Observation</th><th scope="col">Design change</th></tr></thead><tbody>
+<tr><th scope="row">Spatial cohabitation</th><td>Little to do together between chance encounters.</td><td>Bring everyone into one suitcase activity with visible craft steps.</td></tr>
+<tr><th scope="row">Cooperative levels</th><td>Transport puzzles had clear tasks, but their rewards felt detached from residents’ lives.</td><td>Make the residents’ own belongings the shared restoration projects.</td></tr>
+<tr><th scope="row">Shared restoration</th><td>A brief encounter alone gave the player little reason to return.</td><td>Reuse the same furniture in daily routines. Later conversations remember the player’s choices.</td></tr></tbody></table></div>
+  <section class="story-note pp-archive"><h3>Compare three early workshop prototypes</h3>
+    <div class="pp-archive-inside" data-prototype-archive>
+      <figure data-label="Room"><img src="people/woodshop-oct07.webp" width="1100" height="619" loading="lazy" alt="An open paper blueprint on a sloping stand beside the residents’ suitcase in the simulated room."><figcaption><strong>A drawing beside the bench</strong>The open book, parts tray and suitcase occupied separate places on the table. Unity XR Interaction Simulator.</figcaption></figure>
+      <figure data-label="Workbench"><img src="people/woodshop-oct09.webp" width="1067" height="800" loading="lazy" alt="A long bench being sanded on the early work surface between a red lamp and the open suitcase."><figcaption><strong>One continuous work surface</strong>The player fastened the joints and sanded the bench in place. The piece stayed on the same work surface between operations. Unity Play Mode.</figcaption></figure>
+      <figure data-label="Manual"><img src="people/woodshop-oct12.webp" width="1100" height="619" loading="lazy" alt="A two-page joinery manual with a picture of the chair and a three-dimensional demonstration of its assembly."><figcaption><strong>A manual that demonstrates the joint</strong>The left page introduced the complete chair. The right page showed how its next part fitted. Standalone Unity manual prototype.</figcaption></figure>
+    </div>
+  </section>
+</section>
+
+<section data-thread-chapter class="story-chapter" id="accessibility" aria-labelledby="access-title">
+  <header class="story-intro">
+    <div><h2 id="access-title">Accessibility</h2></div>
+    <div class="story-lead"><p>A playtester with less strength in their left hand found sustained holding tiring.</p><ul><li>Closer instructions keep the next action in view.</li><li>Tool supports let one hand position and operate the tool.</li></ul></div>
+  </header>
+  <div class="posture-layout">
+    <div class="access-readout">
+      <h3><span class="study-number">01</span> Two postures</h3>
+      <p>Both layouts keep the 38&nbsp;cm reference reach and a level right tray. The left side changes to meet a seated player.</p>
+      <dl><div><dt>Tool cabinet</dt><dd>16° standing · 70° seated</dd></div><div><dt>Process board</dt><dd>High behind the cabinet when standing. Low at the centre when seated, at 72% of its standing size.</dd></div></dl>
+    </div>
+    <fieldset class="input-comparison posture-study" data-posture>
+      <legend>Workbench view</legend>
+      <label><input type="radio" name="workbench-posture" value="standing" checked><span>Standing</span></label>
+      <label><input type="radio" name="workbench-posture" value="seated"><span>Seated</span></label>
+      <div class="posture-stage">
+        <a href="edition/standing.webp" class="posture-standing" data-art-link aria-label="Enlarge standing view"><img width="1440" height="900" src="edition/standing.webp" alt="Standing workbench with a gently sloped cabinet and a high instruction board behind it." loading="lazy"></a>
+        <a href="edition/seated.webp" class="posture-seated" data-art-link aria-label="Enlarge seated view"><img width="1440" height="900" src="edition/seated.webp" alt="Seated workbench with the cabinet tilted up, and a lower, smaller central instruction board." loading="lazy"></a>
+      </div>
+    </fieldset>
+  </div>
+<div id="headset-drilling" class="roomies-proof">
+<h3><span class="study-number">02</span> Drilling on Quest 3</h3><p>With two hands, one hand steadies the drill while the other turns the crank. A player with less strength in their left hand described what happened after several turns.</p><blockquote>“I can line the drill bit up with the mark just fine, but after a few turns of the crank, my left hand starts to get tired! Let me rest my hand for a sec.”</blockquote>
+<fieldset class="input-comparison drilling-compare"><legend class="visually-hidden">Drilling method</legend>
+  <label><input type="radio" name="drilling-method" value="two" checked><span>Two hands</span></label>
+  <label><input type="radio" name="drilling-method" value="one"><span>One hand with a stand</span></label>
+  <div class="drilling-method drilling-two"><figure><a data-art-link href="evidence/two-hand-drill.webp"><img src="evidence/two-hand-drill.webp" width="752" height="416" alt="Two-handed drilling at the workbench, recorded on Quest 3." loading="lazy" decoding="async"></a><figcaption><strong>Two hands · steady and turn</strong></figcaption></figure></div>
+  <div class="drilling-method drilling-one roomies-frames pair"><figure><a data-art-link href="evidence/drill-stand.webp"><img src="evidence/drill-stand.webp" width="628" height="352" alt="A hand positions the drill in the stand in the Quest 3 capture." loading="lazy" decoding="async"></a><figcaption><strong>One hand · rest the drill in the stand</strong></figcaption></figure>
+<figure><a data-art-link href="evidence/drill-crank.webp"><img src="evidence/drill-crank.webp" width="628" height="352" alt="With the stand supporting the drill, the same hand operates the crank." loading="lazy" decoding="async"></a><figcaption><strong>One hand · turn the crank</strong></figcaption></figure></div>
+</fieldset></div>
+<section id="project-results" class="one-hand-test case-results" aria-labelledby="workshop-test-title">
+  <h3 id="workshop-test-title">One-handed test</h3>
+  <div class="access-film">
+    <div><h4>Let the stand hold the drill</h4><ol class="project-process" role="list"><li><img class="project-sketch" src="../../illustrations/project-sketches/mark-drill.png" width="48" height="48" alt="" loading="lazy" decoding="async"><div class="process-caption"><strong>Position.</strong><p>Line up the drill with the mark.</p></div></li><li><img class="project-sketch" src="../../illustrations/project-sketches/drill-stand.png" width="48" height="48" alt="" loading="lazy" decoding="async"><div class="process-caption"><strong>Support.</strong><p>Rest the drill in the stand and let go.</p></div></li><li><img class="project-sketch" src="../../illustrations/project-sketches/turn-crank.png" width="48" height="48" alt="" loading="lazy" decoding="async"><div class="process-caption"><strong>Operate.</strong><p>Use that same hand to turn the crank and make the hole.</p></div></li></ol></div>
+    <figure><video controls playsinline preload="none" width="1280" height="720" poster="media/one-hand-drill.webp" aria-label="Single-hand drilling demonstration, silent Unity Editor capture"><source src="media/one-hand-drill.mp4" type="video/mp4"><a href="media/one-hand-drill.mp4">Open the drill demonstration</a></video><figcaption>One-handed drilling · Unity Editor capture · 7 seconds, silent</figcaption></figure>
+  </div>
+  <p class="result-context">In Unity Editor, I tested the supported workbench with one tracked controller, from assembly through finishing and placement.</p>
+  <div class="result-images">
+    <figure class="result-figure">
+      <a data-art-link href="results/shelf-supported.webp"><img src="results/shelf-supported.webp" width="1200" height="675" loading="lazy" decoding="async" alt="The shelf is clamped to the Unity workbench while the drill meets the wood."></a>
+      <figcaption><strong>Drilling with the shelf supported</strong><span>The clamp holds the wood while one hand controls the drill.</span></figcaption>
+    </figure>
+    <figure class="result-figure">
+      <a data-art-link href="results/shelf-finished.webp"><img src="results/shelf-finished.webp" width="1200" height="675" loading="lazy" decoding="async" alt="The coloured shelf is still held in the same workbench clamp after finishing."></a>
+      <figcaption><strong>Finishing in the same clamp</strong><span>The shelf stays in place through the finishing step.</span></figcaption>
+    </figure>
+  </div>
+  <div class="result-table" role="region" aria-label="Unity Editor interaction checks" tabindex="0">
+    <table><caption>Unity Editor interaction checks</caption>
+      <thead><tr><th scope="col">Test</th><th scope="col">Observed outcome</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Assembly with one controller tracked</th><td>All 131 assembly steps completed across 10 furniture pieces.</td></tr>
+        <tr><th scope="row">Left-only and right-only drilling</th><td>Either hand could finish the supported drilling task.</td></tr>
+        <tr><th scope="row">After assembly</th><td>Finishing, room placement and saving completed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="result-note">Reach and fatigue with the revised controls still need a headset retest with players.</p>
+</section>
+</section>
+
+<section data-thread-chapter id="quest-demo" class="story-chapter" aria-labelledby="quest-demo-title">
+  <header class="story-intro"><div><h2 id="quest-demo-title">Game demo</h2></div><div class="story-lead"><p>Eight Quest 3 screenshots follow the residents from their suitcase to a shared tea table.</p></div></header>
+<portfolio-demo-gallery heading="external">
+  <figure slot="frame"><a data-art-link href="evidence/quest-arrival.webp"><img src="evidence/quest-arrival.webp" width="784" height="384" alt="The closed suitcase sits in a real room as the player is prompted to open it." loading="lazy" decoding="async"></a><figcaption><strong>01 · Open the suitcase</strong></figcaption></figure>
+  <figure slot="frame"><a data-art-link href="evidence/quest-drill.webp"><img src="evidence/quest-drill.webp" width="784" height="384" alt="A hand positions the drill at the workbench in front of the residents." loading="lazy" decoding="async"></a><figcaption><strong>02 · Set the drill</strong></figcaption></figure>
+  <figure slot="frame"><a data-art-link href="evidence/quest-box.webp"><img src="evidence/quest-box.webp" width="784" height="384" alt="The player fits a wooden storage box at the workbench." loading="lazy" decoding="async"></a><figcaption><strong>03 · Fit the storage box</strong></figcaption></figure>
+  <figure slot="frame"><a data-art-link href="evidence/quest-shelf.webp"><img src="evidence/quest-shelf.webp" width="784" height="384" alt="A resident tends the planted shelf in the room." loading="lazy" decoding="async"></a><figcaption><strong>04 · Tend the shelf</strong></figcaption></figure>
+  <figure slot="frame"><a data-art-link href="evidence/quest-reading.webp"><img src="evidence/quest-reading.webp" width="784" height="384" alt="Archivist reads an open book beside the furniture." loading="lazy" decoding="async"></a><figcaption><strong>05 · Read together</strong></figcaption></figure>
+  <figure slot="frame"><a data-art-link href="evidence/quest-record.webp"><img src="evidence/quest-record.webp" width="784" height="384" alt="A selection menu and a disc appear beside the record player." loading="lazy" decoding="async"></a><figcaption><strong>06 · Choose a record</strong></figcaption></figure>
+  <figure slot="frame"><a data-art-link href="evidence/quest-desk.webp"><img src="evidence/quest-desk.webp" width="784" height="384" alt="The player visits the workdesk and its resident in the room." loading="lazy" decoding="async"></a><figcaption><strong>07 · Visit the workdesk</strong></figcaption></figure>
+  <figure slot="frame"><a data-art-link href="evidence/quest-tea.webp"><img src="evidence/quest-tea.webp" width="784" height="384" alt="Residents gather around the tea table with their cups." loading="lazy" decoding="async"></a><figcaption><strong>08 · Gather for tea</strong></figcaption></figure>
+  <figure slot="video">
+    <div class="demo-film"><video width="1280" height="720" controls playsinline preload="none" poster="media/record-player-poster.webp" aria-label="Gameplay recording of the record player">
+      <source src="media/record-player.mp4" type="video/mp4">
+      <a href="media/record-player.mp4">Open the gameplay recording</a>
+    </video></div>
+    <figcaption><strong>The record player</strong><span>Gameplay recording · 31 seconds</span><a href="media/record-player.mp4" download="TinyRoomies-Record-Player.mp4">Download video (MP4)</a></figcaption>
+  </figure>
+</portfolio-demo-gallery>
+</section>
+
+<section data-thread-chapter class="story-chapter trn" id="results" aria-labelledby="results-title">
+  <header class="story-intro"><div><h2 id="results-title">Results</h2></div><div class="story-lead"><p>Five residents share a room with ten pieces of joinery furniture.</p><ul><li>Furniture keeps its finish and position after a repair.</li><li>Residents remember borrowed belongings and choices made during a song.</li></ul></div></header>
+  <h3>Build verification</h3>
+  <table class="case-table"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody>
+    <tr><th scope="row">16 Nov · EditMode regression</th><td>357 cases · 353 passed · 0 failed · 4 historical saved-data cases skipped.</td></tr>
+    <tr><th scope="row">22 Nov · Android</th><td>ARM64 / ASTC / OpenXR · 0 errors · 62 warnings. This entry records the Android build. The headset captures above document the playthrough separately.</td></tr>
+  </tbody></table>
+  <div class="story-subhead"><h3>Working within a headset budget</h3><p>Three implementation studies address different costs in a room full of small objects.</p></div>
+  <div class="trn-evidence">
+    <article><div class="trn-strip trn-geometry" aria-label="Views of the original project joint"><img src="narrative/solid-cutout.webp" width="231" height="400" loading="lazy" alt="Solid forked furniture leg"><img src="narrative/wireframe-cutout.webp" width="231" height="400" loading="lazy" alt="Triangulated surfaces of the same leg"><img src="narrative/detail-cutout.webp" width="400" height="391" loading="lazy" alt="Close-up of the fork opening"></div><h4>Contact geometry</h4><ul><li>23,056-triangle wall test: two candidates forward, three in reverse.</li><li>16,384 edge keys: 15 distinct default hashes, 16,384 mixed hashes.</li><li>Eight repeat rounds reused all cached face bounds.</li></ul></article>
+    <article><div class="trn-strip trn-paint"><img src="narrative/paint-contact.webp" width="650" height="488" loading="lazy" alt="Blue paint applied where the brush contacts the wood"><img src="images/story/pigment.webp" width="680" height="510" loading="lazy" alt="Coloured marks following the finished wooden surface"></div><h4>Surface painting</h4><ul><li>One mesh holds up to 3,200 brush samples per piece.</li><li>Only new marks are uploaded. Unchanged meshes are reused.</li><li>Marks reproject when a part moves, keeping openings clear.</li></ul></article>
+    <article><div class="trn-strip trn-textures"><img src="narrative/wood-color.webp" width="250" height="250" loading="lazy" alt="Walnut colour texture"><img src="narrative/wood-normal.webp" width="250" height="250" loading="lazy" alt="Walnut normal map"><img src="narrative/wood-finish.webp" width="250" height="250" loading="lazy" alt="Walnut finish map"></div><h4>Wood textures</h4><ul><li>2K wood colour with 1K normal and finish maps. Each 1K map uses one quarter of the 2K texels.</li><li>Base level: 24 MiB in RGBA32 or an estimated 2.68 MiB in ASTC 6 × 6.</li><li>88.8% estimated saving at base level. Mipmaps add to both figures.</li></ul></article>
+  </div>
+<section class="story-note story-credits" id="credits">
+      <h3>Production and image credits</h3>
+      <ul class="credit-points">
+        <li><strong>Characters and voice.</strong> Source packages are separate from the project’s mesh, performance and contact work. Original voice descriptions were synthesized offline with Qwen3-TTS VoiceDesign and edited for timing.</li>
+        <li><strong>Research images.</strong> Tsinghua University Art Museum (table) and Wenzhou Museum (joint).</li>
+        <li><strong>Setting and game references.</strong> Tima Miroshnichenko and Grovemade (photographs), Nintendo and VR Factory Games (game stills).</li>
+      </ul>
+    </section>
+</section>
+
+
+</div>
+
+<a class="project-end-return" data-project-return href="../../#/projects">← Back to all works</a>
+</main></div></div>
+<dialog id="art-detail" aria-labelledby="detail-title">
+  <div class="detail-head"><h2 id="detail-title" aria-live="polite" aria-atomic="true">Project image</h2><button type="button" data-zoom aria-pressed="false">Magnify 2×</button><button type="button" data-dismiss>Close</button></div>
+  <div class="detail-stage">
+    <button type="button" class="browse-arrow browse-prev" aria-label="Previous screenshot" hidden></button>
+    <div class="detail-viewport browse-slide" tabindex="0" aria-label="Image detail"><img alt="" draggable="false"></div>
+    <button type="button" class="browse-arrow browse-next" aria-label="Next screenshot" hidden></button>
+  </div>
+</dialog>
+<script defer src="./../alice/personal-media.js?v=65fe0c1c64"></script></body>
+</html>

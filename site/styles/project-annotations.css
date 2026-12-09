@@ -1,0 +1,210 @@
+/* A yellow number means sequence or a keyed location; a blue dot means a note. */
+:root {
+  --step-yellow: #ffce48;
+  --note-blue: #007b9b;
+  --table-head: rgb(223 184 89 / 55%);
+  --table-row: rgb(255 244 211 / 58%);
+  --table-alt: rgb(183 219 217 / 50%);
+  --table-rule: #ad996f;
+  --process-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M2 9h31m-7-6 7 6-7 6' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+/* Titles and chapter names use the portfolio lettering. The smaller labels
+   inside a project use the same reading face as its captions and tables. */
+:is(#main-content, #main) :is(h1,h2,h3) { font-family: var(--portfolio-heading) !important; }
+:is(#main-content, #main) :is(h4,h5,h6) { font-family: var(--portfolio-prose) !important; }
+:is(#main-content, #main) :is(.project-overview-title, .chapter-name, .story-intro h2, .sips-chapter > h2, .case-results > h2, h2[data-thread-chapter]) {
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+:is(#main-content, #main) :is(p,li,dd,dt,th,td,figcaption,blockquote) { font-family: var(--portfolio-prose); }
+.thread-copy .project-title-row {
+  container-type: inline-size;
+  --opening-title-size: clamp(2.375rem, 5.4cqi, 3.75rem);
+  --opening-mark-size: clamp(4.25rem, 23cqi, 6.25rem);
+  --opening-title-gap: .75rem;
+  --title-width-in-em: 6;
+  display: flex; align-items: center; gap: var(--opening-title-gap);
+  min-width: 0; margin: 0;
+}
+/* These longer names need more ems of lettering beside the same drawing slot. */
+.thread-copy .brief-project .project-title-row { --title-width-in-em: 6.5; }
+.thread-copy .coursework-report .project-title-row { --title-width-in-em: 9.5; }
+.thread-copy :is(#main, .graphics-report) .project-title-row > h1 {
+  flex: none; margin: 0;
+  font-size: min(var(--opening-title-size), calc((100cqi - var(--opening-mark-size) - var(--opening-title-gap)) / var(--title-width-in-em)));
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.thread-copy .project-title-row > img {
+  flex: none; display: block; width: var(--opening-mark-size);
+  height: auto; aspect-ratio: 1; object-fit: contain;
+  filter: var(--line-art-filter);
+}
+.thread-copy .opening-media { width: min(100%, 1100px); min-width: 0; margin: 0 auto; }
+.thread-copy .opening-copy { width: 100%; min-width: 0; }
+.thread-copy .opening-copy p { max-width: 74ch; }
+.thread-copy :is(#main, .graphics-report) .opening-copy > p:first-of-type {
+  margin: 0 0 .75em;
+  font: 400 1.125rem/1.6 var(--portfolio-prose);
+}
+/* Figure descriptions share a reading size. Labels embedded in diagrams
+   and controls have their own scale. */
+.thread-copy :is(#main, .graphics-report) figure > figcaption:where(:not(.sips-journey-energy-grid *)) {
+  font-size: .875rem;
+  line-height: 1.5;
+}
+@media screen {
+  .thread-copy :is(#main,.graphics-report) :is(.project-opening,.hero-layout) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(10px, 2.5cqi, 26px);
+    align-items: start;
+  }
+  .thread-copy .opening-media {
+    --opening-film-width: 90%;
+    --opening-film-margin: 14px;
+    --opening-film-aspect: 16 / 9;
+  }
+  .thread-copy #main :is(.project-opening, .hero-layout) .opening-media > :is(video, .personal-video-tools),
+  .thread-copy .opening-media .project-demo {
+    width: var(--opening-film-width);
+    margin: var(--opening-film-margin) auto;
+  }
+  .thread-copy #main .opening-media > video {
+    display: block; height: auto; aspect-ratio: var(--opening-film-aspect);
+    object-fit: contain; background: #162622;
+  }
+  @container project-content (max-width: 25rem) {
+    .thread-copy .project-title-row {
+      --opening-title-size: clamp(1.6rem, 12cqi, 2.375rem);
+      --opening-title-gap: .625rem;
+    }
+  }
+  @container project-content (min-width: 710px) {
+    .thread-copy :is(#main,.graphics-report) :is(.project-opening,.hero-layout) {
+      grid-template: "title film" max-content "intro film" 1fr / minmax(0, .96fr) minmax(0, 1.12fr);
+      column-gap: clamp(24px, 3.6cqi, 40px);
+      row-gap: 10px;
+      align-items: start;
+    }
+    .thread-copy .project-title-row { grid-area: title; --opening-title-size: clamp(2.125rem, 12cqi, 3.75rem); }
+    .thread-copy .opening-copy { grid-area: intro; align-self: start; }
+    .thread-copy .opening-media {
+      --opening-film-width: 100%;
+      --opening-film-margin: 0;
+      grid-area: film;
+      align-self: start;
+      width: 100%;
+      margin: 0;
+    }
+    .thread-copy .xray-film .alice-video-cues { margin-top: 12px; gap: 8px; font-size: 14px; }
+  }
+}
+:is(#main, .thread-copy) table {
+  border-collapse: collapse;
+  border: 1px solid var(--table-rule);
+}
+:is(#main, .thread-copy) :is(table, thead, tbody, tr) { background-color: transparent; }
+:is(#main, .thread-copy) table :is(th, td) {
+  border-bottom: 1px solid #ccbb99;
+  padding: .48em .7em;
+  vertical-align: top;
+  text-align: start;
+}
+:is(#main, .thread-copy) table thead th {
+  background: var(--table-head);
+  color: #493727;
+  border-bottom: 2px solid var(--table-rule);
+}
+:is(#main, .thread-copy) table tbody > tr:nth-child(odd) > :is(th, td) { background: var(--table-row); }
+:is(#main, .thread-copy) table tbody > tr:nth-child(even) > :is(th, td) { background: var(--table-alt); }
+:is(#main, .thread-copy) :is(.report-table,.table-scroll,.table-wrap) { min-width: 0; max-width: 100%; overflow-x: auto; }
+:is(#main, .thread-copy) :is(.report-transcript,.case-notes,.section-body,.xray-story,.story-chapter) ul:not([class]) { list-style-type: disc; }
+:is(#main, .thread-copy) :is(.report-transcript,.case-notes,.section-body,.xray-story,.story-chapter) ul > li::marker { color: var(--note-blue); font-size:1.08em; }
+:is(#main, .thread-copy) :is(.player-loop,.ts-path-flow,.ts-unit-flow,.project-process,.voice-steps,.repair-actions,.craft-sequence,.illustrated-steps) { counter-reset: step; }
+:is(#main, .thread-copy) :is(.player-loop,.ts-path-flow,.ts-unit-flow,.project-process,.voice-steps,.repair-actions,.craft-sequence,.illustrated-steps) > li { counter-increment: step; }
+:is(#main, .thread-copy) :is(.player-loop li strong,.ts-path-flow > li > b,.ts-unit-flow > li,.project-process > li,.voice-steps > li,.repair-actions > li)::before,
+:is(#main, .thread-copy) .illustrated-steps h4::before,
+.roomies-case #assembly .craft-sequence h3::before,
+.roomies-case #workshop .workshop-key strong::before,
+.thread-copy .gc-state .gc-step {
+  content:counter(step);
+  display:inline-grid;
+  place-content:center;
+  vertical-align:.05em;
+  flex:none;
+  width:1.55em; height:1.55em;
+  margin-inline-end:.4em;
+  border:1px solid #b58934; border-radius:50% 47% 49% 46%;
+  background:var(--step-yellow); color:#503a20;
+  font:700 .9em/1 system-ui,sans-serif;
+  text-align:center; letter-spacing:0;
+}
+.roomies-case #assembly .craft-sequence h3::before { margin-inline-end:0; }
+.roomies-case #workshop .workshop-key strong::before { content:counter(station); }
+.roomies-case #workshop .workshop-pins span { background:var(--step-yellow); color:#503a20; border-color:#b58934; }
+:is(#main, .thread-copy) .voice-steps { list-style:none; padding:0; }
+.roomies-case .joint-principles figcaption strong::before { color:var(--note-blue); }
+.thread-copy .gc-state .gc-step { content:normal; font-size:15px; margin:auto; }
+.project-sketch {
+  --sketch-size: clamp(38px, 3.9vw, 54px);
+  display: block;
+  width: var(--sketch-size); height: var(--sketch-size);
+  object-fit: contain; flex: none;
+  filter: var(--line-art-filter, grayscale(1));
+}
+.sketched-label, .mode-sketch { display: inline-flex; align-items: center; gap: .45em; }
+.mode-sketch { flex-wrap: wrap; }
+.mode-sketch .project-sketch { --sketch-size: 36px; }
+:is(.thread-copy, .casebook) .project-process {
+  display:grid; grid-template-columns:minmax(0,1fr);
+  list-style:none; margin:12px 0 20px; padding:0;
+}
+:is(.thread-copy, .casebook) .project-process > li {
+  position:relative; display:grid; grid-template-columns:1.55em auto minmax(0,1fr);
+  align-items:center; column-gap:clamp(5px,.7em,12px); margin:0; padding:.35em 0;
+  font-weight:600; line-height:1.4;
+}
+:is(.thread-copy, .casebook) .project-process > li::before { margin:0; position:relative; z-index:1; }
+:is(.thread-copy, .casebook) .project-process > li::after {
+  content:""; position:absolute; inset-inline-start:.70em;
+  inset-block:0; border-inline-start:1px dashed var(--table-rule);
+}
+.project-process > li:first-child::after { inset-block-start:50%; }
+.project-process > li:last-child::after { inset-block-end:50%; }
+.project-process .process-caption { min-width: 0; }
+:is(.thread-copy, .casebook) .project-process .process-caption p { margin:.15em 0 0; font-weight:400; }
+@container project-content (min-width: 38rem) {
+  .thread-copy .sketch-strip {
+    grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); grid-template-columns:none;
+    align-content:center; gap:clamp(6px,1vw,16px);
+  }
+  .thread-copy .sketch-strip > li {
+    grid-template-columns:auto minmax(0,1fr); align-content:start; align-items:baseline;
+    gap:.2em .35em; padding:0;
+  }
+  .sketch-strip .project-sketch { grid-area:1 / 1 / 2 / -1; }
+  .thread-copy .sketch-strip > li::before, .sketch-strip .process-caption { grid-row:2; }
+  .thread-copy .sketch-strip > li:not(:last-child)::after {
+    inset:clamp(19px,1.95vw,27px) 0 auto clamp(40px,4.2vw,58px);
+    border-inline-start:0; border-block-start:1px dashed var(--table-rule);
+  }
+  .thread-copy .sketch-strip > li:last-child::after { content:none; }
+}
+
+.thread-copy .opening-copy .overview-facts {
+  display: grid; gap: .25em; margin: .9em 0; padding: 0;
+  font: 400 1rem/1.45 var(--portfolio-prose);
+}
+.thread-copy .opening-copy .overview-facts:last-child { margin-block-end: 0; }
+.thread-copy .overview-facts > div {
+  display: grid; grid-template-columns: .45em 4.5em minmax(0, 1fr);
+  gap: .55em; align-items: baseline;
+}
+.thread-copy .overview-facts > div::before {
+  content: ''; align-self: start; width: .32em; height: .32em;
+  margin-top: .55em; border-radius: 50%; background: var(--note-blue);
+}
+.thread-copy .overview-facts dt { font-weight: 700; }
+.thread-copy .overview-facts dd { margin: 0; }

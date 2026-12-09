@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" role="img" aria-labelledby="tr-title tr-desc">
+  <title id="tr-title">Reading Shelf assembly activity</title>
+  <desc id="tr-desc">Read the plan and position the current part. An out-of-range, misaligned or obstructed part must be repositioned. When it fits, seat the joint and secure it if prompted. Repeat for seven drawing steps: slide in three boards, then insert and lower each of two back rails. A resident tests the assembled shelf before it is finished and placed in the room.</desc>
+  <defs>
+    <marker id="tr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10 2.5 5Z" fill="#253442"/>
+    </marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#17232c}
+      .action{fill:#e3f2fc;stroke:#075c91;stroke-width:2}
+      .retry{fill:#ffe17a;stroke:#253442;stroke-width:2}
+      .diamond{fill:#ffffff;stroke:#075c91;stroke-width:2}
+      .edge{fill:none;stroke:#253442;stroke-width:2;stroke-linejoin:round;marker-end:url(#tr-arrow)}
+      .label{text-anchor:middle;font-size:18px;font-weight:600}
+      .guard{font-size:16px;fill:#075c91;font-weight:600}
+      .note{font-size:16px;fill:#415461}
+    </style>
+  </defs>
+  <rect width="960" height="442" fill="#ffffff"/>
+
+  <g aria-hidden="true">
+    <path class="edge" d="M43 100H66"/>
+    <path class="edge" d="M217 100H238"/>
+    <path class="edge" d="M266 100H310"/>
+    <path class="edge" d="M520 100H574"/>
+    <path class="edge" d="M602 100H768"/>
+    <path class="edge" d="M849 72V29H252V86"/>
+    <path class="edge" d="M588 114V171"/>
+    <path class="edge" d="M588 230V249"/>
+    <path class="edge" d="M574 263H252V114"/>
+    <path class="edge" d="M588 277V322H161V364"/>
+    <path class="edge" d="M273 392H360"/>
+    <path class="edge" d="M554 392H644"/>
+    <path class="edge" d="M837 392H897"/>
+    <path d="M138 130V173" fill="none" stroke="#253442" stroke-width="1.5" stroke-dasharray="4 5"/>
+  </g>
+
+  <circle cx="34" cy="100" r="9" fill="#17232c"/>
+  <rect class="action" x="66" y="72" width="151" height="56" rx="10"/>
+  <text class="label" x="141.5" y="96"><tspan x="141.5">Read the shelf</tspan><tspan x="141.5" dy="22">drawing</tspan></text>
+  <path class="diamond" d="M252 87 265 100 252 113 239 100Z"/>
+  <rect class="action" x="311" y="72" width="209" height="56" rx="10"/>
+  <text class="label" x="415.5" y="96"><tspan x="415.5">Guide the part along</tspan><tspan x="415.5" dy="22">the drawn path</tspan></text>
+  <path class="diamond" d="M588 87 601 100 588 113 575 100Z"/>
+  <text class="guard" x="684" y="87" text-anchor="middle">[fit rejected]</text>
+  <rect class="retry" x="769" y="72" width="161" height="56" rx="10"/>
+  <text class="label" x="849.5" y="96"><tspan x="849.5">Adjust the part</tspan><tspan x="849.5" dy="22">or clear its path</tspan></text>
+  <text class="guard" x="604" y="150">[in range, aligned, path clear]</text>
+  <rect class="action" x="474" y="172" width="228" height="58" rx="10"/>
+  <text class="label" x="588" y="196"><tspan x="588">Seat the joint and</tspan><tspan x="588" dy="22">secure it if prompted</tspan></text>
+  <path class="diamond" d="M588 250 601 263 588 276 575 263Z"/>
+  <text class="guard" x="407" y="251" text-anchor="middle">[steps remain]</text>
+  <text class="guard" x="604" y="304">[all seven steps complete]</text>
+
+  <path d="M31 174H201L218 191V284H31Z M201 174V191H218" fill="#ffffff" stroke="#253442" stroke-width="1.65" stroke-linejoin="round"/>
+  <text class="note" x="43" y="198"><tspan x="43">Slide in three boards,</tspan><tspan x="43" dy="22">lowest first. Insert</tspan><tspan x="43" dy="22">each back rail, then</tspan><tspan x="43" dy="22">lower it into place.</tspan></text>
+
+  <rect class="action" x="49" y="365" width="224" height="55" rx="10"/>
+  <text class="label" x="161" y="388"><tspan x="161">Have a resident</tspan><tspan x="161" dy="22">test the shelf</tspan></text>
+  <rect class="action" x="361" y="365" width="193" height="55" rx="10"/>
+  <text class="label" x="457.5" y="388"><tspan x="457.5">Repair and finish</tspan><tspan x="457.5" dy="22">the wood</tspan></text>
+  <rect class="action" x="645" y="365" width="192" height="55" rx="10"/>
+  <text class="label" x="741" y="388"><tspan x="741">Place the shelf</tspan><tspan x="741" dy="22">in the room</tspan></text>
+  <circle cx="910" cy="392" r="12" fill="#ffffff" stroke="#17232c" stroke-width="2"/>
+  <circle cx="910" cy="392" r="7.4" fill="#17232c"/>
+</svg>
