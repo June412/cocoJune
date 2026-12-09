@@ -13,7 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      actions: read
       pages: write
       id-token: write
     environment:
@@ -29,14 +28,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 48227071539 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/latest"
+          gh release download site-70f6adc --repo "$GITHUB_REPOSITORY" --pattern portfolio.tar.gz --dir "$RUNNER_TEMP"
+          echo "a302ff61e6609b0235c57e5d4661e8ef16126b0e0dfd5809eb6bb0465360fc12  $RUNNER_TEMP/portfolio.tar.gz" | sha256sum --check
           if [[ -f site/index.html ]]; then
             mkdir -p site/projects/alice/downloads
-            tar -xf "$RUNNER_TEMP/latest/artifact.tar" -C site ./projects/alice/downloads/Alice-Workshop-macOS.zip
+            tar -xzf "$RUNNER_TEMP/portfolio.tar.gz" -C site ./projects/alice/downloads/Alice-Workshop-macOS.zip
             (cd site && sha256sum --check ../alice-release.sha256)
           else
             mkdir -p site
-            tar -xf "$RUNNER_TEMP/latest/artifact.tar" -C site
+            tar -xzf "$RUNNER_TEMP/portfolio.tar.gz" -C site
           fi
           test -s site/index.html
       - uses: actions/upload-pages-artifact@v5
