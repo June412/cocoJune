@@ -1,0 +1,41 @@
+name: Publish built portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Restore the current published website for the first deployment
+        if: hashFiles('site/index.html') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48132496171 --repo June412/cocoJune --name github-pages --dir "$RUNNER_TEMP/live"
+          mkdir -p site
+          tar -xf "$RUNNER_TEMP/live/artifact.tar" -C site
+          test -s site/index.html
+          echo 'e54baaf63c322adc78dcefa3b6e467cd33cfe22c7dda72be03c71822d3c3aec4  site/projects/alice/downloads/Alice-Workshop-macOS.zip' | sha256sum --check
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: publish
+        uses: actions/deploy-pages@v5
