@@ -24,16 +24,21 @@ jobs:
         with:
           lfs: true
           persist-credentials: false
-      - name: Restore the current published website for the first deployment
-        if: hashFiles('site/index.html') == ''
+      - name: Restore the original release files
+        if: hashFiles('site/index.html') == '' || hashFiles('alice-release.sha256') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 48226772575 --repo June412/cocoJune --name github-pages --dir "$RUNNER_TEMP/live"
-          mkdir -p site
-          tar -xf "$RUNNER_TEMP/live/artifact.tar" -C site
+          gh run download 48227071539 --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/latest"
+          if [[ -f site/index.html ]]; then
+            mkdir -p site/projects/alice/downloads
+            tar -xf "$RUNNER_TEMP/latest/artifact.tar" -C site ./projects/alice/downloads/Alice-Workshop-macOS.zip
+            (cd site && sha256sum --check ../alice-release.sha256)
+          else
+            mkdir -p site
+            tar -xf "$RUNNER_TEMP/latest/artifact.tar" -C site
+          fi
           test -s site/index.html
-          echo 'e54baaf63c322adc78dcefa3b6e467cd33cfe22c7dda72be03c71822d3c3aec4  site/projects/alice/downloads/Alice-Workshop-macOS.zip' | sha256sum --check
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
