@@ -19,8 +19,195 @@
     <link rel="icon" type="image/png" sizes="128x128" href="./favicon.png?v=fc418c585a" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=64c4738997" />
     <title>Junyan He</title>
-    <script type="module" crossorigin src="./assets/index-CDsh2x5y.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BiX3cV2s.css">
+    <script type="module" crossorigin src="./assets/index-DSzGV87t.js"></script>
+    <style>:root {
+  --portfolio-heading: 'Cardenio Modern', serif;
+  --portfolio-prose: 'Alegreya', Georgia, serif;
+  --ink: #5b4035;
+  --prose-ink: var(--ink);
+  --muted: #765f50;
+  --link: #007697;
+  --link-hover: #005c78;
+  --line: #d9c9ba;
+  /* Tint the transparent line drawings to #5b4035, including in the offline HTML. */
+  --line-art-filter: invert(50%) sepia(1) hue-rotate(-28deg) saturate(1.55) brightness(44.5%);
+}
+/* Shared by the personal site and its standalone project documents. */
+.site-header {
+  position: relative;
+  width: min(880px, calc(100% - 96px));
+  margin-inline: auto;
+  padding-top: 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.site-name { display: inline-flex; align-items: center; justify-content: center; padding: 4px 12px; color: var(--ink); text-decoration: none; transition: none; }
+.site-name:is([aria-current='page'], [data-pressed], :active, :focus-visible) { color: var(--link); }
+.wordmark { white-space: nowrap; font-family: var(--font-hand); font-weight: 700; font-size: 32px; line-height: 1.1; }
+.main-nav { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 24px; width: 100%; min-height: 40px; margin-top: 28px; }
+.main-nav a { display: inline-flex; align-items: center; padding: 8px 3px; font-size: var(--nav-size); line-height: 1.25; color: var(--ink); text-decoration: none; }
+.main-nav a[aria-current], .main-nav a:focus-visible { color: var(--link); }
+
+.site-footer { padding: 0 24px 28px; font-family: var(--font-body); font-weight: 400; font-size: 10px; color: var(--muted); text-align: center; }
+.font-credit { display: block; font-size: 9px; margin-top: 7px; }
+
+@media (max-width: 700px) {
+  .site-header { width: calc(100% - 48px); padding-top: 64px; }
+  .main-nav { gap: 0 18px; margin-top: 24px; }
+  .main-nav a { min-height: 44px; padding-block: 12px; }
+}
+
+@media (max-width: 700px) {
+  .site-footer { padding-bottom: 22px; }
+}
+
+@media (max-width: 360px) {
+  .site-name { padding-inline: 4px; }
+  .main-nav { gap: 0 12px; }
+  .main-nav a:lang(en) { font-size: 20px; padding-inline: 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-name:hover, .main-nav a:hover { color: var(--link); }
+}
+
+/* Reserve the same gutter as the standalone readers before the full sheet arrives. */
+@media screen and (min-width: 701px) { html { scrollbar-gutter: stable; } }
+
+@font-face {
+  font-family: 'Cardenio Modern';
+  src: url('./fonts/CardenioModern-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cardenio Modern';
+  src: url('./fonts/CardenioModern-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Patrick Hand';
+  src: url('./fonts/PatrickHand-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Alegreya';
+  src: url('./fonts/Alegreya.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-05FF, U+1E00-22FF, U+2500-27FF, U+2B00-2BFF, U+A700-A7FF, U+FB00-FBFF;
+}
+/* Common glyphs load first; the full faces cover the rest of the portfolio. */
+@font-face {
+  font-family: 'Alegreya';
+  src: url('./fonts/Alegreya-latin.woff') format('woff');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+:root {
+  --font-hand: var(--portfolio-heading);
+  --font-hand-text: 'Patrick Hand', sans-serif;
+  --font-body: var(--portfolio-prose);
+  --paper: #fff8e8;
+  --body-size: 30px;
+  --nav-size: 24px;
+  --label-size: 22px;
+  --small-size: 18px;
+  --caption-size: 14px;
+  --motion-fast: 160ms;
+  --motion-page: 220ms;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-size: var(--body-size); line-height: 1.5; background-color: var(--paper); background-image: url('./textures/wrinkled-linen-v1.webp'); background-repeat: repeat; background-size: 840px 840px; }
+button, input, textarea { font: inherit; }
+button { border: 0; background: none; color: inherit; cursor: pointer; }
+a {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.16em;
+  text-decoration-skip-ink: auto;
+}
+a, button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  outline-offset: 5px;
+  transition: color var(--motion-fast) var(--motion-ease);
+}
+:focus-visible { outline: 2px solid var(--link); }
+a:focus-visible, a:active { color: var(--link-hover); }
+::selection { background: #e6d599; color: var(--ink); }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font: inherit; }
+h1 { font-size: 34px; }
+p { line-height: 1.5; }
+img, video, svg { display: block; max-width: 100%; }
+img { height: auto; }
+.site-shell { min-height: 100svh; display: flex; flex-direction: column; }
+#main-content { flex: 1; margin-inline: auto; width: min(640px, calc(100% - 64px)); padding: 64px 0 clamp(44px, 5vw, 72px); outline: none; }
+.is-work #main-content { width: min(800px, calc(100% - 64px)); padding-top: 52px; }
+.is-home #main-content { width: min(760px, calc(100% - 64px)); padding-top: 52px; }
+.page-transition { width: 100%; animation: content-enter var(--motion-page) var(--motion-ease) backwards; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; top: -100px; left: 20px; background: var(--paper); padding: 8px 12px; z-index: 20; }
+.skip-link:focus { top: 12px; }
+.home-page { width: 100%; }
+
+.about-biography { max-width: 640px; margin: 0 auto 60px; text-align: center; }
+.about-biography h1 { margin-bottom: 22px; }
+#main-content .home-page p, #main-content .gallery-intro {
+  font-family: 'Patrick Hand', cursive;
+  font-weight: 400;
+}
+.about-biography p { margin-top: 16px; font-size: 21px; line-height: 1.55; }
+.about-link-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.about-link-list li { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 34px; min-height: 76px; }
+.about-link-list p { font-size: var(--body-size); line-height: 1.5; overflow-wrap: anywhere; }
+.about-link-list a { font-family: var(--portfolio-heading); font-weight: 700; text-transform: uppercase; }
+.portfolio-icon { display: block; flex: none; aspect-ratio: 1; object-fit: contain; color: var(--ink); }
+.about-link-list .portfolio-icon { width: 76px; height: auto; }
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover { color: var(--link-hover); }
+  button:hover { color: var(--link); }
+}
+@keyframes content-enter {
+  from { opacity: 0.65; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  :root { --body-size: 26px; --label-size: 21px; --small-size: 18px; }
+  #main-content, .is-home #main-content, .is-work #main-content { width: min(480px, calc(100% - 48px)); padding: 42px 0 44px; }
+  .about-biography { margin-bottom: 44px; }
+  .about-biography p { font-size: 19px; }
+  .about-link-list { gap: 28px; }
+  .about-link-list li { grid-template-columns: 54px minmax(0, 1fr); gap: 18px; min-height: 60px; }
+  .about-link-list .portfolio-icon { width: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+</style>
+    <link id="site-styles" media="print" data-pending onload="this.media='all';this.removeAttribute('data-pending')" onerror="this.removeAttribute('data-pending')" rel="stylesheet" crossorigin href="./assets/index-BhPIZ0w_.css"><noscript><link rel="stylesheet" crossorigin href="./assets/index-BhPIZ0w_.css"></noscript>
+<script>if (!(['', '/about'].includes(location.hash.slice(1).split('#', 1)[0].replace(/\/$/, '')))) document.getElementById('site-styles').media = 'all';</script>
     <style>html[data-initial-home] .is-home .page-transition{animation:none}</style>
   </head>
   <body>
@@ -28,12 +215,31 @@
 <script>
 {
   const template = document.getElementById('initial-home');
-  const route = location.hash.slice(1).split('#', 1)[0].replace(/\/$/, '');
-  if (!route || route === '/about') {
+  if (['', '/about'].includes(location.hash.slice(1).split('#', 1)[0].replace(/\/$/, ''))) {
     document.documentElement.dataset.initialHome = '';
     const home = template.content.firstElementChild;
+    const stopFooter = (function observeHomeFooter(footer) {
+	if (!footer || !("IntersectionObserver" in window) || footer.contains(document.activeElement)) return;
+	if (Array.from(document.fonts ?? []).some((font) => font.family === "Alegreya" && font.status === "loaded")) return;
+	// These are the same system fallbacks used while Alegreya is downloading.
+	footer.style.fontFamily = "Georgia, serif";
+	const restoreFont = () => {
+		footer.style.removeProperty("font-family");
+		observer.disconnect();
+		footer.removeEventListener("focusin", restoreFont);
+		window.removeEventListener("beforeprint", restoreFont);
+	};
+	const observer = new IntersectionObserver(([entry]) => {
+		if (entry.isIntersecting) restoreFont();
+	}, { rootMargin: "192px" });
+	observer.observe(footer);
+	footer.addEventListener("focusin", restoreFont);
+	window.addEventListener("beforeprint", restoreFont);
+	return restoreFont;
+})(home.querySelector('.site-footer'));
     template.replaceWith(home);
     window.addEventListener('hashchange', () => {
+      stopFooter?.();
       if (location.hash.startsWith('#/') && location.hash !== '#/') home.remove();
       delete document.documentElement.dataset.initialHome;
     }, { once: true });
