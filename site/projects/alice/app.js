@@ -63,8 +63,13 @@ function mountView() {
     document.getElementById('app').innerHTML = shell();
     const main = document.getElementById('main');
     main.append(...sectionOrder.map(id => sections.get(id)));
-    main.querySelectorAll('.opening-media video, #demo video').forEach(film =>
-        window.AliceAdmissions.addOpeningCaptions(film, page));
+    if (page === 'game') {
+        main.querySelectorAll('.opening-media video, #demo video').forEach(film =>
+            window.AliceAdmissions.addOpeningCaptions(film, page));
+    } else {
+        // The technical art film already contains its English labels.
+        bindTextileFilm(main.querySelector('.opening-media'));
+    }
     main.dispatchEvent(new Event('portfolio-view-mounted', { bubbles: true }));
     unmountThread = window.ProjectThread.mount(document.querySelector('.thread-host'), main);
 }
@@ -129,11 +134,70 @@ const commissionStep=(en, text, visual)=>`<article class="process-row"><div clas
 const craftRow=(en, text, controls, result)=>`<article class="process-row craft-step"><div class="prose"><h3>${en}</h3>${text}</div><div class="craft-evidence">${controls}${result}</div></article>`;
 const table=(heads,rows)=>`<div class="table-scroll"><table class="content-table"><thead><tr>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>i?`<td>${v}</td>`:`<th scope="row">${v}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
+const textileFilm = 'assets/admissions/textile-20261214';
+const textileChapters = [
+    [0, 'Surface stitches'],
+    [25, 'Motif transfer'],
+    [43, 'Textile shaders'],
+    [60, 'Patchwork'],
+    [75, 'Pixel loom'],
+    [93, 'Viewport performance'],
+    [105, 'Unity export']
+];
+
+function textilePlayer() {
+    const chapters = textileChapters.map(([seconds, title]) => {
+        const time = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+        return `<button type="button" data-film-seek="${seconds}">
+            <img src="${textileFilm}/cue-${seconds}.webp" alt="" width="192" height="108" loading="lazy">
+            <span><time datetime="PT${seconds}S">${time}</time> ${title}</span></button>`;
+    }).join('');
+    return `<figure class="opening-media chapter-film">
+        <video width="1920" height="1080" controls muted playsinline preload="none" poster="${textileFilm}/poster.webp" aria-label="Textile Studio technical art demo">
+            <source src="${textileFilm}/studio-1080.mp4" media="(min-width: 761px)" type="video/mp4">
+            <source src="${textileFilm}/studio-720.mp4" type="video/mp4">
+            <a href="${textileFilm}/studio-1080.mp4">Textile Studio technical art demo</a>
+        </video>
+        <div class="alice-video-cues" role="group" aria-label="Jump to a chapter in the technical art demo">${chapters}</div>
+        <figcaption>Technical art demo · 2:00 · Silent with English captions</figcaption>
+    </figure>`;
+}
+
+function bindTextileFilm(figure) {
+    const video = figure.querySelector('video');
+    const buttons = [...figure.querySelectorAll('[data-film-seek]')];
+    let pending = null;
+    let current;
+    function highlight() {
+        const time = pending ?? video.currentTime;
+        const active = buttons.reduce((last, button) => Number(button.dataset.filmSeek) <= time ? button : last);
+        if (active === current) return;
+        current?.removeAttribute('aria-current');
+        active?.setAttribute('aria-current', 'time');
+        current = active;
+    }
+    video.addEventListener('loadedmetadata', () => {
+        if (pending !== null) video.currentTime = pending;
+        pending = null;
+    });
+    video.addEventListener('timeupdate', highlight);
+    buttons.forEach(button => button.addEventListener('click', () => {
+        const time = Number(button.dataset.filmSeek);
+        if (video.readyState >= HTMLMediaElement.HAVE_METADATA) video.currentTime = time;
+        else pending = time;
+        highlight();
+        video.play().catch(() => { video.controls = true; });
+        video.scrollIntoView({block: 'nearest'});
+    }));
+}
+
 function openingMedia(kind, artwork) {
     const clip = 'assets/admissions/' + kind + '-overview';
     const label = projectName + ' project film';
+    const player = kind === 'textile' ? textilePlayer() :
+        `<figure class="opening-media"><video width="1280" height="720" controls playsinline preload="none" poster="${clip}.webp" aria-label="${label}"><source src="${clip}.mp4" type="video/mp4"><a href="${clip}.mp4">${label}</a></video></figure>`;
     return `<div class="project-title-row"><h1 lang="en">${projectName}</h1><img src="../../illustrations/${artwork}.webp" width="152" height="152" alt=""></div>
-        <figure class="opening-media"><video width="1280" height="720" controls playsinline preload="none" poster="${clip}.webp" aria-label="${label}"><source src="${clip}.mp4" type="video/mp4"><a href="${clip}.mp4">${label}</a></video></figure>`;
+        ${player}`;
 }
 
 function cushionWorkflow() {
@@ -168,7 +232,7 @@ function gameDemo() {
 
 function toolkit(){return `
 <header id="overview" data-thread-chapter data-thread-start class="project-opening">${openingMedia('textile','textile-toolkit-line-v3')}<div class="hero-intro opening-copy"><h2 class="project-overview-title">Overview</h2>
-<p class="lead">I wanted prop artists to be able to sew directly on a Unity model. This workbench keeps felt, embroidery and binding on editable layers and exports the finished piece.</p>
+<p class="lead">I built a Unity workbench that lets prop artists sew directly on a mesh. Stitches follow the fabric as it changes shape. In the film, I transfer an embroidered leaf from a cushion to a tote, turn a pixel pattern into yarn and beads, and export the cushion to a clean URP project.</p>
 ${overviewFacts('Textile authoring tool · Unity','Mar 2026 — Jul 2026','Technical art, tool design and graphics programming','Unity URP · HLSL · ShaderLab · C#')}
 </div><div class="project-resource-pair">
 <p class="project-connection">${`I started with Alice, the doll I sewed by hand. Could a Unity prop keep the feel of handmade cloth? I designed the workbench, textile materials and geometry, then used <a href="#bridge">five finished pieces</a> as props in Alice.`}</p>
@@ -262,7 +326,7 @@ ${window.AliceWorkshopProps.render('toolkit')}
 <p class="prop-more"><a class="text-link" href="#work-gamecraft-1">Character textile study · Alice</a></p>
 `)}
 ${resultSection('Bead performance test',
-    'The same bead board was drawn individually and in batches in a 900 × 650 Unity Editor preview. After four warm-up frames, I measured 20 frames while dragging a row.',
+    'I compared individual and batched rendering for 1,000 beads in a 900 × 650 Unity Editor preview. After four warm-ups, I timed 20 drag updates. The table shows the original run. In the separate run shown at 1:33 in the film, batching reduced median drag time from 65.67 to 7.41 ms.',
     window.AliceToolStory.beadResults(resultPhoto))}
 `}
 

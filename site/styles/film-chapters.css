@@ -1,0 +1,65 @@
+/* Both the standalone workbench and the React research page use the same chapter list. */
+.chapter-film {
+  container: film / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+.thread-copy .opening-media .chapter-film > figcaption,
+.thread-copy #main .chapter-film > figcaption {
+  grid-row: 2;
+  margin: 18px 0 5px;
+  font: 400 .94rem/1.4 var(--portfolio-prose);
+  color: var(--muted);
+  text-align: center;
+}
+.thread-copy .opening-media .chapter-film .alice-video-cues,
+.thread-copy .opening-media.chapter-film .alice-video-cues {
+  display: grid;
+  grid-row: 3;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 4%;
+  margin: 0;
+}
+.chapter-film .alice-video-cues button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  min-width: 0;
+  padding: 5px 0;
+  color: var(--link);
+  font: 600 .98rem/1.15 var(--portfolio-prose);
+  text-align: left;
+}
+.chapter-film .alice-video-cues img {
+  flex: none;
+  width: 64px;
+  height: 36px;
+  object-fit: cover;
+}
+.chapter-film .alice-video-cues time {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.chapter-film .alice-video-cues button:is(:hover, :focus-visible, [aria-current]) span {
+  color: var(--link-hover);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.chapter-film .alice-video-cues [aria-current] img {
+  outline: 2px dashed var(--link);
+  outline-offset: 2px;
+}
+@container film (max-width: 470px) {
+  .chapter-film .alice-video-cues img { display: none; }
+}
+@supports not (container-type: inline-size) {
+  .chapter-film .alice-video-cues img { display: none; }
+}
+@media (max-width: 720px) {
+  /* Leave the top of the frame below the sticky chapter picker after a seek. */
+  .chapter-film video { scroll-margin-block-start: 68px; }
+}
