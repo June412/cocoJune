@@ -1,0 +1,22 @@
+Volumetric X-ray
+Technical Research Demo
+
+Anatomical model
+BodyParts3D, © The Database Center for Life Science, licensed under
+Creative Commons Attribution 4.0 International.
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+https://creativecommons.org/licenses/by/4.0/
+
+The surface view and human projections use BodyParts3D 4.0 geometry.
+The project voxelized the model at 2 mm spacing and estimated cortical
+shells, lower-density bone interiors and uniform soft tissue. The model
+omits lung parenchyma and trabecular detail.
+
+The Unity footage includes automated editor actions, scripted camera
+and detector motion, and numerical results from the projection shader.
+Charts use recorded samples. The film plays at 60 fps. Runtime throughput
+varies with detector resolution, integration step and hardware.
+
+All examples use non-patient models for engineering research.
+The projections have no clinical or diagnostic use.
