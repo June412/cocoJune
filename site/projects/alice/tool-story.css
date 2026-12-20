@@ -109,7 +109,7 @@
 .ts-gesture, .ts-reuse, .ts-chart-input, .ts-pixel-path { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.8fr); align-items:center; gap:clamp(1rem,3vw,2.4rem); padding:1.55rem 0; border-bottom:1px solid var(--line); }
 .ts-gesture:first-child { padding-top:0; }
 .ts-gesture h3,.ts-reuse h3,.ts-session h3,.ts-trial-process h3,.ts-pixel h4,.ts-showcase h3 { font-weight:550; margin:0 0 .45rem; font-size:clamp(1.18rem,2.1vw,1.6rem); line-height:1.24; }
-.ts-gesture p,.ts-reuse p,.ts-iterations p,.ts-pixel p,.ts-session p,.ts-trial-process > p,.ts-session li { color:#424c44; font-size:1rem; line-height:1.62; margin:0; }
+.ts-gesture p,.ts-reuse p,.ts-iterations p,.ts-pixel p,.ts-session p,.ts-session li { color:#424c44; font-size:1rem; line-height:1.62; margin:0; }
 .ts-filmstrip { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:clamp(.38rem,1.4vw,.96rem); align-items:start; }
 .ts-filmstrip figure,.ts-showcase figure,.ts-session figure { min-width:0; margin:0; }
 .ts-filmstrip img { width:100%; aspect-ratio:1.22; object-fit:contain; background:#f4f3ed; }
@@ -135,14 +135,13 @@
 .ts-work-phases img { aspect-ratio:1.2; object-fit:contain; }
 .ts-work-phases figcaption b { display:none; }
 
-/* The session, the reconstructed sequence and the reopened object have separate visual roles. */
+/* Night Crossing */
 .ts-session { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:clamp(1.15rem,4vw,3rem); align-items:center; }
 .ts-session img { max-height:350px; object-fit:contain; }
 .ts-session h4 { margin-top:1.15rem; }
 .ts-session blockquote { margin:0; padding:.2rem 0 .2rem .8rem; border-left:2px solid #a0875c; font-size:1rem; line-height:1.55; color:#414f43; }
 .ts-session ul { padding-left:1.12rem; margin:.3rem 0 0; }
 .ts-trial-process { margin-top:clamp(2rem,4vw,3rem); }
-.ts-trial-process > p { max-width:68ch; }
 .ts-trial-process ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.3rem 1rem; padding:0; list-style:none; margin:1rem 0 1.7rem; }
 .ts-trial-process li { min-width:0; }
 .ts-trial-process li img { aspect-ratio:1.55; object-fit:contain; }

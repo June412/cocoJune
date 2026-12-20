@@ -258,7 +258,7 @@
     ];
     return `<div class="sequence-spread crossing-study"><section class="ts-session"><div><h3 data-project-icon="night-moon">Night Crossing</h3><p>A classmate who uses Unity designed a cushion with a sailboat under a starry sky. She saved and reopened the scene, then moved one sail on its own.</p>
       <h4>Changes to the tutorial</h4><ul><li>Check both material slots first.</li><li>Demonstrate hold, trace and release.</li></ul></div>${plateFigure('crossing-session','The Night Crossing cushion test session')}</section>
-      <section class="ts-trial-process"><h3>Night Crossing workflow</h3><p>These eight views were reconstructed in Unity after the session, following the classmate’s design and sequence.</p>
+      <section class="ts-trial-process"><h3>Night Crossing workflow</h3>
        <ol class="illustrated-steps" role="list">${checkpoints.map(([asset,name,copy])=>`<li>${zoom(asset,name)}<div><h4>${name}</h4><p>${copy}</p></div></li>`).join('')}</ol></section>
       <section class="ts-night" aria-label="Explore the cushion by craft">
         <div class="ts-night-hero"><div class="ts-night-figure" role="group" aria-label="Choose a part of the cushion">
